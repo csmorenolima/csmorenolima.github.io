@@ -461,137 +461,7 @@
             }
         }
 
-        /* Featured Section */
-        .featured-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .featured-item {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .featured-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .featured-image {
-            width: 100%;
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            position: relative;
-            border-radius: 15px 15px 0 0;
-        }
-
-        /* SOCT Logo Overlay Styles */
-        .soct-image .logo-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 2;
-        }
-
-        .soct-logo {
-            width: 120px;
-            height: 120px;
-            object-fit: contain;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-            transition: transform 0.3s ease;
-        }
-
-        .featured-item:hover .soct-logo {
-            transform: scale(1.1);
-        }
-
-        .featured-content {
-            padding: 1.5rem;
-        }
-
-        .featured-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-
-        .featured-description {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-
-        .featured-content .featured-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
-            color: var(--primary-color, #6366f1);
-            text-decoration: none;
-        }
-
-        .featured-link i {
-            transition: transform 0.3s ease;
-        }
-
-        .featured-link:hover i,
-        .featured-link:focus-visible i {
-            transform: translateX(4px);
-        }
-
-        .featured-all {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 3rem;
-        }
-
-        .featured-all a {
-            padding: 0.8rem 1.6rem;
-            border: 2px solid var(--primary-color, #6366f1);
-            border-radius: 999px;
-            font-weight: 600;
-            color: var(--primary-color, #6366f1);
-            text-decoration: none;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .featured-all a:hover,
-        .featured-all a:focus-visible {
-            background: var(--primary-color, #6366f1);
-            color: #fff;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            background: #000;
-            border-radius: 15px 15px 0 0;
-            overflow: hidden;
-        }
-
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Support video elements inside video-container */
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+        /* Featured work cards live in /assets/css/portfolio-system.css */
 
         /* Skills Section */
         .skills-grid {
@@ -788,10 +658,6 @@
             .nav {
                 padding: 1rem;
             }
-
-            .featured-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         /* Animations */
@@ -879,9 +745,10 @@
     </meta>
     <link href="/assets/css/theme.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
+    <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
 </head>
 
-<body>
+<body class="home-page">
     <!-- Page Wrapper for Ultimate Dots Background -->
     <div class="page-wrapper">
         <!-- Ultimate Dots Background for Entire Page -->
@@ -917,6 +784,11 @@
                     <h1>Carla Sofia Lima</h1>
                     <p class="hero-quote">"Dreams can become creativity's greatest tool, in the unconscious mind one is
                         no longer subject to reality"</p>
+                    <ul aria-label="Areas of work" class="hero-roles">
+                        <li>DevOps</li>
+                        <li>Development</li>
+                        <li>Design</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1050,97 +922,162 @@
             </div>
         </section>
         <!-- Featured Projects Section -->
-        <section class="section" id="projects">
+        <section aria-labelledby="projects-title" class="section ps-work" id="projects">
             <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Here are some of the projects I am most proud of, showcasing my skills in
-                    DevOps, development and design</p>
-                <div class="featured-grid">
-                    <!-- SCAAR Project -->
-                    <div class="featured-item">
-                        <div class="video-container">
-                            <video controls="" playsinline="" preload="metadata">
-                                <source
-                                    src="https://www.dropbox.com/scl/fi/y6r4cuyvvjtb7pq2sh7fz/JCPD8428.MP4?rlkey=idrhxijjjmb01450pukablggd&amp;raw=1"
-                                    type="video/mp4" />
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">SCAAR – NOMAD</h3>
-                            <p class="featured-description">Advanced product design and development project featuring
-                                innovative user experience and modern design principles.</p>
-                            <a class="featured-link" href="/ProductDesign/scaar/">View case study <i aria-hidden="true"
-                                    class="fas fa-arrow-right"></i></a>
-                        </div>
+                <header class="ps-head ps-reveal">
+                    <p class="ps-eyebrow">Selected work</p>
+                    <h2 class="ps-title" id="projects-title">Concepts, products <em>and code.</em></h2>
+                    <p class="ps-lead">Eight projects across DevOps, development and design. Each one has its own
+                        story, palette and way of working, so open a case study to see how it came together.</p>
+                    <div aria-label="Filter projects" class="ps-filters" role="group">
+                        <button aria-pressed="true" class="ps-chip is-active" data-ps-filter="all" type="button">All
+                            work</button>
+                        <button aria-pressed="false" class="ps-chip" data-ps-filter="product" type="button">Product
+                            design</button>
+                        <button aria-pressed="false" class="ps-chip" data-ps-filter="engineering"
+                            type="button">Engineering</button>
                     </div>
-                    <!-- Scrolls of Odyssey -->
-                    <div class="featured-item">
-                        <div class="featured-image soct-image" style="background-image: url('/assets/so-ct-hero.jpeg')">
-                            <div class="logo-overlay">
-                                <img alt="SOCT Logo" class="soct-logo" src="/assets/so-ct-thumbnail.png" />
+                </header>
+                <div class="ps-grid">
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View Drop Mini" href="/ProductDesign/drop-mini/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Drop Mini speaker render" class="project-image" role="img"></div>
                             </div>
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">Scrolls of Odyssey: Call to TarragØn</h3>
-                            <p class="featured-description">Adventure game demo showcasing interactive storytelling and
-                                immersive gameplay mechanics.</p>
-                            <a class="featured-link" href="/Engineering/scrolls-of-odyssey/">View case study <i
-                                    aria-hidden="true" class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <!-- ENOVA -->
-                    <div class="featured-item">
-                        <div class="video-container">
-                            <iframe allowfullscreen="" src="https://www.youtube.com/embed/OIWOaEc2Id4"
-                                title="ENOVA APP WALKTHROUGH"></iframe>
-                        </div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">ENOVA</h3>
-                            <p class="featured-description">Mobile application walkthrough demonstrating user interface
-                                design and functionality.</p>
-                            <a class="featured-link" href="/ProductDesign/enova/">View case study <i aria-hidden="true"
-                                    class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <!-- BASS Sensation 360 -->
-                    <div class="featured-item">
-                        <div class="featured-image"
-                            style="background-image: url('/assets/bassSensation360-cool-grey.jpg')"></div>
-                        <div class="featured-content">
-                            <h3 class="featured-title">BASS – Sensation 360</h3>
-                            <p class="featured-description">Product design and development of innovative audio
-                                technology with 360-degree sound experience.</p>
-                            <a class="featured-link" href="/ProductDesign/bassSensation360/">View case study <i
-                                    aria-hidden="true" class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="featured-all">
-                    <a href="/Landing/product-design-landing.html">All product design work</a>
-                    <a href="/Landing/engineering-landing.html">All engineering work</a>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Speaker</span></div>
+                                <h3 class="featured-title">Drop Mini</h3>
+                                <p class="featured-description">Compact speaker with deep bass and fast charging.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View HonEcomb" href="/ProductDesign/honecomb/">
+                            <div class="project-image-wrap">
+                                <div aria-label="HonEcomb bamboo speaker render" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Material Exploration</span></div>
+                                <h3 class="featured-title">HonEcomb</h3>
+                                <p class="featured-description">Portable bamboo speaker with LED touch controls.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View Sensation 360" href="/ProductDesign/bassSensation360/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Sensation 360 headphones render" class="project-image" role="img">
+                                </div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Experience Design</span></div>
+                                <h3 class="featured-title">Sensation 360</h3>
+                                <p class="featured-description">Immersive headset concept focused on audio and emotion.
+                                </p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View BrightUP" href="/ProductDesign/brightup/">
+                            <div class="project-image-wrap">
+                                <div aria-label="BrightUP app preview" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>UX/UI</span><span>Education</span></div>
+                                <h3 class="featured-title">BrightUP</h3>
+                                <p class="featured-description">Game-based civic education app that builds confidence in
+                                    politics and voting.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View ENOVA" href="/ProductDesign/enova/">
+                            <div class="project-image-wrap">
+                                <div aria-label="ENOVA logo" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Health</span><span>Service Design</span></div>
+                                <h3 class="featured-title">ENOVA</h3>
+                                <p class="featured-description">App, case, and dispenser prototypes for student
+                                    services.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="product">
+                        <a aria-label="View NOMAD" href="/ProductDesign/scaar/">
+                            <div class="project-image-wrap">
+                                <div aria-label="NOMAD trike concept render" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Concept Design</span><span>Prototype</span></div>
+                                <h3 class="featured-title">SCAAR – NOMAD</h3>
+                                <p class="featured-description">Transportation concept developed within the SCAAR
+                                    project.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="engineering">
+                        <a aria-label="View Scrolls of Odyssey" href="/Engineering/scrolls-of-odyssey/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Scrolls of Odyssey key art" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Game Demo</span><span>Interactive Storytelling</span>
+                                </div>
+                                <h3 class="featured-title">Scrolls of Odyssey: Call to TarragØn</h3>
+                                <p class="featured-description">A fantasy adventure game mixing exploration, story and
+                                    combat.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card ps-reveal" data-ps-cat="engineering">
+                        <a aria-label="View Morning Prayer Bot" href="/Engineering/morning-prayer-bot/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Morning Prayer Bot mascot" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Automation</span><span>iPadOS</span></div>
+                                <h3 class="featured-title">Morning Prayer Bot</h3>
+                                <p class="featured-description">A workflow that watches a YouTube prayer feed and shares
+                                    each new video to WhatsApp.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
                 </div>
             </div>
         </section>
         <!-- Contact Section -->
-        <section class="section" id="contact">
-            <div
-                style="width:100vw; margin-left:calc(-50vw + 50%); background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%); padding: 1.5rem 0 1.2rem 0; margin-bottom:0; text-align:center;">
-                <h2 class="section-title" style="color: #fff; margin-bottom: 0.5rem;">Let's Collaborate!</h2>
-                <p class="section-subtitle" style="color: #fff; margin-bottom: 1.2rem;">I'm always interested in new
-                    opportunities and exciting projects.</p>
-                <div class="contact-links"
-                    style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top:0;">
-                    <a href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/"
-                        style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:rgba(255,255,255,0.15);color:#fff;border-radius:32px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(99,102,241,0.10);transition:background 0.2s;"
-                        target="_blank">
-                        <i class="fab fa-linkedin-in" style="color:#fff;"></i>
+        <section aria-labelledby="contact-title" class="ps-cta" id="contact">
+            <div class="container">
+                <p class="ps-eyebrow ps-reveal">Get in touch</p>
+                <h2 class="ps-reveal" id="contact-title">Let's build something thoughtful.</h2>
+                <p class="ps-reveal">I'm always interested in new opportunities and exciting projects, whether that's
+                    DevOps, development or design.</p>
+                <div class="ps-cta-actions ps-reveal">
+                    <a class="ps-btn ps-btn--primary" href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/"
+                        rel="noopener noreferrer" target="_blank">
+                        <i aria-hidden="true" class="fab fa-linkedin-in"></i>
                         <span>Connect on LinkedIn</span>
                     </a>
-                    <a href="https://github.com/csmorenolima"
-                        style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:rgba(255,255,255,0.15);color:#fff;border-radius:32px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(99,102,241,0.10);transition:background 0.2s;"
+                    <a class="ps-btn" href="https://github.com/csmorenolima" rel="noopener noreferrer"
                         target="_blank">
-                        <i class="fab fa-github" style="color:#fff;"></i>
+                        <i aria-hidden="true" class="fab fa-github"></i>
                         <span>View GitHub</span>
                     </a>
                 </div>
@@ -1219,6 +1156,7 @@
         </script>
     </div> <!-- End page-wrapper -->
     <script src="/assets/js/site-components.js"></script>
+    <script defer src="/assets/js/portfolio-system.js"></script>
 </body>
 
 </html>

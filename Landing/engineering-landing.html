@@ -25,6 +25,7 @@
     <link href="/assets/css/category-page.css" rel="stylesheet" />
     <link href="/assets/css/engineering.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
+    <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
 </head>
 
 <body data-category="engineering">
@@ -65,15 +66,18 @@
                 </div>
             </div>
         </section>
-        <section aria-labelledby="projects-title" class="section projects-section" id="projects">
+        <section aria-labelledby="projects-title" class="section projects-section ps-work" id="projects">
             <div class="container">
-                <header class="section-heading">
-                    <p class="section-kicker selected-work-kicker">Selected work</p>
+                <header class="ps-head ps-reveal">
+                    <p class="ps-eyebrow">Selected work</p>
+                    <h2 class="ps-title" id="projects-title">Systems that <em>feel effortless.</em></h2>
+                    <p class="ps-lead">Interactive worlds and quiet automation. Software built to be dependable,
+                        playful and easy to live with.</p>
                 </header>
                 <section aria-labelledby="games-title" class="project-group">
                     <div class="project-group-heading">
                         <div>
-                            <h2 id="games-title">Games &amp; Interactive Experiences</h2>
+                            <h3 id="games-title">Games &amp; Interactive Experiences</h3>
                         </div>
                     </div>
                     <div class="project-carousel carousel carousel--projects" data-project-carousel="">
@@ -115,7 +119,7 @@
                 <section aria-labelledby="automation-title" class="project-group">
                     <div class="project-group-heading">
                         <div>
-                            <h2 id="automation-title">Automation &amp; Tools</h2>
+                            <h3 id="automation-title">Automation &amp; Tools</h3>
                         </div>
                     </div>
                     <div class="project-carousel carousel carousel--projects" data-project-carousel="">
@@ -137,7 +141,7 @@
                                         </div>
                                         <h3 class="featured-title">Morning Prayer Bot</h3>
                                         <p class="featured-description">
-                                            A daily workflow that creates and shares prayer-focused social posts.
+                                            A workflow that watches a YouTube prayer feed and shares each new video to WhatsApp.
                                         </p>
                                         <span class="project-link">
                                             View project
@@ -234,6 +238,7 @@
         })();
     </script>
     <script src="/assets/js/site-components.js"></script>
+    <script defer src="/assets/js/portfolio-system.js"></script>
 </body>
 
 </html>

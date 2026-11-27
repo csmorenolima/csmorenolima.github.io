@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="/assets/css/category-page.css">
     <link rel="stylesheet" href="/assets/css/honecomb.css">
     <link rel="stylesheet" href="/assets/css/site-consistency.css">
+    <link rel="stylesheet" href="/assets/css/portfolio-system.css">
 </head>
 
 <body class="honecomb-page" data-project="honecomb">
@@ -275,11 +276,12 @@
             </div>
 
             <div class="footer-bottom">
-                <p>© COPYRIGHT 2026 . ALL RIGHTS RESERVED</p>
+                <p>© 2026 Carla Sofia Lima. All rights reserved.</p>
             </div>
         </div>
     </footer>
     <script src="/assets/js/navigation.js"></script>
+    <script defer src="/assets/js/portfolio-system.js"></script>
     <script>(() => { document.querySelectorAll('[data-carousel]').forEach(c => { const s = [...c.querySelectorAll('article')], p = c.querySelector('.prev'), n = c.querySelector('.next'), d = c.querySelector('.dots'); let i = 0; const dots = s.map((_, x) => { let b = document.createElement('button'); b.onclick = () => show(x); d.appendChild(b); return b }); function show(x) { i = (x + s.length) % s.length; s.forEach((e, j) => e.classList.toggle('active', j === i)); dots.forEach((e, j) => e.classList.toggle('active', j === i)) } p.onclick = () => show(i - 1); n.onclick = () => show(i + 1); show(0) }); const lb = document.getElementById('hc-lightbox'), im = lb.querySelector('img'); document.querySelectorAll('.lightbox').forEach(x => x.onclick = () => { im.src = x.src; im.alt = x.alt; lb.classList.add('open') }); lb.onclick = e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('open') } })();</script>
 </body>
 

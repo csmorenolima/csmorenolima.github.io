@@ -26,6 +26,7 @@
     <link href="/assets/css/category-page.css" rel="stylesheet" />
     <link href="/assets/css/product-design.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
+    <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
 </head>
 
 <body data-category="product-design-landing">
@@ -66,15 +67,18 @@
                 </div>
             </div>
         </section>
-        <section aria-labelledby="projects-title" class="section projects-section" id="projects">
+        <section aria-labelledby="projects-title" class="section projects-section ps-work" id="projects">
             <div class="container">
-                <header class="section-heading">
-                    <p class="section-kicker selected-work-kicker">Selected work</p>
+                <header class="ps-head ps-reveal">
+                    <p class="ps-eyebrow">Selected work</p>
+                    <h2 class="ps-title" id="projects-title">Products shaped <em>around people.</em></h2>
+                    <p class="ps-lead">Audio electronics, health and education services, and a transport concept. Each
+                        one starts from a real human need and ends in something you can hold, tap or ride.</p>
                 </header>
                 <section aria-labelledby="audio-title" class="project-group">
                     <div class="project-group-heading">
                         <div>
-                            <h3 id="audio-title">Computer Aided Designs</h3>
+                            <h3 id="audio-title">Audio electronics</h3>
                         </div>
                     </div>
                     <div class="project-carousel carousel carousel--projects" data-project-carousel="">
@@ -335,6 +339,7 @@
         })();
     </script>
     <script src="/assets/js/site-components.js"></script>
+    <script defer src="/assets/js/portfolio-system.js"></script>
 </body>
 
 </html>
