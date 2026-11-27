@@ -85,8 +85,8 @@ body.orbital-home #orbital-workspace .portrait.has-photo .portrait-surface::afte
 
 body.orbital-home #orbital-workspace .portrait-tag {position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(9px,1vw,13px);letter-spacing:.15em;color:#d1f8ff;text-align:center;text-shadow:0 0 12px #008bff}
 body.orbital-home #orbital-workspace .node {position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:100px;transform-origin:center;left:0;top:0;will-change:transform;cursor:pointer;transition:filter .15s;--accent:#67e8f9}
-body.orbital-home #orbital-workspace .node .orb {width:57px;height:57px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:15px;background:linear-gradient(140deg,#172c45ee,#0b1327ee);box-shadow:0 0 25px color-mix(in srgb,var(--accent) 14%,transparent),inset 0 0 18px #ffffff05;color:var(--accent)}
-body.orbital-home #orbital-workspace .node svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body.orbital-home #orbital-workspace .node .orb {width:57px;height:57px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:12px;background:transparent;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+body.orbital-home #orbital-workspace .node svg {width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px currentColor)}
 body.orbital-home #orbital-workspace .node .node-label {font-size:10px;font-weight:650;max-width:110px;text-align:center;line-height:1.2;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 6px #000;color:#dce9f9}
 body.orbital-home #orbital-workspace .node:hover,
 body.orbital-home #orbital-workspace .node:focus-visible,
@@ -196,7 +196,7 @@ body.orbital-home #orbital-workspace .node .node-label {font-size:11px;}
 body.orbital-home #orbital-workspace .scene{background:radial-gradient(ellipse at 50% 79%,#064cb655,transparent 34%),radial-gradient(ellipse at 50% 39%,#0b235c55,transparent 43%),radial-gradient(ellipse at 78% 20%,#28175866,transparent 54%),linear-gradient(180deg,#040812 0%,#080f25 70%,#040d20 100%);}
 body.orbital-home #orbital-workspace .scene::before{background:radial-gradient(ellipse at 50% 70%,#007aff15,transparent 58%);mask-image:none;}
 
-body.orbital-home #orbital-workspace .node .orb{background:linear-gradient(145deg,#183b51c9,#0c162adb);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 0 18px #ffffff08;}
+
 body.orbital-home #orbital-workspace .scene-title{max-width:340px;}
 @media(max-width:680px){body.orbital-home #orbital-workspace .scene-title{max-width:240px;}body.orbital-home #orbital-workspace .scene-title h1{font-size:28px;}body.orbital-home #orbital-workspace .scene-title p{max-width:210px;}}
 

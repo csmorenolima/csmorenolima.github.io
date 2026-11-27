@@ -6,7 +6,7 @@ const iconKeys=['speaker','hex','headphones','book','health','car','game','bot']
 const shortLabels={'/ProductDesign/scaar/':'NOMAD','/Engineering/scrolls-of-odyssey/':'Scrolls of Odyssey'};
 const projects=Array.from(document.querySelectorAll('#classic-projects .project-card')).map((card,i)=>{
  const link=card.querySelector('a[href]'),url=link.getAttribute('href');
- return {name:card.querySelector('.featured-title').textContent.trim().replace(/\s+/g,' '),label:shortLabels[url]||card.querySelector('.featured-title').textContent.trim(),type:card.dataset.psCat,desc:card.querySelector('.featured-description').textContent.trim().replace(/\s+/g,' '),url,icon:iconKeys[i]||'box'};
+ return {name:card.querySelector('.featured-title').textContent.trim().replace(/\s+/g,' '),label:shortLabels[url]||card.querySelector('.featured-title').textContent.trim(),type:card.dataset.psCat,desc:card.querySelector('.featured-description').textContent.trim().replace(/\s+/g,' '),url,icon:iconKeys[i]||'box',orbitTier:[0,-1,1,-1,1,0,-1,1][i%8]};
 });
 const icons={speaker:'<rect x="5" y="2" width="14" height="20" rx="4"/><circle cx="12" cy="15" r="4"/><circle cx="12" cy="7" r="1.5"/>',hex:'<path d="M7 3h10l5 9-5 9H7l-5-9z"/><path d="M9 7h6l3 5-3 5H9l-3-5z"/><circle cx="12" cy="12" r="1"/>',headphones:'<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="12" width="5" height="9" rx="2"/><rect x="17" y="12" width="5" height="9" rx="2"/>',book:'<path d="M3 5c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 8v13"/>',health:'<path d="M12 21 3.5 12.5C-1 7 6 2 12 8c6-6 13-1 8.5 4.5z"/><path d="M8 13h8m-4-4v8"/>',box:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>',car:'<path d="m5 10 2-5h10l2 5M3 10h18v8H3zM5 18v3m14-3v3M7 14h1m8 0h1"/>',game:'<path d="M7 7h10c3 0 5 3 5 8s-3 6-6 2H8c-3 4-6 3-6-2s2-8 5-8zM7 10v6m-3-3h6m6 0h.1m3 2h.1"/>',bot:'<rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2v4M8 15h8M8 11h.1m8 0h.1M1 11v4m22-4v4"/>'};
 const scene=document.getElementById('scene'),canvas=document.getElementById('mesh'),portrait=document.getElementById('portrait'),nodes=document.getElementById('nodes'),list=document.getElementById('project-list');
@@ -14,6 +14,8 @@ if(!scene||!canvas||!projects.length)return;
 const displayCtx=canvas.getContext('2d');if(!displayCtx)return;let ctx=displayCtx;
 const backLayer=document.createElement('canvas'),frontLayer=document.createElement('canvas');
 const backCtx=backLayer.getContext('2d'),frontCtx=frontLayer.getContext('2d');
+const nearMesh=document.createElement('canvas');nearMesh.id='orbit-near-mesh';nearMesh.setAttribute('aria-hidden','true');nearMesh.style.zIndex='6';nearMesh.style.pointerEvents='none';scene.insertBefore(nearMesh,nodes);
+const nearCtx=nearMesh.getContext('2d');
 let sceneKey='',pixelRatio=1;
 const detail=document.getElementById('detail'),drawer=document.getElementById('orbit-index'),toggle=document.getElementById('index-toggle'),closeIndex=document.getElementById('index-close');
 let userPreview=false;
@@ -26,6 +28,7 @@ const local=location.protocol==='file:';if(local)document.getElementById('local-
 // from that same alpha mask. No generic silhouette or rectangular image glow.
 const portraitSrc=portrait.dataset.cutout||document.querySelector('#about .about-image img')?.getAttribute('src');
 const portraitSurface=portrait.querySelector('.portrait-surface');
+const portraitProjection=portrait.querySelector('.portrait-projection');
 const profileMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const W=840,PH=1050;
 // Fit the subject, not the original image's transparent canvas, to the world.
@@ -149,6 +152,7 @@ async function buildProfile(){if(!portraitSrc||!portraitSurface)return;try{
 // Give the interface a chance to paint before preparing the portrait.
 setTimeout(buildProfile, 100);
 let rotation=.35,yaw=0,pitch=.23,zoom=1,panX=0,panY=0,width=0,height=0,filter='all',hover=false,focused=false,drag=null,panMode=false,selected=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+let hoverClock=0;
 let visible=projects.slice();const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function show(p,preview=true){selected=p;if(preview){userPreview=true;detail.hidden=false;}document.getElementById('kind').textContent=p.type==='product'?'Product design':'Engineering';document.getElementById('project-title').textContent=p.name;document.getElementById('description').textContent=p.desc;const link=document.getElementById('open-project');link.href=p.url;link.hidden=false;for(const el of [...nodes.children,...list.children])el.classList.toggle('selected',el.dataset.name===p.name);}
 function makeLink(p,orbit){let a=document.createElement('a');a.href=p.url;a.dataset.name=p.name;a.setAttribute('aria-label','View '+p.name);if(orbit){a.className='node';a.style.setProperty('--accent',p.type==='product'?'#67e8f9':'#b5a0ff');a.innerHTML=`<span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.icon]}</svg></span><span class="node-label"></span>`;a.lastElementChild.textContent=p.label;a.addEventListener('pointerenter',()=>{hover=true;show(p)});a.addEventListener('pointerleave',()=>hover=false);}else{a.innerHTML='<span></span><span aria-hidden="true">↗</span>';a.firstChild.textContent=p.label;a.addEventListener('pointerenter',()=>show(p));}a.addEventListener('focus',()=>{focused=true;show(p)});a.addEventListener('blur',()=>focused=false);a.addEventListener('click',e=>{show(p);});return a;}
@@ -157,13 +161,14 @@ function resize(){const r=scene.getBoundingClientRect();if(!r.width||!r.height)r
  const d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2200000/(r.width*r.height)));
  if(width===r.width&&height===r.height&&pixelRatio===d)return;
  width=r.width;height=r.height;pixelRatio=d;
- for(const [layer,g] of [[canvas,displayCtx],[backLayer,backCtx],[frontLayer,frontCtx]]){layer.width=Math.round(width*d);layer.height=Math.round(height*d);g.setTransform(d,0,0,d,0,0);}sceneKey='';}
+ for(const [layer,g] of [[canvas,displayCtx],[backLayer,backCtx],[frontLayer,frontCtx],[nearMesh,nearCtx]]){layer.width=Math.round(width*d);layer.height=Math.round(height*d);g.setTransform(d,0,0,d,0,0);}sceneKey='';}
 
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(scene);else window.addEventListener('resize',resize);rebuild();show(projects[2]||projects[0],false);detail.hidden=true;
 const stars=Array.from({length:420},(_,i)=>({x:((Math.sin(i*127.1+2)*43758.5453)%1+1)%1,y:((Math.sin(i*311.7+7)*17634.634)%1+1)%1,r:i%19===0?1.5:.5+(i%3)*.18,a:.15+(i%7)*.07}));
 // A ground-level camera, world-space objects and true perspective projection.
 // Canvas renders the world mesh; DOM anchors remain native, accessible links.
-const R=5.8, H=4.65, keys=new Set();
+const R=5.8, keys=new Set();
+let profileLayout=null, profileLayoutKey="";
 let camera={};
 function updateCamera(){
  const mobile=width<680, d=(mobile?18.0:13.0)/zoom;
@@ -171,12 +176,68 @@ function updateCamera(){
   sy:Math.sin(yaw),cy:Math.cos(yaw),sp:Math.sin(pitch),cp:Math.cos(pitch),
   f:Math.min(height*(mobile?1.04:1.07),width*(mobile?1.16:.86)),cx:width*.5,cy0:height*(mobile?.47:.48)};
 }
+// Cylindrical billboard: keep the hologram upright at the world origin,
+// turning its face toward the actual camera position through a full revolution.
+// Only the already-rasterised portrait wrapper moves; no canvas effects are rebuilt.
+const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+let profileBearing=0, lastProfileTransform='';
+function updateProfileFacing(dt){
+ if(!portraitProjection)return;
+ const bearing=Math.atan2(camera.x,camera.z);
+ const delta=wrapAngle(bearing-profileBearing);
+ // A short, bounded follow-through makes the turn visible without showing
+ // an edge-on photograph or flipping it when the camera crosses +/- pi.
+ if(profileMotion.matches){profileBearing=bearing;}
+ else {
+  profileBearing=wrapAngle(profileBearing+delta*(1-Math.exp(-12*dt)));
+  const lag=wrapAngle(bearing-profileBearing);
+  if(Math.abs(lag)>.24)profileBearing=wrapAngle(bearing-Math.sign(lag)*.24);
+  if(Math.abs(lag)<.0008)profileBearing=bearing;
+ }
+ const relative=wrapAngle(profileBearing-yaw);
+ const angle=clamp(relative,-.72,.72);
+ const transform=`perspective(${Math.max(320,camera.f).toFixed(1)}px) rotateY(${angle.toFixed(4)}rad)`;
+ if(transform!==lastProfileTransform){portraitProjection.style.transformOrigin='50% 50%';portraitProjection.style.transform=transform;lastProfileTransform=transform;}
+}
 function point(x,y,z){const c=camera,dx=x-c.x,dy=y-c.y,dz=z-c.z;
  const side=dx*c.cy-dz*c.sy,forward=-dx*c.sy-dz*c.cy;
  const depth=forward*c.cp+dy*c.sp,up=dy*c.cp-forward*c.sp;
  if(depth<.35)return null;
  return {x:c.cx+c.f*side/depth,y:c.cy0-c.f*up/depth,z:depth,s:c.f/depth};}
-function ring(a,r=R,h=H){return point(Math.cos(a)*r,h+.16*Math.sin(a*2),Math.sin(a)*r);}
+// Derive the portrait and orbital centre from the same stable world-space
+// layout. Match the optical midpoint of the main ellipse to the photo midpoint
+// at the default camera. Camera movement then projects that fixed geometry.
+function getProfileLayout(){
+ const k=[width,height,portraitAspect].join('|');if(k===profileLayoutKey&&profileLayout)return profileLayout;
+ const mobile=width<680,d=mobile?18:13,p=.23,sp=Math.sin(p),cp=Math.cos(p),f=Math.min(height*(mobile?1.04:1.07),width*(mobile?1.16:.86)),cy=height*(mobile?.47:.48);
+ const projectY=(y,z=0)=>{const dy=y-1.55,forward=d-z;return cy-f*(dy*cp-forward*sp)/(forward*cp+dy*sp);};
+ const worldY=screenY=>{const q=(cy-screenY)/f;return 1.55+d*(sp+q*cp)/(cp-q*sp);};
+ const low=projectY(mobile?.8:.95),high=projectY(mobile?9.6:8.75);
+ const cameraScale=d/(d*cp+(4.3-1.55)*sp);
+ const ph=Math.min(Math.abs(low-high)*1.025,width*(mobile?.57:width<1100?.38:.29)*cameraScale/portraitAspect);
+ const bottom=low+Math.min(height*.035,ph*.055),top=bottom-ph;
+ const mid=(top+bottom)/2;
+ // Perspective makes the near half of an elevated ellipse appear higher.
+ // Solve for its visual centre rather than using an unrelated constant height.
+ let lo=1.6,hi=8.8;
+ for(let i=0;i<24;i++){const y=(lo+hi)/2;let min=Infinity,max=-Infinity;for(let j=0;j<72;j++){const a=j/72*Math.PI*2,py=projectY(y+.16*Math.sin(a*2),Math.sin(a)*R);min=Math.min(min,py);max=Math.max(max,py);}if((min+max)/2>mid)lo=y;else hi=y;}
+ const orbitY=(lo+hi)/2,headY=worldY(top),footY=worldY(bottom);
+ profileLayout={headY,footY,orbitY,centerY:(headY+footY)/2,tierGap:Math.min(1.24,(headY-footY)*.24)};profileLayoutKey=k;return profileLayout;
+}
+// Three world-space paths: sparse high/low satellites around the central mesh.
+// A shared angular clock keeps the projects evenly distributed around the world.
+// Each project retains its level even when the category filter changes.
+const orbitTracks={
+ '-1':{r:R+.22,tilt:.18,offset:1.1},
+ '0':{r:R,tilt:.16,offset:0},
+ '1':{r:R-.24,tilt:.22,offset:2.0}
+};
+function trackPoint(a,tier,dr=0,dh=0){const t=orbitTracks[tier]||orbitTracks[0],r=t.r+dr;
+ const layout=profileLayout,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ const p=point(x,layout.orbitY+tier*layout.tierGap+dh+t.tilt*Math.sin(a*2+t.offset),z);
+ // Compare radial depth at the same elevation, not a fixed centre depth.
+ if(p)p.near=x*camera.sy+z*camera.cy>=0;return p;
+}
 function line(a,b,color,w=1){if(!a||!b)return;ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
 function pathWorld(fn,n,color,w=1){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();let prev=false;for(let i=0;i<=n;i++){let p=fn(i/n*Math.PI*2);if(!p){prev=false;continue;}if(prev)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);prev=true;}ctx.stroke();}
 function dot(p,r,col){if(!p)return;ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();}
@@ -188,15 +249,34 @@ function glyphSprite(digit,purple,glow){const key=`${digit}:${purple}:${glow}`;i
  const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.scale(2,2);g.textAlign='center';g.textBaseline='middle';g.font='12px monospace';g.fillStyle=purple?'#a23eff':'#16a1ff';
  if(glow){g.shadowColor=purple?'#a940ff':'#008bff';g.shadowBlur=16;}g.fillText(digit,16,16);glyphs.set(key,c);return c;}
 function paintLayer(g,fn){ctx=g;g.clearRect(0,0,width,height);fn();ctx=displayCtx;}
+// Both halves use identical world coordinates. The front half is composited
+// over the portrait with a restrained opacity; rear nodes stay behind it.
+function orbitArc(tier,dr,dh,near,color,w){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();let prev=null;
+ for(let i=0;i<=180;i++){const p=trackPoint(i/180*Math.PI*2,tier,dr,dh);if(p&&prev){if(p.near===near&&prev.near===near){ctx.moveTo(prev.x,prev.y);ctx.lineTo(p.x,p.y);}else if(p.near!==prev.near){const x=(p.x+prev.x)/2,y=(p.y+prev.y)/2;if(prev.near===near){ctx.moveTo(prev.x,prev.y);ctx.lineTo(x,y);}else{ctx.moveTo(x,y);ctx.lineTo(p.x,p.y);}}}prev=p;}ctx.stroke();}
+function drawOrbitMesh(near){
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=near?.54:1;
+ for(let j=-2;j<=2;j++){
+  const dr=j*.075,dh=j*.10;orbitArc(0,dr,dh,near,j===0?'rgba(41,193,255,.86)':'rgba(22,115,255,.31)',j===0?1.2:.65);
+  const points=[],links=[];for(let k=0;k<144;k++){const a=k/144*Math.PI*2,p=trackPoint(a,0,dr,dh);if(!p||p.near!==near)continue;points.push(p);if(k%8===0&&j<2){const q=trackPoint(a+.035,0,dr+.075,dh+.10);if(q&&q.near===near)links.push([p,q]);}}
+  const rad=j===0?1.1:.65;ctx.beginPath();ctx.fillStyle=near?'rgba(110,231,255,.62)':'rgba(99,162,230,.25)';for(const p of points){ctx.moveTo(p.x+rad,p.y);ctx.arc(p.x,p.y,rad,0,Math.PI*2);}ctx.fill();
+  ctx.beginPath();ctx.strokeStyle='rgba(96,192,230,.23)';ctx.lineWidth=.65;for(const [p,q] of links){ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);}ctx.stroke();
+ }
+ for(const tier of [-1,1]){const upper=tier===1;orbitArc(tier,0,0,near,upper?'rgba(57,177,255,.075)':'rgba(166,107,255,.065)',.65);
+  ctx.beginPath();ctx.fillStyle=upper?(near?'rgba(80,216,255,.22)':'rgba(60,154,220,.09)'):(near?'rgba(190,122,255,.22)':'rgba(143,91,220,.09)');
+  for(let k=0;k<60;k++){const p=trackPoint(k/60*Math.PI*2,tier);if(!p||p.near!==near)continue;const r=k%10===0?1.45:.7;ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);}ctx.fill();
+ }ctx.restore();
+}
 function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min((now-last)/1000||0,.10);last=now;
- if(!paused&&!hover&&!focused&&!drag)rotation+=dt*.12;
+ if(!paused&&!hover&&!focused&&!drag&&!profileMotion.matches){rotation+=dt*.12;hoverClock+=dt;}
  if(keys.has('w'))move(0,-dt*2.5);if(keys.has('s'))move(0,dt*2.5);if(keys.has('a'))move(-dt*2.5,0);if(keys.has('d'))move(dt*2.5,0);
  updateCamera();
+ updateProfileFacing(dt);
  const key=[width,height,yaw,pitch,zoom,panX,panY,portraitAspect].join('|');
  const dirty=key!==sceneKey;sceneKey=key;
  if(!dirty&&profileMotion.matches&&paused&&!keys.size&&!drag){frame=requestAnimationFrame(draw);return;}
  const phase=profileMotion.matches?0:now*.00032;
- const base=point(0,.05,0),head=point(0,width<680?9.6:8.75,0),foot=point(0,width<680?.8:.95,0),center=point(0,4.3,0),label=point(0,.48,0);
+ const layout=getProfileLayout();
+ const base=point(0,.05,0),head=point(0,layout.headY,0),foot=point(0,layout.footY,0),center=point(0,layout.centerY,0),label=point(0,.48,0);
  if(dirty)paintLayer(backCtx,()=>{
  // Distant atmospheric field and horizon. Star positions respond to camera yaw.
  for(const star of stars){ctx.globalAlpha=star.a*.72;dot({x:((star.x*width-yaw*90)%width+width)%width,y:star.y*height*.8},star.r,'#b7d7ff');}ctx.globalAlpha=1;
@@ -214,10 +294,8 @@ function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min
  for(let z=-34;z<=34;z+=2)floorSegment(-34,z,32,z);ctx.stroke();
  // Vertical streams and blue light connect the hologram to its pedestal.
  if(base&&head&&foot&&center&&label){
-  const projectedHeight=Math.abs(foot.y-head.y),cameraScale=center.s/Math.max(1,camera.f/(width<680?18:13));
-  const widthLimit=width*(width<680?.57:width<1100?.38:.29)*cameraScale;
-  const ph=Math.min(projectedHeight*1.025,widthLimit/portraitAspect),pw=ph*portraitAspect;
-  const left=(head.x+foot.x)/2-pw/2,top=foot.y-ph+Math.min(height*.035,ph*.055);
+  const ph=Math.abs(foot.y-head.y),pw=ph*portraitAspect;
+  const left=center.x-pw/2,top=Math.min(head.y,foot.y);
   portrait.style.opacity='1';portrait.style.width=`${pw}px`;portrait.style.height=`${ph}px`;
   portrait.style.transform=`translate(${left}px,${top}px)`;
   portraitTag.style.left=`${label.x-left}px`;portraitTag.style.top=`${label.y-top-9}px`;
@@ -258,14 +336,10 @@ function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min
  if(base&&foot){ctx.save();ctx.globalCompositeOperation='screen';
  for(let j=-3;j<=3;j++){const x=base.x+j*base.s*.72,top=base.y-3,hh=Math.min(height*.13,base.s*(1.2+Math.abs(j)*.25));const reflection=ctx.createLinearGradient(0,top,0,top+hh);reflection.addColorStop(0,j===0?'#6ce8ffb0':'#087dff48');reflection.addColorStop(.35,'#006dff42');reflection.addColorStop(1,'#006dff00');ctx.fillStyle=reflection;ctx.filter='blur(5px)';ctx.fillRect(x-3,top,6,hh);}
  ctx.restore();}
- // A suspended orbital belt. Its near edge appears ABOVE its far edge at eye level.
- ctx.save();ctx.globalCompositeOperation='screen';
- for(let j=-3;j<=3;j++){let rr=R+j*.075,hh=H+j*.10;pathWorld(a=>ring(a,rr,hh),220,j===0?'rgba(41,193,255,.96)':'rgba(22,115,255,.39)',j===0?1.25:.65);
- const nearDots=[],farDots=[],links=[];for(let k=0;k<180;k++){let a=k/180*Math.PI*2,p=ring(a,rr,hh);if(!p)continue;let near=p.z<camera.f/Math.max(1,center?.s||1);(near?nearDots:farDots).push(p);if(k%7===0&&j<3){const q=ring(a+.035,rr+.075,hh+.10);if(q)links.push([p,q]);}}
- const rad=j===0?1.15:.7;for(const [points,color] of [[nearDots,'rgba(110,231,255,.67)'],[farDots,'rgba(99,162,230,.27)']]){ctx.beginPath();ctx.fillStyle=color;for(const p of points){ctx.moveTo(p.x+rad,p.y);ctx.arc(p.x,p.y,rad,0,Math.PI*2);}ctx.fill();}
- ctx.beginPath();ctx.strokeStyle='rgba(96,192,230,.26)';ctx.lineWidth=.65;for(const [p,q] of links){ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);}ctx.stroke();}
- ctx.restore();
+ // Rear half of the orbital mesh belongs behind the hologram.
+ drawOrbitMesh(false);
  });
+ if(dirty)paintLayer(nearCtx,()=>drawOrbitMesh(true));
  ctx.save();ctx.globalCompositeOperation='screen';ctx.drawImage(frontLayer,0,0,width,height);ctx.restore();
  // A dense, luminous stream of particles fills the lower-body dissolve.
  if(base&&foot&&head){ctx.save();ctx.globalCompositeOperation='screen';for(let i=0;i<160;i++){
@@ -273,14 +347,17 @@ function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min
   const p=point(x,.15+t*2.65,z);if(p)dot(p,.55+(i%4)*.28,`rgba(32,162,255,${Math.sin(t*Math.PI)*.68})`);
  }ctx.restore();}
  ctx.save();ctx.globalCompositeOperation='screen';
- for(let i=0;i<12;i++){let a=rotation*.65+i*Math.PI/6;dot(ring(a,R,H),2.5,'rgba(157,248,255,.95)');}
+ for(const tier of [-1,0,1])for(let i=0;i<(tier===0?4:2);i++){let a=rotation*.65+i*Math.PI/(tier===0?2:1)+tier*.58;dot(trackPoint(a,tier),tier===0?2.3:1.2,tier===0?'rgba(157,248,255,.95)':tier===-1?'rgba(213,166,255,.34)':'rgba(157,248,255,.34)');}
+ // Small intermittent pulses travel beside the hologram, not across its face.
+ // A few ordinary dots, no extra canvas, blur pass or per-frame mesh rebuild.
+ if(!profileMotion.matches&&!paused){for(let i=0;i<3;i++){const t=(hoverClock*.18+i*.33)%1;if(t>.34)continue;const u=t/.34,a=i*2.4+u*.9,r=1.3+u*.8,y=layout.footY+(layout.headY-layout.footY)*(.16+u*.56);const p=point(Math.cos(a)*r,y,Math.sin(a)*r);const fade=Math.sin(u*Math.PI);if(p){dot(p,3.2,`rgba(25,134,255,${fade*.13})`);dot(p,1.3,`rgba(129,232,255,${fade*.68})`);}}}
  ctx.restore();
- visible.forEach((p,i)=>{const el=nodes.children[i],a=rotation+i*2*Math.PI/visible.length,pt=ring(a);if(!pt){el.style.visibility='hidden';return;}el.style.visibility='visible';const scale=clamp(pt.s/(width<680?52:65),.55,1.85);el.style.transform=`translate(${pt.x-48}px,${pt.y-50}px) scale(${scale})`;el.style.zIndex=pt.z<(center?.z||13)?10+Math.max(0,Math.round(25-pt.z)):3;el.style.opacity=pt.z<(center?.z||13)?'1':'.77';});
+ visible.forEach((p,i)=>{const el=nodes.children[i],a=rotation+i*2*Math.PI/visible.length,seed=projects.indexOf(p)*1.73,bob=profileMotion.matches?0:Math.sin(hoverClock*.92+seed)*.13,drift=profileMotion.matches?0:Math.sin(hoverClock*.61+seed)*.035,pt=trackPoint(a,p.orbitTier,drift,bob);el.dataset.orbitLevel=String(p.orbitTier);if(!pt){el.style.visibility='hidden';return;}el.style.visibility='visible';const scale=clamp(pt.s/(width<680?52:65),.55,1.85);el.style.transform=`translate(${pt.x-48}px,${pt.y-50}px) scale(${scale})`;el.style.zIndex=pt.near?10+Math.max(0,Math.round(25-pt.z)):3;el.style.opacity=pt.near?'1':'.77';});
  frame=requestAnimationFrame(draw);
 }
 const pause=document.getElementById('pause');function updatePause(){pause.textContent=paused?'Resume orbit':'Pause orbit';pause.setAttribute('aria-pressed',String(paused));}updatePause();pause.addEventListener('click',()=>{paused=!paused;updatePause()});
 const setZoom=v=>zoom=clamp(v,.72,1.27);document.getElementById('plus').onclick=()=>setZoom(zoom+.1);document.getElementById('minus').onclick=()=>setZoom(zoom-.1);
-const panButton=document.getElementById('pan');panButton.onclick=()=>{panMode=!panMode;panButton.setAttribute('aria-pressed',String(panMode))};document.getElementById('reset').onclick=()=>{rotation=.35;yaw=0;pitch=.23;zoom=1;panX=panY=0;panMode=false;panButton.setAttribute('aria-pressed','false');keys.clear();};
+const panButton=document.getElementById('pan');panButton.onclick=()=>{panMode=!panMode;panButton.setAttribute('aria-pressed',String(panMode))};document.getElementById('reset').onclick=()=>{rotation=.35;yaw=0;pitch=.23;zoom=1;panX=panY=0;profileBearing=0;hoverClock=0;panMode=false;panButton.setAttribute('aria-pressed','false');keys.clear();};
 scene.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;scene.focus({preventScroll:true});drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.shiftKey||panMode};scene.setPointerCapture(e.pointerId);scene.classList.add('dragging')});
 scene.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.pan)move(-dx*.012,-dy*.012);else{yaw-=dx*.004;pitch=clamp(pitch+dy*.003,-.12,.54);}drag.x=e.clientX;drag.y=e.clientY;});function endDrag(){drag=null;scene.classList.remove('dragging')}scene.addEventListener('pointerup',endDrag);scene.addEventListener('pointercancel',endDrag);scene.addEventListener('lostpointercapture',endDrag);scene.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom-e.deltaY*.0008)}, {passive:false});
 scene.addEventListener('keydown',e=>{if(e.target!==scene)return;const k=e.key.toLowerCase();if(['w','a','s','d'].includes(k)){keys.add(k);e.preventDefault();return;}switch(e.key){case 'ArrowLeft':yaw-=.12;break;case 'ArrowRight':yaw+=.12;break;case 'ArrowUp':pitch=clamp(pitch+.06,-.12,.54);break;case 'ArrowDown':pitch=clamp(pitch-.06,-.12,.54);break;case '+':case '=':setZoom(zoom+.1);break;case '-':setZoom(zoom-.1);break;case ' ':paused=!paused;updatePause();break;default:return;}e.preventDefault();});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));scene.addEventListener('blur',()=>keys.clear());window.addEventListener('blur',()=>keys.clear());
