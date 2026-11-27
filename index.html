@@ -746,25 +746,26 @@
     <link href="/assets/css/theme.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
     <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
+    <link href="/assets/css/orbital-home.css?v=20261127-8" rel="stylesheet" />
 </head>
 
-<body class="home-page">
+<body class="home-page orbital-home">
     <!-- Page Wrapper for Ultimate Dots Background -->
     <div class="page-wrapper">
         <!-- Ultimate Dots Background for Entire Page -->
-        <canvas id="interactive-bg"></canvas>
+        
         <!-- Header -->
         <header class="header">
             <nav aria-label="Primary navigation" class="nav">
-                <a aria-label="Carla Sofia Lima portfolio home" class="logo" href="/">PORTFOLIO
-                    |</a>
+                <a aria-label="Carla Sofia Lima portfolio home" class="logo" href="/">PORTFOLIO <span>//</span></a>
                 <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"
                     class="mobile-menu-btn" type="button"><i aria-hidden="true" class="fas fa-bars"></i></button>
                 <ul class="nav-links" id="primary-navigation">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/#about">About</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Work</a></li>
                     <li class="nav-projects-dropdown">
-                        <button aria-expanded="false" aria-haspopup="true" class="dropdown-toggle" type="button">My work
+                        <button aria-expanded="false" aria-haspopup="true" class="dropdown-toggle" type="button">Categories
                             <i aria-hidden="true" class="fas fa-chevron-down"></i></button>
                         <ul aria-label="Project categories" class="dropdown-menu">
                             <li><a data-nav-category="product" href="/Landing/product-design-landing.html">Product
@@ -773,29 +774,174 @@
                                     href="/Landing/engineering-landing.html">Engineering</a></li>
                         </ul>
                     </li>
-                    <li><a href="/#contact">Connect</a></li>
+                    <li><a href="#contact">Connect</a></li>
                 </ul>
             </nav>
         </header>
-        <!-- Hero Section -->
-        <section class="hero" id="home">
+        <main id="home" class="orbital-home-main">
+            <section id="projects" aria-label="Portfolio project explorer" class="orbital-projects">
+                <div class="orbital-shell">
+                    <div class="orbit-topbar" id="orbit-topbar" hidden>
+                        <span class="orbit-status">EXPLORER · ONLINE</span>
+                        <div class="orbit-actions"><button type="button" id="index-toggle" aria-controls="orbit-index" aria-expanded="false">Project index <span aria-hidden="true">☰</span></button><div class="orbit-modes" role="group" aria-label="Portfolio view">
+                            <button type="button" data-orbit-view="immersive" aria-pressed="true" aria-controls="orbital-workspace">Immersive</button>
+                            <button type="button" data-orbit-view="classic" aria-pressed="false" aria-controls="classic-projects">Classic</button>
+                        </div></div>
+                    </div>
+                    <div class="workspace" id="orbital-workspace" hidden>
+<section class="scene" id="scene" tabindex="0" aria-label="Interactive world. Drag or use arrows to look around. W A S D to move. Plus and minus to approach or retreat. Space pauses the orbit. Shift and drag pans."><div class="scene-title"><span class="eyebrow">DevOps × Development × Design</span><h1>Explore my work.</h1><p>Step inside the orbit. Discover the concepts.</p></div><canvas id="mesh" aria-hidden="true"></canvas>
+<div class="portrait" id="portrait" aria-hidden="true"><div class="portrait-projection"><div class="portrait-surface"></div></div><div class="portrait-tag">CARLA SOFIA LIMA // PROFILE</div></div><div id="nodes"></div><div class="scene-footer"><div class="hint">Drag to look around · WASD to move · Scroll to approach<br>Shift + drag to pan · Hover to preview · Click to explore<br><a href="#about" class="orbit-about-link">About me ↓</a></div><div class="controls" aria-label="Orbit controls"><button id="pause" type="button">Pause orbit</button><button id="minus" type="button" aria-label="Zoom out">−</button><button id="plus" type="button" aria-label="Zoom in">+</button><button id="pan" type="button" aria-pressed="false">Pan</button><button id="reset" type="button">Reset view</button></div></div></section>
+<div class="detail" id="detail" aria-live="polite"><div class="kind" id="kind">Orbit navigator</div><h3 id="project-title">Select a project</h3><p id="description">Hover over an icon to learn about a concept, or select a project from the index.</p><a id="open-project" href="#" hidden>Open case study ↗</a></div><aside class="side" id="orbit-index" aria-label="Project index" hidden><div class="side-top"><h2>Project index</h2><span class="count" id="count"></span><button id="index-close" type="button" aria-label="Close project index">×</button></div><div class="filter" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All</button><button data-filter="product" aria-pressed="false">Design</button><button data-filter="engineering" aria-pressed="false">Engineering</button></div><div class="project-list" id="project-list"></div><p class="local-note" id="local-note">Choose a project to open its case study. Switch to Classic for the full gallery.</p></aside>
+                    </div>
+                    <div class="orbit-bottom" id="orbit-bottom" hidden><span>PORTFOLIO / INTERACTIVE EXPLORER</span><span><a href="/Landing/product-design-landing.html">Product design</a> · <a href="/Landing/engineering-landing.html">Engineering</a></span></div>
+                </div>
+<section aria-labelledby="projects-title" class="section ps-work" id="classic-projects">
             <div class="container">
-                <div class="hero-content fade-in-up">
-                    <h1>Carla Sofia Lima</h1>
-                    <p class="hero-quote">"Dreams can become creativity's greatest tool, in the unconscious mind one is
-                        no longer subject to reality"</p>
-                    <ul aria-label="Areas of work" class="hero-roles">
-                        <li>DevOps</li>
-                        <li>Development</li>
-                        <li>Design</li>
-                    </ul>
+                <header class="ps-head">
+                    <p class="ps-eyebrow">Selected work</p>
+                    <h2 class="ps-title" id="projects-title">Concepts, products <em>and code.</em></h2>
+                    <p class="ps-lead">Eight projects across DevOps, development and design. Each one has its own
+                        story, palette and way of working, so open a case study to see how it came together.</p>
+                    <div aria-label="Filter projects" class="ps-filters" role="group">
+                        <button aria-pressed="true" class="ps-chip is-active" data-ps-filter="all" type="button">All
+                            work</button>
+                        <button aria-pressed="false" class="ps-chip" data-ps-filter="product" type="button">Product
+                            design</button>
+                        <button aria-pressed="false" class="ps-chip" data-ps-filter="engineering"
+                            type="button">Engineering</button>
+                    </div>
+                </header>
+                <div class="ps-grid">
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View Drop Mini" href="/ProductDesign/drop-mini/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Drop Mini speaker render" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Speaker</span></div>
+                                <h3 class="featured-title">Drop Mini</h3>
+                                <p class="featured-description">Compact speaker with deep bass and fast charging.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View HonEcomb" href="/ProductDesign/honecomb/">
+                            <div class="project-image-wrap">
+                                <div aria-label="HonEcomb bamboo speaker render" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Material Exploration</span></div>
+                                <h3 class="featured-title">HonEcomb</h3>
+                                <p class="featured-description">Portable bamboo speaker with LED touch controls.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View Sensation 360" href="/ProductDesign/bassSensation360/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Sensation 360 headphones render" class="project-image" role="img">
+                                </div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Audio</span><span>Experience Design</span></div>
+                                <h3 class="featured-title">Sensation 360</h3>
+                                <p class="featured-description">Immersive headset concept focused on audio and emotion.
+                                </p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View BrightUP" href="/ProductDesign/brightup/">
+                            <div class="project-image-wrap">
+                                <div aria-label="BrightUP app preview" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>UX/UI</span><span>Education</span></div>
+                                <h3 class="featured-title">BrightUP</h3>
+                                <p class="featured-description">Game-based civic education app that builds confidence in
+                                    politics and voting.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View ENOVA" href="/ProductDesign/enova/">
+                            <div class="project-image-wrap">
+                                <div aria-label="ENOVA logo" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Health</span><span>Service Design</span></div>
+                                <h3 class="featured-title">ENOVA</h3>
+                                <p class="featured-description">App, case, and dispenser prototypes for student
+                                    services.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="product">
+                        <a aria-label="View NOMAD" href="/ProductDesign/scaar/">
+                            <div class="project-image-wrap">
+                                <div aria-label="NOMAD trike concept render" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Concept Design</span><span>Prototype</span></div>
+                                <h3 class="featured-title">SCAAR – NOMAD</h3>
+                                <p class="featured-description">Transportation concept developed within the SCAAR
+                                    project.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="engineering">
+                        <a aria-label="View Scrolls of Odyssey" href="/Engineering/scrolls-of-odyssey/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Scrolls of Odyssey key art" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Game Demo</span><span>Interactive Storytelling</span>
+                                </div>
+                                <h3 class="featured-title">Scrolls of Odyssey: Call to TarragØn</h3>
+                                <p class="featured-description">A fantasy adventure game mixing exploration, story and
+                                    combat.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
+                    <article class="project-card" data-ps-cat="engineering">
+                        <a aria-label="View Morning Prayer Bot" href="/Engineering/morning-prayer-bot/">
+                            <div class="project-image-wrap">
+                                <div aria-label="Morning Prayer Bot mascot" class="project-image" role="img"></div>
+                            </div>
+                            <div class="featured-content">
+                                <div class="project-meta"><span>Automation</span><span>iPadOS</span></div>
+                                <h3 class="featured-title">Morning Prayer Bot</h3>
+                                <p class="featured-description">A workflow that watches a YouTube prayer feed and shares
+                                    each new video to WhatsApp.</p>
+                                <span class="project-link">View case study <i aria-hidden="true"
+                                        class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </article>
                 </div>
             </div>
         </section>
+            </section>
         <!-- About Section -->
         <section class="section about" id="about">
             <div class="container">
                 <h2 class="section-title">About Me</h2>
+                <p class="orbit-about-intro">"Dreams can become creativity's greatest tool, in the unconscious mind one is
+                        no longer subject to reality"</p>
                 <div class="about-content">
                     <div class="about-text" style="text-align: justify;">
                         <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1rem;"><strong>Last
@@ -817,10 +963,10 @@
                 <div class="read-more-section">
                     <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;">
                         <hr style="flex:1;border:none;height:2px;background:#8b5cf6;" />
-                        <div class="read-more-toggle" onclick="toggleReadMore()" style="white-space:nowrap;">
+                        <button type="button" class="read-more-toggle" onclick="toggleReadMore()" aria-expanded="false" aria-controls="readMoreContent" style="white-space:nowrap;">
                             <span id="readMoreLabel">Read More</span>
-                            <i class="fas fa-chevron-down" id="readMoreIcon"></i>
-                        </div>
+                            <i class="fas fa-chevron-down" id="readMoreIcon" aria-hidden="true"></i>
+                        </button>
                         <hr style="flex:1;border:none;height:2px;background:#8b5cf6;" />
                     </div>
                     <div class="read-more-content" id="readMoreContent">
@@ -872,6 +1018,7 @@
                 </div>
             </div>
         </section>
+        <div class="orbit-blob"><button type="button" aria-label="Activate B-Blob mode" id="activePlayBtn">Activate B-Blob</button></div>
         <!-- Skills Section -->
         <section class="section">
             <div class="container">
@@ -921,147 +1068,6 @@
                 </div>
             </div>
         </section>
-        <!-- Featured Projects Section -->
-        <section aria-labelledby="projects-title" class="section ps-work" id="projects">
-            <div class="container">
-                <header class="ps-head ps-reveal">
-                    <p class="ps-eyebrow">Selected work</p>
-                    <h2 class="ps-title" id="projects-title">Concepts, products <em>and code.</em></h2>
-                    <p class="ps-lead">Eight projects across DevOps, development and design. Each one has its own
-                        story, palette and way of working, so open a case study to see how it came together.</p>
-                    <div aria-label="Filter projects" class="ps-filters" role="group">
-                        <button aria-pressed="true" class="ps-chip is-active" data-ps-filter="all" type="button">All
-                            work</button>
-                        <button aria-pressed="false" class="ps-chip" data-ps-filter="product" type="button">Product
-                            design</button>
-                        <button aria-pressed="false" class="ps-chip" data-ps-filter="engineering"
-                            type="button">Engineering</button>
-                    </div>
-                </header>
-                <div class="ps-grid">
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View Drop Mini" href="/ProductDesign/drop-mini/">
-                            <div class="project-image-wrap">
-                                <div aria-label="Drop Mini speaker render" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Audio</span><span>Speaker</span></div>
-                                <h3 class="featured-title">Drop Mini</h3>
-                                <p class="featured-description">Compact speaker with deep bass and fast charging.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View HonEcomb" href="/ProductDesign/honecomb/">
-                            <div class="project-image-wrap">
-                                <div aria-label="HonEcomb bamboo speaker render" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Audio</span><span>Material Exploration</span></div>
-                                <h3 class="featured-title">HonEcomb</h3>
-                                <p class="featured-description">Portable bamboo speaker with LED touch controls.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View Sensation 360" href="/ProductDesign/bassSensation360/">
-                            <div class="project-image-wrap">
-                                <div aria-label="Sensation 360 headphones render" class="project-image" role="img">
-                                </div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Audio</span><span>Experience Design</span></div>
-                                <h3 class="featured-title">Sensation 360</h3>
-                                <p class="featured-description">Immersive headset concept focused on audio and emotion.
-                                </p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View BrightUP" href="/ProductDesign/brightup/">
-                            <div class="project-image-wrap">
-                                <div aria-label="BrightUP app preview" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>UX/UI</span><span>Education</span></div>
-                                <h3 class="featured-title">BrightUP</h3>
-                                <p class="featured-description">Game-based civic education app that builds confidence in
-                                    politics and voting.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View ENOVA" href="/ProductDesign/enova/">
-                            <div class="project-image-wrap">
-                                <div aria-label="ENOVA logo" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Health</span><span>Service Design</span></div>
-                                <h3 class="featured-title">ENOVA</h3>
-                                <p class="featured-description">App, case, and dispenser prototypes for student
-                                    services.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="product">
-                        <a aria-label="View NOMAD" href="/ProductDesign/scaar/">
-                            <div class="project-image-wrap">
-                                <div aria-label="NOMAD trike concept render" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Concept Design</span><span>Prototype</span></div>
-                                <h3 class="featured-title">SCAAR – NOMAD</h3>
-                                <p class="featured-description">Transportation concept developed within the SCAAR
-                                    project.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="engineering">
-                        <a aria-label="View Scrolls of Odyssey" href="/Engineering/scrolls-of-odyssey/">
-                            <div class="project-image-wrap">
-                                <div aria-label="Scrolls of Odyssey key art" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Game Demo</span><span>Interactive Storytelling</span>
-                                </div>
-                                <h3 class="featured-title">Scrolls of Odyssey: Call to TarragØn</h3>
-                                <p class="featured-description">A fantasy adventure game mixing exploration, story and
-                                    combat.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                    <article class="project-card ps-reveal" data-ps-cat="engineering">
-                        <a aria-label="View Morning Prayer Bot" href="/Engineering/morning-prayer-bot/">
-                            <div class="project-image-wrap">
-                                <div aria-label="Morning Prayer Bot mascot" class="project-image" role="img"></div>
-                            </div>
-                            <div class="featured-content">
-                                <div class="project-meta"><span>Automation</span><span>iPadOS</span></div>
-                                <h3 class="featured-title">Morning Prayer Bot</h3>
-                                <p class="featured-description">A workflow that watches a YouTube prayer feed and shares
-                                    each new video to WhatsApp.</p>
-                                <span class="project-link">View case study <i aria-hidden="true"
-                                        class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </a>
-                    </article>
-                </div>
-            </div>
-        </section>
         <!-- Contact Section -->
         <section aria-labelledby="contact-title" class="ps-cta" id="contact">
             <div class="container">
@@ -1083,6 +1089,7 @@
                 </div>
             </div>
         </section>
+        </main>
         <!-- Footer -->
         <footer class="footer">
             <div class="container">
@@ -1110,36 +1117,17 @@
             </div>
         </footer>
         <!-- External JavaScript Files -->
-        <script src="/assets/js/dots-background.js"></script>
+
         <script src="/assets/js/navigation.js"></script>
         <script src="/assets/js/form-handlers.js"></script>
-        <!-- Active B-Blob Button -->
-        <button aria-label="Activate B-Blob mode" id="activePlayBtn" style="
-                position: fixed;
-                bottom: 20px;
-                right: 20px;
-                background: linear-gradient(45deg, #6366f1, #8b5cf6);
-                color: #fff;
-                border: none;
-                padding: 14px 24px;
-                font-size: 15px;
-                font-weight: 600;
-                border-radius: 32px;
-                cursor: pointer;
-                box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-                letter-spacing: 0.5px;
-                font-family: 'Inter', sans-serif;
-                transition: transform .25s ease, box-shadow .25s ease, background .4s;
-                z-index: 9000;
-        ">
-            Activate B-Blob
-        </button>
+
         <script src="/assets/js/b-blob.js"></script>
         <script>
             function toggleReadMore() {
                 const content = document.getElementById('readMoreContent');
                 const label = document.getElementById('readMoreLabel');
                 const icon = document.getElementById('readMoreIcon');
+                document.querySelector('.read-more-toggle').setAttribute('aria-expanded', String(!content.classList.contains('show')));
 
                 if (content.classList.contains('show')) {
                     // Close the dropdown
@@ -1157,6 +1145,7 @@
     </div> <!-- End page-wrapper -->
     <script src="/assets/js/site-components.js"></script>
     <script defer src="/assets/js/portfolio-system.js"></script>
+    <script defer src="/assets/js/orbital-home.js?v=20261127-9"></script>
 </body>
 
 </html>

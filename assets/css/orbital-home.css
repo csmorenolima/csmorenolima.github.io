@@ -1,0 +1,209 @@
+/* Homepage-only orbital explorer. Existing shared case-study files are unchanged. */
+body.home-page.orbital-home {
+  --ink:#eef5ff; --muted:#a2b2c9; --line:#25354b; --cyan:#67e8f9; --violet:#b5a0ff; --bg:#090e19;
+  --primary-color:#67e8f9; --secondary-color:#b5a0ff; --accent-color:#67e8f9;
+  --text-primary:var(--ink); --text-secondary:var(--muted); --background:var(--bg); --surface:#0d1625; --border:#25354b;
+  --ps-accent:#67e8f9; background:var(--bg); color:var(--ink); text-align:left;
+}
+body.orbital-home [hidden]{display:none!important}
+body.orbital-home .header{background:rgba(9,14,25,.96);border-color:#ffffff12;position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px)}
+body.orbital-home .header .nav{width:min(1500px,100%);max-width:1500px;padding:0 clamp(20px,4vw,64px);min-height:80px;gap:18px}
+body.orbital-home .header .logo{font:800 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--ink);white-space:nowrap}
+body.orbital-home .logo span{color:var(--cyan)}
+body.orbital-home .header .nav-links a,body.orbital-home .dropdown-toggle{color:var(--muted);font-size:13px;font-weight:500}
+body.orbital-home .dropdown-toggle{background:none;border:0;cursor:pointer;font-family:inherit}
+body.orbital-home .header .nav-links a:hover,body.orbital-home .dropdown-toggle:hover{color:var(--cyan)}
+body.orbital-home .nav-projects-dropdown .dropdown-menu{background:#111d30;border:1px solid var(--line);left:auto;right:0}
+body.orbital-home .nav-projects-dropdown.is-open .dropdown-menu{display:block}
+body.orbital-home .mobile-menu-btn{color:var(--ink)}
+body.orbital-home #projects,body.orbital-home #about,body.orbital-home #contact{scroll-margin-top:90px}
+body.orbital-home .orbit-status{font-size:10px;letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:8px}
+body.orbital-home .orbit-status::before{content:"";width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+body.orbital-home .orbit-modes{display:flex;gap:4px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#0b1322}
+body.orbital-home .orbit-modes button{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 12px;border-radius:6px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+body.orbital-home .orbit-modes button[aria-pressed=true]{background:#15283a;border-color:#386076;color:var(--cyan)}
+body.orbital-home .orbit-bottom a{color:var(--muted);text-decoration:none}body.orbital-home .orbit-bottom a:hover{color:var(--cyan)}
+body.orbital-home #orbital-workspace a{text-decoration:none}
+body.orbital-home #orbital-workspace button{font-family:inherit;cursor:pointer;line-height:1.35}
+body.orbital-home :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+body.orbital-home #orbital-workspace .scene.dragging {cursor:grabbing}
+body.orbital-home #orbital-workspace canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.orbital-home #orbital-workspace .eyebrow {font-size:10px;color:var(--cyan);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+body.orbital-home #orbital-workspace .scene-title p {color:var(--muted);font-size:12px;margin:8px 0}
+body.orbital-home #orbital-workspace .portrait {position:absolute;width:260px;height:335px;left:0;top:0;transform-origin:top left;z-index:5;pointer-events:none}
+/* Subject-shaped hologram. The real photo's alpha drives the contour, texture,
+   scan beam and glitch layers; no rectangular panel or generic outline. */
+body.orbital-home #orbital-workspace .portrait-projection,
+body.orbital-home #orbital-workspace .portrait-surface {
+  position:absolute; inset:0; overflow:visible; isolation:isolate;
+  border:0; outline:0; background:none; box-shadow:none;
+}
+body.orbital-home #orbital-workspace .portrait-surface canvas {
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  pointer-events:none;
+}
+body.orbital-home #orbital-workspace .portrait-contour {
+  z-index:0; opacity:.90;
+}
+body.orbital-home #orbital-workspace .portrait-base {z-index:1;opacity:1;}
+body.orbital-home #orbital-workspace .portrait-particles {z-index:2;mix-blend-mode:screen;}
+body.orbital-home #orbital-workspace .portrait-rim {
+  z-index:4; opacity:1; filter:drop-shadow(0 0 1.5px #00aaff);
+}
+body.orbital-home #orbital-workspace .portrait-glitch {
+  z-index:3; opacity:0; mix-blend-mode:screen;
+  animation:orbit-contour-glitch 11s linear infinite;
+}
+body.orbital-home #orbital-workspace .portrait-glitch-cyan {filter:saturate(1.15) brightness(1.1);}
+body.orbital-home #orbital-workspace .portrait-glitch-red {filter:hue-rotate(40deg) saturate(1.15);animation-delay:-5.5s;}
+body.orbital-home #orbital-workspace .portrait.has-photo .portrait-surface::before {
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  -webkit-mask-image:var(--profile-mask);mask-image:var(--profile-mask);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;mask-repeat:no-repeat;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#00132a26 3px 4px);
+  opacity:.12;
+}
+body.orbital-home #orbital-workspace .portrait.has-photo .portrait-surface::after {
+  content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+  -webkit-mask-image:var(--profile-mask);mask-image:var(--profile-mask);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;mask-repeat:no-repeat;
+  background:linear-gradient(180deg,transparent 0%,#007eff08 32%,#18ceff14 47%,#99f6ff20 50%,#007eff12 54%,transparent 100%) 0 -60% / 100% 22% no-repeat;
+  mix-blend-mode:screen; animation:orbit-contour-scan 8s linear infinite;
+}
+@keyframes orbit-contour-scan {0%{background-position:0 -40%}100%{background-position:0 140%}}
+@keyframes orbit-contour-glitch {
+  0%,29%,34%,72%,77%,100% {opacity:0;clip-path:inset(28% 0 65% 0);transform:translateX(0)}
+  30% {opacity:.48;clip-path:inset(28% 0 65% 0);transform:translateX(-5px)}
+  32% {opacity:.32;clip-path:inset(47% 0 47% 0);transform:translateX(6px)}
+  73% {opacity:.43;clip-path:inset(37% 0 55% 0);transform:translateX(7px)}
+  75% {opacity:.26;clip-path:inset(65% 0 29% 0);transform:translateX(-4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.orbital-home #orbital-workspace .portrait-glitch,
+  body.orbital-home #orbital-workspace .portrait.has-photo .portrait-surface::after{animation:none;opacity:0;}
+}
+
+body.orbital-home #orbital-workspace .portrait-tag {position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(9px,1vw,13px);letter-spacing:.15em;color:#d1f8ff;text-align:center;text-shadow:0 0 12px #008bff}
+body.orbital-home #orbital-workspace .node {position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:100px;transform-origin:center;left:0;top:0;will-change:transform;cursor:pointer;transition:filter .15s;--accent:#67e8f9}
+body.orbital-home #orbital-workspace .node .orb {width:57px;height:57px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:15px;background:linear-gradient(140deg,#172c45ee,#0b1327ee);box-shadow:0 0 25px color-mix(in srgb,var(--accent) 14%,transparent),inset 0 0 18px #ffffff05;color:var(--accent)}
+body.orbital-home #orbital-workspace .node svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body.orbital-home #orbital-workspace .node .node-label {font-size:10px;font-weight:650;max-width:110px;text-align:center;line-height:1.2;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 6px #000;color:#dce9f9}
+body.orbital-home #orbital-workspace .node:hover,
+body.orbital-home #orbital-workspace .node:focus-visible,
+body.orbital-home #orbital-workspace .node.selected {filter:brightness(1.35)}
+body.orbital-home #orbital-workspace .node:hover .orb,
+body.orbital-home #orbital-workspace .node:focus-visible .orb,
+body.orbital-home #orbital-workspace .node.selected .orb {border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 37%,transparent)}
+body.orbital-home #orbital-workspace .node:focus-visible {z-index:60!important}
+body.orbital-home #orbital-workspace .hint {color:var(--muted);font-size:10px;line-height:1.6;max-width:210px;letter-spacing:.03em}
+body.orbital-home #orbital-workspace .controls {display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+body.orbital-home #orbital-workspace .controls button,
+body.orbital-home #orbital-workspace .filter button {background:#111d30;border:1px solid #2b3e56;border-radius:8px;color:#b7c6da;padding:8px 10px;font-size:11px;white-space:nowrap}
+body.orbital-home #orbital-workspace .controls button:hover,
+body.orbital-home #orbital-workspace .filter button:hover,
+body.orbital-home #orbital-workspace .filter button[aria-pressed=true] {border-color:var(--cyan);color:var(--cyan)}
+body.orbital-home #orbital-workspace .side-top {display:flex;align-items:center;justify-content:space-between}
+body.orbital-home #orbital-workspace .side h2 {font-size:13px;margin:0;letter-spacing:.08em;text-transform:uppercase}
+body.orbital-home #orbital-workspace .count {font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+body.orbital-home #orbital-workspace .filter {display:flex;gap:5px;flex-wrap:wrap}
+body.orbital-home #orbital-workspace .filter button {padding:7px 9px}
+body.orbital-home #orbital-workspace .detail .kind {font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
+body.orbital-home #orbital-workspace .detail h3 {font-size:24px;line-height:1.08;letter-spacing:-.04em;margin:11px 0}
+body.orbital-home #orbital-workspace .detail p {font-size:12px;line-height:1.65;color:#a7b7cb;margin:0 0 18px}
+body.orbital-home #orbital-workspace .detail a {display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--cyan);border-bottom:1px solid #67e8f955;padding-bottom:4px}
+body.orbital-home #orbital-workspace .project-list {display:grid;gap:0;border-top:1px solid var(--line);max-height:300px;overflow:auto}
+body.orbital-home #orbital-workspace .project-list a {display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;color:#b5c4d8}
+body.orbital-home #orbital-workspace .project-list a:hover,
+body.orbital-home #orbital-workspace .project-list a.selected {color:var(--cyan)}
+body.orbital-home #orbital-workspace .project-list a span:last-child {color:#657a99}
+body.orbital-home #orbital-workspace .local-note {color:#a0acc0;font-size:10px;line-height:1.6;margin:0}
+body.orbital-home #orbital-workspace .sr-only {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Refine the original prototype for the live homepage. */
+body.orbital-home #orbital-workspace .controls button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+body.orbital-home #orbital-workspace .node:focus-visible{opacity:1!important}
+body.orbital-home #orbital-workspace .scene-title h1{color:var(--ink);text-align:left}
+body.orbital-home #orbital-workspace .scene-title p{color:var(--muted)}
+body.orbital-home #orbital-workspace .portrait-tag{white-space:nowrap}
+body.orbital-home #classic-projects{padding-top:3rem!important}
+body.orbital-home .orbital-home-main>.section>.container{width:min(1200px,100% - 2.5rem);max-width:1200px;margin-inline:auto;padding:0}
+body.orbital-home .about{background:#0d1625;border-top:1px solid #ffffff12}
+body.orbital-home .section-title{color:var(--ink);text-align:left;margin-bottom:2rem}
+body.orbital-home .orbit-about-intro{color:var(--muted);max-width:65ch;margin:0 0 2rem;line-height:1.7}
+body.orbital-home .about-text{color:var(--ink);text-align:left!important}
+body.orbital-home .about-image img{max-height:420px;object-fit:cover;border:1px solid var(--line)}
+body.orbital-home .skill-category{background:#101c2c;border:1px solid var(--line);box-shadow:none}
+body.orbital-home .read-more-toggle{background:none;border:0;font-family:inherit}
+body.orbital-home .read-more-inner p{text-align:left}
+body.orbital-home .orbit-blob{background:#0d1625;padding:0 20px 30px;text-align:center}
+body.orbital-home #activePlayBtn{font:600 13px Inter,system-ui,sans-serif;border-radius:99px;border:1px solid #67e8f955;color:var(--cyan);background:#15283a;padding:10px 18px;cursor:pointer}
+body.orbital-home .footer{background:#080d17}
+@media(max-width:768px){body.orbital-home .header .nav{min-height:64px}body.orbital-home .header .nav-links.is-open{display:flex;position:absolute;top:100%;left:0;right:0;padding:20px;background:#0d1625;flex-direction:column;align-items:stretch;gap:18px}body.orbital-home .nav-projects-dropdown .dropdown-menu{position:static;box-shadow:none;margin-top:8px}body.orbital-home .orbit-bottom{flex-direction:column}body.orbital-home .about-content{gap:2rem}}
+@media(prefers-reduced-motion:reduce){body.orbital-home #orbital-workspace *{transition:none!important}body.orbital-home .read-more-content{transition:none}}
+
+/* Full-viewport world: one continuous scene with floating HUD. */
+body.orbital-home { --orbit-nav-height:80px; --orbit-gutter:clamp(20px,4vw,64px); }
+body.orbital-home .orbital-shell { position:relative; width:100%; margin:0; padding:0; isolation:isolate; }
+body.orbital-home .orbit-topbar { position:absolute; z-index:100; top:20px; left:var(--orbit-gutter); right:var(--orbit-gutter); display:flex; justify-content:space-between; align-items:center; gap:12px; pointer-events:none; }
+body.orbital-home .orbit-actions { display:flex; align-items:center; gap:8px; pointer-events:auto; }
+body.orbital-home .orbit-status { pointer-events:none; }
+body.orbital-home #index-toggle, body.orbital-home #index-close { background:#101b2bdf; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font:500 12px Inter,system-ui,sans-serif; cursor:pointer; }
+body.orbital-home #index-toggle[aria-expanded=true] { border-color:var(--cyan); color:var(--cyan); }
+body.orbital-home .workspace { display:block; position:relative; padding:0; width:100%; }
+body.orbital-home #orbital-workspace .scene { position:relative; width:100%; height:calc(100vh - var(--orbit-nav-height)); height:calc(100svh - var(--orbit-nav-height)); min-height:480px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 48% 49%,#12345280,transparent 50%),radial-gradient(ellipse at 72% 64%,#28134c4f,transparent 55%),#050912; touch-action:none; user-select:none; cursor:grab; }
+body.orbital-home #orbital-workspace .scene:before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#82b8f00a 1px,transparent 1px),linear-gradient(90deg,#82b8f00a 1px,transparent 1px);background-size:76px 76px;mask-image:radial-gradient(ellipse at center,#000,transparent 78%);}
+body.orbital-home #orbital-workspace .scene-title {position:absolute;left:var(--orbit-gutter);top:80px;z-index:40;pointer-events:none;}
+body.orbital-home #orbital-workspace .scene-title h1 {font-size:clamp(32px,3.7vw,55px);letter-spacing:-.055em;line-height:1.04;font-weight:600;margin:8px 0 0;}
+body.orbital-home #orbital-workspace .scene-title p {font-size:13px;}
+body.orbital-home #orbital-workspace .scene-footer {position:absolute;bottom:24px;left:var(--orbit-gutter);right:var(--orbit-gutter);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;z-index:40;pointer-events:none;}
+body.orbital-home #orbital-workspace .hint {max-width:350px;}
+body.orbital-home #orbital-workspace .orbit-about-link {color:var(--cyan);pointer-events:auto;display:inline-block;margin-top:8px;font-size:12px;}
+body.orbital-home #orbital-workspace .detail {position:absolute;z-index:45;bottom:110px;left:var(--orbit-gutter);width:min(280px,calc(100% - 40px));padding:16px 18px;background:#0b1423dc;backdrop-filter:blur(14px);border:1px solid #34475e;border-radius:12px;box-shadow:0 15px 45px #0003;}
+body.orbital-home #orbital-workspace .detail h3 {font-size:21px;margin:7px 0;}
+body.orbital-home #orbital-workspace .detail p {margin-bottom:10px;}
+body.orbital-home #orbital-workspace .side {position:absolute;z-index:90;top:74px;right:var(--orbit-gutter);bottom:78px;width:min(310px,calc(100% - 40px));overflow:auto;display:flex;flex-direction:column;gap:16px;padding:20px;background:#0b1423ed;backdrop-filter:blur(18px);border:1px solid #34475e;border-radius:14px;box-shadow:0 15px 45px #0006;}
+body.orbital-home #orbital-workspace .side-top {gap:8px;}
+body.orbital-home #orbital-workspace .side-top .count {margin-left:auto;}
+body.orbital-home #orbital-workspace #index-close {font-size:19px;line-height:1;padding:4px 9px;}
+body.orbital-home #orbital-workspace .project-list {max-height:none;overflow:visible;}
+body.orbital-home .orbit-bottom {display:none!important;}
+body.orbital-home .orbital-shell.is-classic {padding:0 var(--orbit-gutter);}
+body.orbital-home .orbital-shell.is-classic .orbit-topbar {position:relative;inset:auto;padding:20px 0;}
+body.orbital-home .orbital-shell.is-classic #index-toggle {display:none;}
+body.orbital-home #orbital-workspace .node .node-label {font-size:11px;}
+@media(max-width:768px){
+ body.orbital-home {--orbit-nav-height:64px;--orbit-gutter:16px;}
+ body.orbital-home .orbit-topbar {top:12px;gap:6px;}
+ body.orbital-home .orbit-status {font-size:9px;letter-spacing:.08em;}
+ body.orbital-home .orbit-actions {gap:5px;}
+ body.orbital-home .orbit-modes button {padding:6px 8px;font-size:11px;}
+ body.orbital-home #index-toggle {padding:8px;font-size:11px;}
+ body.orbital-home #orbital-workspace .scene-title {top:64px;}
+ body.orbital-home #orbital-workspace .scene-title h1 {font-size:30px;}
+ body.orbital-home #orbital-workspace .scene-title p {font-size:11px;}
+ body.orbital-home #orbital-workspace .scene-footer {bottom:14px;flex-direction:column;align-items:flex-start;gap:8px;}
+ body.orbital-home #orbital-workspace .hint {font-size:9px;max-width:100%;}
+ body.orbital-home #orbital-workspace .controls {justify-content:flex-start;}
+ body.orbital-home #orbital-workspace .controls button {min-height:36px;}
+ body.orbital-home #orbital-workspace .detail {bottom:118px;padding:10px 12px;width:min(270px,calc(100% - 32px));}
+ body.orbital-home #orbital-workspace .detail h3 {font-size:17px;margin:3px 0;}
+ body.orbital-home #orbital-workspace .detail p {font-size:11px;line-height:1.4;margin-bottom:6px;}
+ body.orbital-home #orbital-workspace .side {top:58px;bottom:122px;width:min(330px,calc(100% - 32px));}
+ body.orbital-home .read-more-content.show {max-height:5000px;}
+}
+@media(max-width:400px){body.orbital-home .orbit-status{font-size:0;gap:0;}body.orbital-home .orbit-status::before{width:7px;height:7px;}}
+
+/* Ground-level world: atmospheric depth, no screen-space grid. */
+body.orbital-home #orbital-workspace .scene{background:radial-gradient(ellipse at 50% 79%,#064cb655,transparent 34%),radial-gradient(ellipse at 50% 39%,#0b235c55,transparent 43%),radial-gradient(ellipse at 78% 20%,#28175866,transparent 54%),linear-gradient(180deg,#040812 0%,#080f25 70%,#040d20 100%);}
+body.orbital-home #orbital-workspace .scene::before{background:radial-gradient(ellipse at 50% 70%,#007aff15,transparent 58%);mask-image:none;}
+
+body.orbital-home #orbital-workspace .node .orb{background:linear-gradient(145deg,#183b51c9,#0c162adb);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 0 18px #ffffff08;}
+body.orbital-home #orbital-workspace .scene-title{max-width:340px;}
+@media(max-width:680px){body.orbital-home #orbital-workspace .scene-title{max-width:240px;}body.orbital-home #orbital-workspace .scene-title h1{font-size:28px;}body.orbital-home #orbital-workspace .scene-title p{max-width:210px;}}
+
+/* The HUD remains outside the projection at smaller landscape widths. */
+@media (min-width:769px) and (max-width:1100px){
+ body.orbital-home #orbital-workspace .detail{width:clamp(185px,24vw,240px);padding:12px 14px;bottom:105px;}
+ body.orbital-home #orbital-workspace .detail h3{font-size:18px;}
+ body.orbital-home #orbital-workspace .detail p{font-size:11px;}
+ body.orbital-home #orbital-workspace .scene-title{max-width:290px;}
+}
