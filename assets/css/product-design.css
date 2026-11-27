@@ -253,6 +253,10 @@ body[data-category="product-design-landing"] .project-card > a {
     );
 }
 
+body[data-category="product-design-landing"] .project-card > a:not([href]) {
+  cursor: default;
+}
+
 body[data-category="product-design-landing"] .project-image-wrap {
   padding: 0;
   background: #fff;

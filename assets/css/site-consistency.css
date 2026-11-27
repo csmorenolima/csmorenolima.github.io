@@ -1673,3 +1673,33 @@ body.brightup-page .fade-in-up {
     transform: none !important;
   }
 }
+
+/* =========================================================
+   MOBILE HERO OVERFLOW GUARD
+   `1fr` tracks size to their min-content, so a long hero title
+   or CTA row pushed the copy column past the viewport on phones.
+   ========================================================= */
+@media (max-width: 1080px) {
+  .bass-hero-grid,
+  .unified-project-grid,
+  .project-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .bass-hero-copy,
+  .unified-project-copy,
+  .project-hero-copy {
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Longest hero word ("Empowerment.") must fit a phone-width column. */
+  :root {
+    --site-project-hero-title-size: min(84px, 13.5vw);
+  }
+
+  body.s360-page .bass-hero .bass-hero-title {
+    flex-wrap: wrap;
+  }
+}

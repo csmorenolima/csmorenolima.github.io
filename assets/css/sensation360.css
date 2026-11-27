@@ -716,6 +716,11 @@ body.s360-page .s360-colour-viewer {
     body.s360-page .s360-hero {
         padding: 8rem 0 3.5rem;
     }
+
+    body.s360-page .s360-manifesto-grid {
+        grid-template-columns: minmax(0,1fr);
+        gap: 2rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
