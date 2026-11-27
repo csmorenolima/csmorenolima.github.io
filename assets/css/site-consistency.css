@@ -289,7 +289,7 @@ body.morning-prayer-page .mpb-section {
   display: grid;
   grid-template-columns: 1.05fr .75fr;
   gap: clamp(3rem, 7vw, 7rem);
-  align-items: center;
+  align-items: start;
 }
 
 .project-split-title {
@@ -303,6 +303,8 @@ body.morning-prayer-page .mpb-section {
 }
 
 .project-split-body {
+  align-self: start;
+  margin-top: calc((var(--site-eyebrow-size) * 1.25) + .8rem);
   color: var(--project-split-copy-color);
   font-size: var(--site-body-copy-size);
   line-height: var(--site-body-copy-leading);
@@ -320,6 +322,29 @@ body.morning-prayer-page .mpb-section {
   .project-split {
     grid-template-columns: 1fr;
   }
+
+  .project-split-body {
+    margin-top: 0;
+  }
+}
+
+
+/* =========================================================
+   BRIGHTUP — SECTION HEADING CONSISTENCY
+   All primary section headings after the hero match the Brief.
+   Card/UI headings remain project-specific.
+   ========================================================= */
+body.brightup-page :is(
+  .brightup-story-copy > h2,
+  .brightup-user-profile-heading h2,
+  .brightup-gallery-heading h2,
+  .brightup-development-heading h2
+) {
+  font-family: "Manrope", "Inter", sans-serif !important;
+  font-size: var(--site-section-title-size) !important;
+  font-weight: 700 !important;
+  line-height: var(--site-section-title-leading) !important;
+  letter-spacing: var(--site-section-title-tracking) !important;
 }
 
 /* Shared project / section eyebrow treatment */
