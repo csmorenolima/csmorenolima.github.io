@@ -3,7 +3,7 @@ body.home-page.orbital-home {
   --ink:#eef5ff; --muted:#a2b2c9; --line:#25354b; --cyan:#67e8f9; --violet:#b5a0ff; --bg:#090e19;
   --primary-color:#67e8f9; --secondary-color:#b5a0ff; --accent-color:#67e8f9;
   --text-primary:var(--ink); --text-secondary:var(--muted); --background:var(--bg); --surface:#0d1625; --border:#25354b;
-  --ps-accent:#67e8f9; background:var(--bg); color:var(--ink); text-align:left;
+  --ps-accent:#67e8f9; --hud-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; --hud-line:#67e8f94d; background:var(--bg); color:var(--ink); text-align:left;
 }
 body.orbital-home [hidden]{display:none!important}
 body.orbital-home .header{background:rgba(9,14,25,.96);border-color:#ffffff12;position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px)}
@@ -29,10 +29,10 @@ body.orbital-home .nav-projects-dropdown .dropdown-menu{background:#111d30;borde
 body.orbital-home .nav-projects-dropdown.is-open .dropdown-menu{display:block}
 body.orbital-home .mobile-menu-btn{color:var(--ink)}
 body.orbital-home #projects,body.orbital-home #about,body.orbital-home #contact{scroll-margin-top:90px}
-body.orbital-home .orbit-status{font-size:10px;letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:8px}
+body.orbital-home .orbit-status{font-family:var(--hud-mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:8px}
 body.orbital-home .orbit-status::before{content:"";width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
-body.orbital-home .orbit-modes{display:flex;gap:4px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#0b1322}
-body.orbital-home .orbit-modes button{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 12px;border-radius:6px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+body.orbital-home .orbit-modes{display:flex;gap:4px;border:1px solid var(--hud-line);border-radius:3px;padding:3px;background:#0b1322}
+body.orbital-home .orbit-modes button{border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 12px;border-radius:2px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
 body.orbital-home .orbit-modes button[aria-pressed=true]{background:#15283a;border-color:#386076;color:var(--cyan)}
 body.orbital-home .orbit-bottom a{color:var(--muted);text-decoration:none}body.orbital-home .orbit-bottom a:hover{color:var(--cyan)}
 body.orbital-home #orbital-workspace a{text-decoration:none}
@@ -40,7 +40,7 @@ body.orbital-home #orbital-workspace button{font-family:inherit;cursor:pointer;l
 body.orbital-home :is(button,a,[tabindex]):focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 body.orbital-home #orbital-workspace .scene.dragging {cursor:grabbing}
 body.orbital-home #orbital-workspace canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-body.orbital-home #orbital-workspace .eyebrow {font-size:10px;color:var(--cyan);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+body.orbital-home #orbital-workspace .eyebrow {font-family:var(--hud-mono);font-size:10px;color:var(--cyan);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 body.orbital-home #orbital-workspace .scene-title p {color:var(--muted);font-size:12px;margin:8px 0}
 body.orbital-home #orbital-workspace .portrait {position:absolute;width:260px;height:335px;left:0;top:0;transform-origin:top left;z-index:5;pointer-events:none}
 /* Subject-shaped hologram. The real photo's alpha drives the contour, texture,
@@ -96,7 +96,29 @@ body.orbital-home #orbital-workspace .portrait.has-photo .portrait-surface::afte
 }
 
 body.orbital-home #orbital-workspace .node {position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:96px;height:100px;transform-origin:center;left:0;top:0;will-change:transform;cursor:pointer;transition:filter .15s;--accent:#67e8f9}
-body.orbital-home #orbital-workspace .node .orb {width:57px;height:57px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:12px;background:transparent;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+body.orbital-home #orbital-workspace .node .orb {width:57px;height:57px;display:grid;place-items:center;position:relative;isolation:isolate;border:0;background:transparent;color:var(--accent);--orb-stroke:color-mix(in srgb,var(--accent) 48%,transparent);--orb-shape:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+/* Angular holographic frames: transparent interior, thin cut-corner stroke. */
+body.orbital-home #orbital-workspace .node .orb::before {
+  content:"";position:absolute;inset:0;pointer-events:none;background:var(--orb-stroke);
+  clip-path:polygon(evenodd,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px,10px 0,10.5px 1px,1px 10.5px,1px calc(100% - 1px),calc(100% - 10.5px) calc(100% - 1px),calc(100% - 1px) calc(100% - 10.5px),calc(100% - 1px) 1px,10.5px 1px,10px 0);
+  transition:background .16s ease;
+}
+body.orbital-home #orbital-workspace .node .orb::after {
+  content:"";position:absolute;inset:0;pointer-events:none;clip-path:var(--orb-shape);
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--accent) 8%,transparent) 36%,color-mix(in srgb,var(--accent) 45%,transparent) 49%,transparent 53%) center -100% / 100% 45% no-repeat;
+  opacity:0;
+}
+body.orbital-home #orbital-workspace .node:is(:hover,:focus-visible) .orb::after {
+  animation:orbit-node-scan .85s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes orbit-node-scan {
+  0%{opacity:0;background-position:center -100%;}
+  18%,78%{opacity:.75;}
+  100%{opacity:0;background-position:center 200%;}
+}
+@media(prefers-reduced-motion:reduce){
+  body.orbital-home #orbital-workspace .node:is(:hover,:focus-visible) .orb::after{animation:none;opacity:0;}
+}
 body.orbital-home #orbital-workspace .node svg {width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px currentColor)}
 body.orbital-home #orbital-workspace .node .node-label {font-size:10px;font-weight:650;max-width:110px;text-align:center;line-height:1.2;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 6px #000;color:#dce9f9}
 body.orbital-home #orbital-workspace .node:hover,
@@ -104,24 +126,25 @@ body.orbital-home #orbital-workspace .node:focus-visible,
 body.orbital-home #orbital-workspace .node.selected {filter:brightness(1.35)}
 body.orbital-home #orbital-workspace .node:hover .orb,
 body.orbital-home #orbital-workspace .node:focus-visible .orb,
-body.orbital-home #orbital-workspace .node.selected .orb {border-color:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 37%,transparent)}
+body.orbital-home #orbital-workspace .node.selected .orb {--orb-stroke:var(--accent)}
 body.orbital-home #orbital-workspace .node:focus-visible {z-index:60!important}
 body.orbital-home #orbital-workspace .hint {color:var(--muted);font-size:10px;line-height:1.6;max-width:210px;letter-spacing:.03em}
 body.orbital-home #orbital-workspace .controls {display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
 body.orbital-home #orbital-workspace .controls button,
-body.orbital-home #orbital-workspace .filter button {background:#111d30;border:1px solid #2b3e56;border-radius:8px;color:#b7c6da;padding:8px 10px;font-size:11px;white-space:nowrap}
+body.orbital-home #orbital-workspace .filter button {background:#111d30;border:1px solid var(--hud-line);border-radius:3px;color:#b7c6da;padding:8px 10px;font-size:11px;white-space:nowrap}
 body.orbital-home #orbital-workspace .controls button:hover,
 body.orbital-home #orbital-workspace .filter button:hover,
 body.orbital-home #orbital-workspace .filter button[aria-pressed=true] {border-color:var(--cyan);color:var(--cyan)}
 body.orbital-home #orbital-workspace .side-top {display:flex;align-items:center;justify-content:space-between}
 body.orbital-home #orbital-workspace .side h2 {font-size:13px;margin:0;letter-spacing:.08em;text-transform:uppercase}
-body.orbital-home #orbital-workspace .count {font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+body.orbital-home #orbital-workspace .count {font-family:var(--hud-mono);font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
 body.orbital-home #orbital-workspace .filter {display:flex;gap:5px;flex-wrap:wrap}
 body.orbital-home #orbital-workspace .filter button {padding:7px 9px}
-body.orbital-home #orbital-workspace .detail .kind {font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
+body.orbital-home #orbital-workspace .detail .kind {font-family:var(--hud-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
 body.orbital-home #orbital-workspace .detail h3 {font-size:24px;line-height:1.08;letter-spacing:-.04em;margin:11px 0}
 body.orbital-home #orbital-workspace .detail p {font-size:12px;line-height:1.65;color:#a7b7cb;margin:0 0 18px}
-body.orbital-home #orbital-workspace .detail a {display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--cyan);border-bottom:1px solid #67e8f955;padding-bottom:4px}
+/* Keep the existing JS link target, but remove the redundant preview CTA. */
+body.orbital-home #orbital-workspace #open-project {display:none!important;}
 body.orbital-home #orbital-workspace .project-list {display:grid;gap:0;border-top:1px solid var(--line);max-height:300px;overflow:auto}
 body.orbital-home #orbital-workspace .project-list a {display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;color:#b5c4d8}
 body.orbital-home #orbital-workspace .project-list a:hover,
@@ -153,10 +176,10 @@ body.orbital-home .footer{background:#080d17}
 /* Full-viewport world: one continuous scene with floating HUD. */
 body.orbital-home { --orbit-nav-height:80px; --orbit-gutter:clamp(20px,4vw,64px); }
 body.orbital-home .orbital-shell { position:relative; width:100%; margin:0; padding:0; isolation:isolate; }
-body.orbital-home .orbit-topbar { position:absolute; z-index:100; top:20px; left:var(--orbit-gutter); right:var(--orbit-gutter); display:flex; justify-content:space-between; align-items:center; gap:12px; pointer-events:none; }
+body.orbital-home .orbit-topbar { position:absolute; z-index:100; top:20px; left:var(--orbit-gutter); right:var(--orbit-gutter); display:flex; justify-content:flex-end; align-items:center; gap:12px; pointer-events:none; }
 body.orbital-home .orbit-actions { display:flex; align-items:center; gap:8px; pointer-events:auto; }
 body.orbital-home .orbit-status { pointer-events:none; }
-body.orbital-home #index-toggle, body.orbital-home #index-close { background:#101b2bdf; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font:500 12px Inter,system-ui,sans-serif; cursor:pointer; }
+body.orbital-home #index-toggle, body.orbital-home #index-close { background:#101b2bdf; color:var(--ink); border:1px solid var(--hud-line); border-radius:3px; padding:9px 12px; font:500 12px Inter,system-ui,sans-serif; cursor:pointer; }
 body.orbital-home #index-toggle[aria-expanded=true] { border-color:var(--cyan); color:var(--cyan); }
 body.orbital-home .workspace { display:block; position:relative; padding:0; width:100%; }
 body.orbital-home #orbital-workspace .scene { position:relative; width:100%; height:calc(100vh - var(--orbit-nav-height)); height:calc(100svh - var(--orbit-nav-height)); min-height:480px; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 48% 49%,#12345280,transparent 50%),radial-gradient(ellipse at 72% 64%,#28134c4f,transparent 55%),#050912; touch-action:none; user-select:none; cursor:grab; }
@@ -165,13 +188,27 @@ body.orbital-home #orbital-workspace .scene-title {position:absolute;left:var(--
 body.orbital-home #orbital-workspace .scene-title h1 {font-size:clamp(32px,3.7vw,55px);letter-spacing:-.055em;line-height:1.04;font-weight:600;margin:8px 0 0;}
 body.orbital-home #orbital-workspace .scene-title p {font-size:13px;}
 body.orbital-home #orbital-workspace .scene-footer {position:absolute;bottom:24px;left:var(--orbit-gutter);right:var(--orbit-gutter);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px;z-index:40;pointer-events:none;}
-body.orbital-home #orbital-workspace .hint {max-width:350px;justify-self:start;margin-inline-start:calc(max(12px, env(safe-area-inset-left, 0px)) - var(--orbit-gutter));}
+body.orbital-home #orbital-workspace .scene-info {display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;justify-self:start;margin-inline-start:calc(max(12px, env(safe-area-inset-left, 0px)) - var(--orbit-gutter));}
+body.orbital-home #orbital-workspace .hint {max-width:350px;}
 body.orbital-home #orbital-workspace .scene-footer .controls {justify-self:end;}
 body.orbital-home #orbital-workspace .orbit-about-link {color:var(--cyan);pointer-events:auto;display:inline-block;justify-self:center;align-self:end;white-space:nowrap;margin:0;font-size:12px;}
-body.orbital-home #orbital-workspace .detail {position:absolute;z-index:45;bottom:110px;left:var(--orbit-gutter);width:min(280px,calc(100% - 40px));padding:16px 18px;background:#0b1423dc;backdrop-filter:blur(14px);border:1px solid #34475e;border-radius:12px;box-shadow:0 15px 45px #0003;}
+body.orbital-home #orbital-workspace .detail {position:absolute;z-index:45;bottom:134px;left:var(--orbit-gutter);width:min(280px,calc(100% - 40px));padding:16px 18px;background:transparent;border:1px solid transparent;isolation:isolate;--hud-cut:16px;}
+/* Layered polygons preserve a crisp 1px chamfered preview outline. */
+body.orbital-home #orbital-workspace .detail::before,
+body.orbital-home #orbital-workspace .detail::after {
+  content:"";position:absolute;pointer-events:none;
+}
+body.orbital-home #orbital-workspace .detail::before {
+  inset:-1px;z-index:-2;background:linear-gradient(145deg,#67e8f9a0,#28638870 45%,#67e8f985);
+  clip-path:polygon(var(--hud-cut) 0,100% 0,100% calc(100% - var(--hud-cut)),calc(100% - var(--hud-cut)) 100%,0 100%,0 var(--hud-cut));
+}
+body.orbital-home #orbital-workspace .detail::after {
+  inset:0;z-index:-1;background:linear-gradient(145deg,#101e30,#0a1321 70%);
+  clip-path:polygon(calc(var(--hud-cut) - .5px) 0,100% 0,100% calc(100% - var(--hud-cut) + .5px),calc(100% - var(--hud-cut) + .5px) 100%,0 100%,0 calc(var(--hud-cut) - .5px));
+}
 body.orbital-home #orbital-workspace .detail h3 {font-size:21px;margin:7px 0;}
 body.orbital-home #orbital-workspace .detail p {margin-bottom:10px;}
-body.orbital-home #orbital-workspace .side {position:absolute;z-index:90;top:74px;right:var(--orbit-gutter);bottom:78px;width:min(310px,calc(100% - 40px));overflow:auto;display:flex;flex-direction:column;gap:16px;padding:20px;background:#0b1423ed;backdrop-filter:blur(18px);border:1px solid #34475e;border-radius:14px;box-shadow:0 15px 45px #0006;}
+body.orbital-home #orbital-workspace .side {position:absolute;z-index:90;top:74px;right:var(--orbit-gutter);bottom:78px;width:min(310px,calc(100% - 40px));overflow:auto;display:flex;flex-direction:column;gap:16px;padding:20px;background:#0b1423ed;backdrop-filter:blur(18px);border:1px solid var(--hud-line);border-radius:3px;box-shadow:0 15px 45px #0006;}
 body.orbital-home #orbital-workspace .side-top {gap:8px;}
 body.orbital-home #orbital-workspace .side-top .count {margin-left:auto;}
 body.orbital-home #orbital-workspace #index-close {font-size:19px;line-height:1;padding:4px 9px;}
@@ -192,28 +229,24 @@ body.orbital-home #orbital-workspace .node .node-label {font-size:11px;}
  body.orbital-home #orbital-workspace .scene-title h1 {font-size:30px;}
  body.orbital-home #orbital-workspace .scene-title p {font-size:11px;}
  body.orbital-home #orbital-workspace .scene-footer {bottom:14px;grid-template-columns:minmax(0,1fr);gap:8px;}
- body.orbital-home #orbital-workspace .scene-footer .hint {grid-row:1;}
+ body.orbital-home #orbital-workspace .scene-footer .scene-info {grid-row:1;}
  body.orbital-home #orbital-workspace .scene-footer .controls {grid-row:2;justify-self:start;}
  body.orbital-home #orbital-workspace .scene-footer .orbit-about-link {grid-row:3;justify-self:center;}
  body.orbital-home #orbital-workspace .hint {font-size:9px;max-width:100%;}
  body.orbital-home #orbital-workspace .controls {justify-content:flex-start;}
  body.orbital-home #orbital-workspace .controls button {min-height:36px;}
- body.orbital-home #orbital-workspace .detail {bottom:145px;padding:10px 12px;width:min(270px,calc(100% - 32px));}
+ body.orbital-home #orbital-workspace .detail {bottom:174px;padding:10px 12px;width:min(270px,calc(100% - 32px));}
  body.orbital-home #orbital-workspace .detail h3 {font-size:17px;margin:3px 0;}
  body.orbital-home #orbital-workspace .detail p {font-size:11px;line-height:1.4;margin-bottom:6px;}
- body.orbital-home #orbital-workspace .side {top:58px;bottom:149px;width:min(330px,calc(100% - 32px));}
+ body.orbital-home #orbital-workspace .side {top:58px;bottom:174px;width:min(330px,calc(100% - 32px));}
  body.orbital-home .read-more-content.show {max-height:5000px;}
 }
-/* The deployment date remains readable even on narrow screens. */
+/* The date sits on one line above the world navigation instructions. */
 body.orbital-home .orbit-status::before{flex-shrink:0;}
-body.orbital-home .orbit-update-date{white-space:nowrap;}
+body.orbital-home .orbit-update-text{white-space:nowrap;}
+body.orbital-home .orbit-update-date{font-variant-numeric:tabular-nums;}
 @media(max-width:480px){
- body.orbital-home .orbit-status{font-size:9px;gap:5px;letter-spacing:0;line-height:1.35;}
- body.orbital-home .orbit-update-text{display:flex;flex-direction:column;}
- body.orbital-home .orbit-update-label{font-size:8px;white-space:nowrap;}
- body.orbital-home .orbit-update-separator{display:none;}
- body.orbital-home .orbit-update-date{font-variant-numeric:tabular-nums;}
- body.orbital-home .orbit-status::before{width:6px;height:6px;}
+ body.orbital-home .orbit-status{font-size:9px;gap:5px;letter-spacing:.06em;line-height:1.35;}
 }
 
 /* Ground-level world: atmospheric depth, no screen-space grid. */
@@ -226,7 +259,7 @@ body.orbital-home #orbital-workspace .scene-title{max-width:340px;}
 
 /* The HUD remains outside the projection at smaller landscape widths. */
 @media (min-width:769px) and (max-width:1100px){
- body.orbital-home #orbital-workspace .detail{width:clamp(185px,24vw,240px);padding:12px 14px;bottom:105px;}
+ body.orbital-home #orbital-workspace .detail{width:clamp(185px,24vw,240px);padding:12px 14px;bottom:134px;}
  body.orbital-home #orbital-workspace .detail h3{font-size:18px;}
  body.orbital-home #orbital-workspace .detail p{font-size:11px;}
  body.orbital-home #orbital-workspace .scene-title{max-width:290px;}
