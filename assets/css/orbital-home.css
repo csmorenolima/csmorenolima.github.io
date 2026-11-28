@@ -204,7 +204,17 @@ body.orbital-home #orbital-workspace .node .node-label {font-size:11px;}
  body.orbital-home #orbital-workspace .side {top:58px;bottom:149px;width:min(330px,calc(100% - 32px));}
  body.orbital-home .read-more-content.show {max-height:5000px;}
 }
-@media(max-width:400px){body.orbital-home .orbit-status{font-size:0;gap:0;}body.orbital-home .orbit-status::before{width:7px;height:7px;}}
+/* The deployment date remains readable even on narrow screens. */
+body.orbital-home .orbit-status::before{flex-shrink:0;}
+body.orbital-home .orbit-update-date{white-space:nowrap;}
+@media(max-width:480px){
+ body.orbital-home .orbit-status{font-size:9px;gap:5px;letter-spacing:0;line-height:1.35;}
+ body.orbital-home .orbit-update-text{display:flex;flex-direction:column;}
+ body.orbital-home .orbit-update-label{font-size:8px;white-space:nowrap;}
+ body.orbital-home .orbit-update-separator{display:none;}
+ body.orbital-home .orbit-update-date{font-variant-numeric:tabular-nums;}
+ body.orbital-home .orbit-status::before{width:6px;height:6px;}
+}
 
 /* Ground-level world: atmospheric depth, no screen-space grid. */
 body.orbital-home #orbital-workspace .scene{background:radial-gradient(ellipse at 50% 79%,#064cb655,transparent 34%),radial-gradient(ellipse at 50% 39%,#0b235c55,transparent 43%),radial-gradient(ellipse at 78% 20%,#28175866,transparent 54%),linear-gradient(180deg,#040812 0%,#080f25 70%,#040d20 100%);}
