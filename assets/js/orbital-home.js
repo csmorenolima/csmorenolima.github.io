@@ -268,11 +268,14 @@ function drawOrbitMesh(near){
   for(let k=0;k<60;k++){const p=trackPoint(k/60*Math.PI*2,tier);if(!p||p.near!==near)continue;const r=k%10===0?1.45:.7;ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);}ctx.fill();
  }ctx.restore();
 }
-// Cursor wake: hollow neon pixels, drawn on the
-// existing world canvas. Fixed-size pool, no extra canvas, blur or DOM nodes.
+// Homepage cursor wake: an independent viewport overlay, not part of the 3D world.
+// One fixed-size pool; no pointer interception, no scroll-height canvas, idle when empty.
+function initHomepageCursorTrail(){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let overlay=null,ctx=null,raf=0,viewWidth=0,viewHeight=0,dpr=1;
 const cursorSpecks=Array.from({length:64},()=>({born:-Infinity,x:0,y:0,vx:0,vy:0,r:1,life:0,bright:false}));
 let speckSlot=0,cursorLast=null;
-function clearCursorSpecks(){cursorLast=null;for(const p of cursorSpecks)p.born=-Infinity;}
+
 function emitCursorSpeck(x,y,now){
  const p=cursorSpecks[speckSlot];speckSlot=(speckSlot+1)%cursorSpecks.length;
  const a=Math.random()*Math.PI*2,spread=Math.random()*5,speed=6+Math.random()*15;
@@ -280,26 +283,57 @@ function emitCursorSpeck(x,y,now){
  p.vx=Math.cos(a)*speed;p.vy=Math.sin(a)*speed-6;
  p.born=now;p.life=420+Math.random()*330;p.r=1.25+Math.random()*1.65;p.bright=Math.random()<.18;
 }
-scene.addEventListener('pointermove',e=>{
- if(!running||profileMotion.matches||!e.isPrimary||(e.pointerType!=='mouse'&&e.pointerType!=='pen')||e.buttons||drag||e.target.closest('.scene-footer')){cursorLast=null;return;}
- const rect=scene.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,now=performance.now();
- if(x<0||x>width||y<0||y>height){cursorLast=null;return;}
- if(!cursorLast||now-cursorLast.time>150){cursorLast={x,y,time:now};emitCursorSpeck(x,y,now);return;}
- const dx=x-cursorLast.x,dy=y-cursorLast.y,d=Math.hypot(dx,dy);
- if(d<7)return;
- const count=Math.min(8,Math.max(1,Math.floor(d/8)));
- for(let i=1;i<=count;i++){const t=i/count;emitCursorSpeck(x-dx*(1-t),y-dy*(1-t),now);}
- cursorLast={x,y,time:now};
-},{passive:true});
-scene.addEventListener('pointerleave',()=>{cursorLast=null;});
-scene.addEventListener('pointerdown',()=>{cursorLast=null;},{passive:true});
-window.addEventListener('blur',clearCursorSpecks);
-profileMotion.addEventListener?.('change',clearCursorSpecks);
+
+ function resizeOverlay(){
+  if(!overlay)return;
+  viewWidth=window.innerWidth;viewHeight=window.innerHeight;
+  dpr=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(2200000/Math.max(1,viewWidth*viewHeight)));
+  overlay.width=Math.max(1,Math.round(viewWidth*dpr));overlay.height=Math.max(1,Math.round(viewHeight*dpr));
+  ctx.setTransform(overlay.width/Math.max(1,viewWidth),0,0,overlay.height/Math.max(1,viewHeight),0,0);
+ }
+ function ensureOverlay(){
+  if(overlay)return !!ctx;
+  overlay=document.createElement('canvas');overlay.id='homepage-cursor-trail';overlay.setAttribute('aria-hidden','true');
+  Object.assign(overlay.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'1100',display:'none'});
+  ctx=overlay.getContext('2d');if(!ctx)return false;
+  document.body.appendChild(overlay);resizeOverlay();return true;
+ }
+ function clearCursorSpecks(){
+  cursorLast=null;for(const p of cursorSpecks)p.born=-Infinity;
+  if(raf){cancelAnimationFrame(raf);raf=0;}
+  if(ctx){ctx.clearRect(0,0,viewWidth,viewHeight);overlay.style.display='none';}
+ }
+ function tick(now){
+  raf=0;if(motion.matches||document.hidden){clearCursorSpecks();return;}
+  ctx.clearRect(0,0,viewWidth,viewHeight);
+  if(drawCursorSpecks(now))raf=requestAnimationFrame(tick);
+  else overlay.style.display='none';
+ }
+ function wake(){if(!raf){overlay.style.display='block';raf=requestAnimationFrame(tick);}}
+ document.addEventListener('pointermove',e=>{
+  if(motion.matches||document.hidden||!e.isPrimary||(e.pointerType!=='mouse'&&e.pointerType!=='pen')||e.buttons){cursorLast=null;return;}
+  const x=e.clientX,y=e.clientY,now=performance.now();
+  if(x<0||x>window.innerWidth||y<0||y>window.innerHeight){cursorLast=null;return;}
+  if(!ensureOverlay())return;
+  if(!cursorLast||now-cursorLast.time>150){cursorLast={x,y,time:now};emitCursorSpeck(x,y,now);wake();return;}
+  const dx=x-cursorLast.x,dy=y-cursorLast.y,d=Math.hypot(dx,dy);
+  if(d<7)return;
+  const count=Math.min(8,Math.max(1,Math.floor(d/8)));
+  for(let i=1;i<=count;i++){const t=i/count;emitCursorSpeck(x-dx*(1-t),y-dy*(1-t),now);}
+  cursorLast={x,y,time:now};wake();
+ },{passive:true,capture:true});
+ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)cursorLast=null;},{passive:true});
+ document.addEventListener('pointerdown',()=>{cursorLast=null;},{passive:true,capture:true});
+ window.addEventListener('scroll',()=>{cursorLast=null;},{passive:true});
+ window.addEventListener('resize',()=>{clearCursorSpecks();resizeOverlay();},{passive:true});
+ window.addEventListener('blur',clearCursorSpecks);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearCursorSpecks();});
+ motion.addEventListener?.('change',clearCursorSpecks);
 function drawCursorSpecks(now){
- if(profileMotion.matches)return;
+
  // Batch hollow squares into four fade levels and two colours. No per-particle shadows.
  const active=[];for(const p of cursorSpecks){const age=Math.max(0,now-p.born);if(age>=p.life)continue;const t=age/p.life;active.push({p,age:age/1000,t,bucket:Math.min(3,Math.floor(t*4))});}
- if(!active.length)return;
+ if(!active.length)return false;
  ctx.save();ctx.globalCompositeOperation='screen';
  for(const bright of [false,true])for(let b=0;b<4;b++){
   ctx.beginPath();let found=false;
@@ -307,7 +341,11 @@ function drawCursorSpecks(now){
   if(found){ctx.strokeStyle=bright?'#82e8ff':'#20a2ff';ctx.lineWidth=.75;ctx.globalAlpha=(bright?.78:.56)*(1-b*.23);ctx.stroke();}
  }
  ctx.restore();
+ return true;
 }
+
+}
+initHomepageCursorTrail();
 function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min((now-last)/1000||0,.10);last=now;
  if(!paused&&!hover&&!focused&&!drag&&!profileMotion.matches){rotation+=dt*.12;hoverClock+=dt;}
  if(keys.has('w'))move(0,-dt*2.5);if(keys.has('s'))move(0,dt*2.5);if(keys.has('a'))move(-dt*2.5,0);if(keys.has('d'))move(dt*2.5,0);
@@ -384,7 +422,6 @@ function draw(now){frame=0;if(!running||document.hidden)return;const dt=Math.min
  // A few ordinary dots, no extra canvas, blur pass or per-frame mesh rebuild.
  if(!profileMotion.matches&&!paused){for(let i=0;i<3;i++){const t=(hoverClock*.18+i*.33)%1;if(t>.34)continue;const u=t/.34,a=i*2.4+u*.9,r=1.3+u*.8,y=layout.footY+(layout.headY-layout.footY)*(.16+u*.56);const p=point(Math.cos(a)*r,y,Math.sin(a)*r);const fade=Math.sin(u*Math.PI);if(p){dot(p,3.2,`rgba(25,134,255,${fade*.13})`);dot(p,1.3,`rgba(129,232,255,${fade*.68})`);}}}
  ctx.restore();
- drawCursorSpecks(now);
  visible.forEach((p,i)=>{const el=nodes.children[i],a=rotation+i*2*Math.PI/visible.length,seed=projects.indexOf(p)*1.73,bob=profileMotion.matches?0:Math.sin(hoverClock*.92+seed)*.13,drift=profileMotion.matches?0:Math.sin(hoverClock*.61+seed)*.035,pt=trackPoint(a,p.orbitTier,drift,bob);el.dataset.orbitLevel=String(p.orbitTier);if(!pt){el.style.visibility='hidden';return;}el.style.visibility='visible';const scale=clamp(pt.s/(width<680?52:65),.55,1.85);el.style.transform=`translate(${pt.x-48}px,${pt.y-50}px) scale(${scale})`;el.style.zIndex=pt.near?10+Math.max(0,Math.round(25-pt.z)):3;el.style.opacity=pt.near?'1':'.77';});
  frame=requestAnimationFrame(draw);
 }
@@ -398,7 +435,7 @@ for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{filter=
 
 const workspace=document.getElementById('orbital-workspace'),topbar=document.getElementById('orbit-topbar'),bottom=document.getElementById('orbit-bottom');
 let frame=0,running=false,onscreen=true;
-function syncFrame(){running=onscreen&&!document.hidden;if(running&&!frame){last=0;sceneKey='';frame=requestAnimationFrame(draw);}else if(!running){clearCursorSpecks();if(frame){cancelAnimationFrame(frame);frame=0;}}}
+function syncFrame(){running=onscreen&&!document.hidden;if(running&&!frame){last=0;sceneKey='';frame=requestAnimationFrame(draw);}else if(!running){if(frame){cancelAnimationFrame(frame);frame=0;}}}
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{onscreen=entries[0].isIntersecting;syncFrame();}).observe(scene);
 document.addEventListener('visibilitychange',syncFrame);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');motion.addEventListener?.('change',e=>{paused=e.matches;updatePause();});
