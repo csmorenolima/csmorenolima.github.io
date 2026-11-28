@@ -1,0 +1,57 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stamp portfolio deployment date
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $path = (Resolve-Path 'index.html').Path
+          $html = [System.IO.File]::ReadAllText($path)
+          $now = [DateTime]::UtcNow
+          $culture = [System.Globalization.CultureInfo]::InvariantCulture
+          $iso = $now.ToString('yyyy-MM-dd', $culture)
+          $label = $now.ToString('dd MMM yyyy', $culture).ToUpperInvariant()
+          $pattern = [regex]::new('(?s)<!-- site-update:start -->.*?<!-- site-update:end -->')
+          if ($pattern.Matches($html).Count -ne 1) {
+            throw 'Expected exactly one site-update marker pair in index.html. Install the deployment-date homepage first.'
+          }
+          $replacement = '<!-- site-update:start --><time class="orbit-update-date" datetime="{0}">{1}</time><!-- site-update:end -->' -f $iso, $label
+          $html = $pattern.Replace($html, $replacement, 1)
+          [System.IO.File]::WriteAllText($path, $html, [System.Text.UTF8Encoding]::new($false))
+          Write-Host "Portfolio build date: $label (UTC) | Run: $env:GITHUB_RUN_NUMBER"
+
+      - name: Upload static website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
