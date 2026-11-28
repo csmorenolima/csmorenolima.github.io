@@ -98,10 +98,10 @@ function renderHologram(source,matte,mode){
  for(let i=0;i<lum.length;i++){const k=i*4;lum[i]=(source.data[k]*.2126+source.data[k+1]*.7152+source.data[k+2]*.0722)/255;
   if(matte[i]>.85){hist[Math.round(lum[i]*255)]++;total++;}}
  const percentile=p=>{let n=0;for(let j=0;j<256;j++){n+=hist[j];if(n>=total*p)return j/255;}return 1;};
- // Black point and highlight point adapt to the actual photograph, preserving
- // dark skin, eyes, hair and fabric rather than adding an opaque cyan wash.
- const lo=percentile(.035),hi=Math.max(lo+.30,percentile(.985));
- const palette=[[0,2,9,26],[.18,3,22,62],[.38,5,63,137],[.58,5,119,204],[.78,18,202,250],[.93,108,243,255],[1,225,255,255]];
+ // Keep the original photographic luminance and geometry. Reserve headroom
+ // for bright skin reflections instead of mapping them to near-white cyan.
+ const lo=percentile(.035),hi=Math.max(lo+.40,percentile(.998),.86);
+ const palette=[[0,2,9,26],[.18,3,22,62],[.38,5,63,137],[.58,8,112,190],[.78,24,162,218],[.93,75,197,235],[1,135,223,246]];
  const lut=Array.from({length:1024},(_,i)=>{const t=i/1023;let j=0;while(j<palette.length-2&&t>palette[j+1][0])j++;const a=palette[j],b=palette[j+1],f=(t-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f];});
  const noise=(x,y)=>{let n=Math.imul(x+139,374761393)+Math.imul(y+71,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};
  const span=Math.max(1,bounds.bottom-bounds.top),get=(x,y)=>alpha[(Math.max(0,Math.min(PH-1,y))*W+Math.max(0,Math.min(W-1,x)))*4+3]/255;
@@ -111,9 +111,12 @@ function renderHologram(source,matte,mode){
   const n=noise(x,y),wave=.022*Math.sin(x*.035)+.016*Math.sin(x*.093);
   const dissolve=smooth(.66,.99,v+wave+(n-.5)*.045),fade=1-dissolve;
   finalMask[i]=m*fade;
-  let l=lum[i];if(x>2&&x<W-3&&y>2&&y<PH-3&&m>.95){const avg=(lum[i-2]+lum[i+2]+lum[i-W*2]+lum[i+W*2])*.25;l+=.28*(l-avg);}
+  let l=lum[i];if(x>2&&x<W-3&&y>2&&y<PH-3&&m>.95){const avg=(lum[i-2]+lum[i+2]+lum[i-W*2]+lum[i+W*2])*.25;l+=.12*(l-avg);}
   let t=Math.max(0,Math.min(1,(l-lo)/(hi-lo)));
-  t=t*t*(3-2*t); // real contrast: shadows stay dark, highlights retain detail
+  // Mild contrast plus a continuous highlight shoulder. No facial reshaping,
+  // spatial blur, skin replacement, or changes to the alpha/contour.
+  t=.55*t+.45*t*t*(3-2*t);
+  if(t>.58)t=.58+(t-.58)/(1+1.5*(t-.58));
   const col=lut[Math.round(t*1023)];
   const scan=y%5===0?.95:1,grain=.98+.04*n;
   d.data[k]=col[0]*scan*grain;d.data[k+1]=col[1]*scan*grain;d.data[k+2]=col[2]*scan*grain;
