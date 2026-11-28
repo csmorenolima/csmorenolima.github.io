@@ -540,27 +540,8 @@ body .ps-work .project-card > a[href$="/enova/"] .project-image {
   --card-fit: auto 88%;
 }
 
-/* Engineering has two single-card groups: sit them side by side */
-@media (min-width: 900px) {
-  body[data-category="engineering"] .ps-work > .container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-  }
-
-  body[data-category="engineering"] .ps-work .ps-head {
-    grid-column: 1 / -1;
-  }
-
-  body[data-category="engineering"] .ps-work .project-group {
-    margin-bottom: 0;
-  }
-
-  body[data-category="engineering"] .ps-work .project-carousel-track {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+/* Both category landings use the same project-group flow and card grid.
+   Single-project groups occupy one regular grid column, not the full row. */
 
 /* Home: eight cards sit best in a 4 x 2 grid on wide screens */
 @media (min-width: 1100px) {
