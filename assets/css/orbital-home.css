@@ -6,8 +6,54 @@ body.home-page.orbital-home {
   --ps-accent:#67e8f9; --hud-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; --hud-line:#67e8f94d; background:var(--bg); color:var(--ink); text-align:left;
 }
 body.orbital-home [hidden]{display:none!important}
-body.orbital-home .header{background:rgba(9,14,25,.96);border-color:#ffffff12;position:sticky;top:0;z-index:1000;backdrop-filter:blur(12px)}
-body.orbital-home .header .nav{width:min(1500px,100%);max-width:1500px;padding:0 clamp(20px,4vw,64px);min-height:80px;gap:18px}
+/* Full-width smoked glass: restrained, uneven specular rims and a
+   clear dark centre. Geometry is unchanged from the original navbar. */
+body.orbital-home .header {
+  position:sticky;top:0;z-index:1000;
+  padding:0;border-radius:0;
+  --glass-tint:#101a29;
+  --glass-rims:
+    linear-gradient(90deg,#d6efff22 0%,#eaf7ffb0 14%,#eaf7ff70 25%,#c0dfff20 48%,#c0dfff32 69%,#e4f3ff88 88%,#d6efff25 100%) top / 100% 1px no-repeat,
+    linear-gradient(90deg,#8ae5ff18 0%,#a5ecff68 12%,#a5ecff28 27%,#a9c8ff12 55%,#b2a4ff50 88%,#c0c9ff1a 100%) bottom / 100% 1px no-repeat,
+    linear-gradient(180deg,#d9f2ff28,transparent 45%,#8edfff10) left / 1px 100% no-repeat,
+    linear-gradient(180deg,#d9f2ff30,transparent 48%,#d5bcff24) right / 1px 100% no-repeat,
+    linear-gradient(180deg,#e6f6ff10 0%,#a9d9ff07 4%,transparent 22%,transparent 78%,#060c2626 95%,#a6c8ff08 100%),
+    radial-gradient(ellipse at 9% 112%,rgba(24,195,255,.11),transparent 40%),
+    radial-gradient(ellipse at 92% 115%,rgba(107,77,255,.12),transparent 44%),
+    radial-gradient(ellipse at 76% -65%,rgba(68,155,236,.09),transparent 45%);
+  background:var(--glass-rims),var(--glass-tint);
+  border:0;border-bottom:1px solid transparent;
+  box-shadow:inset 0 2px 3px -3px rgba(235,249,255,.36),
+    inset 0 -8px 12px -12px rgba(0,5,29,.48),
+    0 4px 14px rgba(0,0,0,.16);
+}
+body.orbital-home .header .nav {
+  width:min(1500px,100%);max-width:1500px;
+  padding:0 clamp(20px,4vw,64px);min-height:80px;gap:18px;
+}
+/* Smoked centre: maintain readable labels without heavy frosting. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body.orbital-home .header {
+    --glass-tint:rgba(9,14,25,.74);
+    -webkit-backdrop-filter:blur(2px) saturate(108%);
+    backdrop-filter:blur(2px) saturate(108%);
+  }
+}
+body.orbital-home .header .nav-links > li > a {
+  color:#dce7f5;
+  text-shadow:0 1px 3px #030711b3;
+  transition:color .2s ease,text-shadow .2s ease;
+}
+body.orbital-home .header .nav-links > li > a[aria-current="page"] {color:var(--cyan);}
+body.orbital-home .header .nav-links > li > a:is(:hover,:focus-visible) {
+  color:var(--cyan);text-shadow:0 0 12px rgba(103,232,249,.35);
+}
+@media(prefers-reduced-transparency:reduce) {
+  body.orbital-home .header {--glass-tint:#101a29;-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.orbital-home .header .nav-links > li > a {transition:none;}
+}
 body.orbital-home .header .logo{font:800 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--ink);white-space:nowrap}
 /* One-shot terminal typing: reserve the full logo width so navigation never shifts. */
 body.orbital-home .header .logo .orbit-logo-type{display:inline-block;white-space:nowrap;color:inherit;}
@@ -157,7 +203,17 @@ body.orbital-home #orbital-workspace .scene-title p{color:var(--muted)}
 body.orbital-home .orbital-home-main>.section>.container{width:min(1200px,100% - 2.5rem);max-width:1200px;margin-inline:auto;padding:0}
 body.orbital-home .about{background:#0d1625;border-top:1px solid #ffffff12}
 body.orbital-home .section-title{color:var(--ink);text-align:left;margin-bottom:2rem}
-body.orbital-home .orbit-about-intro{color:var(--muted);max-width:65ch;margin:0 0 2rem;line-height:1.7}
+/* One continuous accent alongside the About heading and its existing quote. */
+body.orbital-home #about .orbit-about-heading {
+  position:relative;margin:0 0 2rem;padding:4px 0 4px clamp(16px,2.2vw,26px);
+}
+body.orbital-home #about .orbit-about-heading::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:2px;background:var(--cyan);
+}
+body.orbital-home #about .orbit-about-heading .section-title {
+  color:var(--cyan);margin:0 0 .5rem;text-align:left;
+}
+body.orbital-home .orbit-about-intro{color:var(--muted);max-width:none;margin:0;line-height:1.7}
 body.orbital-home .about-text{color:var(--ink);text-align:left!important}
 body.orbital-home .about-image img{max-height:420px;object-fit:cover;border:1px solid var(--line);border-radius:var(--portfolio-ui-corner,3px)}
 body.orbital-home .skill-category{background:#101c2c;border:1px solid var(--hud-line);border-radius:var(--portfolio-ui-corner,3px);box-shadow:none}
@@ -176,7 +232,20 @@ body.orbital-home .footer-section a:hover{color:var(--cyan);}
 body.orbital-home .footer-intro .footer-brand{color:var(--ink)!important;}
 body.orbital-home .footer-bottom{border-color:var(--line);color:var(--muted);font-size:.85rem;padding-top:1.5rem;}
 @media(max-width:640px){body.orbital-home .footer-content{grid-template-columns:1fr;gap:1.5rem;}}
-@media(max-width:768px){body.orbital-home .header .nav{min-height:64px}body.orbital-home .header .nav-links.is-open{display:flex;position:absolute;top:100%;left:0;right:0;padding:20px;background:#0d1625;flex-direction:column;align-items:stretch;gap:18px}body.orbital-home .nav-projects-dropdown .dropdown-menu{position:static;box-shadow:none;margin-top:8px}body.orbital-home .orbit-bottom{flex-direction:column}body.orbital-home .about-content{gap:2rem}}
+@media(max-width:768px){
+  body.orbital-home .header .nav{min-height:64px;}
+  body.orbital-home .header .nav-links{display:none;}
+  body.orbital-home .header .nav-links.is-open{
+    display:flex;position:absolute;top:100%;left:0;right:0;
+    max-height:calc(100dvh - 64px);overflow:auto;padding:20px;
+    background:#111d2e;border-bottom:1px solid #a4d3ff38;
+    box-shadow:inset 0 1px 0 #ffffff15,0 12px 28px #0003;
+    flex-direction:column;align-items:stretch;gap:18px;
+  }
+  body.orbital-home .nav-projects-dropdown .dropdown-menu{position:static;box-shadow:none;margin-top:8px}
+  body.orbital-home .orbit-bottom{flex-direction:column}
+  body.orbital-home .about-content{gap:2rem}
+}
 @media(prefers-reduced-motion:reduce){body.orbital-home #orbital-workspace *{transition:none!important}body.orbital-home .read-more-content{transition:none}}
 
 /* Full-viewport world: one continuous scene with floating HUD. */
