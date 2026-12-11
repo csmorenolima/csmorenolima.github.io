@@ -223,7 +223,7 @@ body.orbital-home .read-more-inner p{text-align:left}
 body.orbital-home .orbit-blob{background:#0d1625;padding:0 20px 30px;text-align:center}
 body.orbital-home #activePlayBtn{font:600 13px Inter,system-ui,sans-serif;border-radius:var(--portfolio-ui-corner,3px);border:1px solid #67e8f955;color:var(--cyan);background:#15283a;padding:10px 18px;cursor:pointer}
 /* Home/Work footer — align with the content grid, not the immersive HUD. */
-body.orbital-home .footer{background:#080d17;border-top:1px solid var(--line);color:var(--ink);}
+body.orbital-home .footer{background:#0d1625;border-top:1px solid var(--line);color:var(--ink);}
 body.orbital-home .footer > .container{width:min(1200px,calc(100% - 2.5rem));max-width:1200px;margin-inline:auto;padding-inline:0;}
 body.orbital-home .footer-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-bottom:2rem;}
 body.orbital-home .footer-section h3{color:var(--cyan);font:600 .8rem/1.5 var(--hud-mono);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .85rem;}
@@ -344,7 +344,8 @@ body.orbital-home #contact.ps-cta {
   isolation:isolate;
   overflow:hidden;
   padding:clamp(3.5rem,6vw,5.5rem) 0;
-  border-top:1px solid var(--line);
+  border-top:1px solid;
+  border-image:linear-gradient(90deg,transparent,#67e8f966,transparent) 1;
   background:
     radial-gradient(50rem 26rem at 85% 0%,rgba(139,92,246,.45),transparent 70%),
     radial-gradient(40rem 24rem at 5% 100%,rgba(56,189,248,.22),transparent 70%),
@@ -394,3 +395,26 @@ body.orbital-home #contact .ps-btn:is(:hover,:focus-visible) {background:#1a3245
 body.orbital-home #contact .ps-btn--primary:is(:hover,:focus-visible) {background:#b4f5ff;color:#07111d;}
 @media(max-width:420px){body.orbital-home #contact .ps-btn{width:100%;}}
 @media(prefers-reduced-motion:reduce){body.orbital-home #contact .ps-btn{transition:none;}}
+
+/* Certifications */
+body.orbital-home #certifications{scroll-margin-top:90px;border-top:1px solid #ffffff12;padding:clamp(3rem,5vw,4.5rem) 0}
+body.orbital-home .cert-intro{color:var(--muted);font-size:.95rem;line-height:1.6;margin:0 0 1.5rem;max-width:60ch}
+body.orbital-home #certifications .section-title{margin-bottom:.5rem}
+body.orbital-home .cert-list{list-style:none;margin:0;padding:0;border-top:1px solid #a0b9dc38}
+body.orbital-home .cert-item{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:1.25rem;padding:.9rem 0;border-bottom:1px solid #a0b9dc38}
+body.orbital-home .cert-code{color:var(--muted);font-family:var(--hud-mono);font-size:.8rem;letter-spacing:.06em}
+body.orbital-home .cert-info{border-left:1px solid #a0b9dc38;padding-left:1.25rem}
+body.orbital-home .cert-info h3{color:var(--ink);font-size:1rem;font-weight:700;margin:0}
+body.orbital-home .cert-info p{color:var(--muted);font-size:.85rem;margin:.15rem 0 0}
+body.orbital-home .cert-verify{color:var(--cyan);font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+body.orbital-home .cert-verify:is(:hover,:focus-visible){color:#b4f5ff}
+@media(max-width:560px){body.orbital-home .cert-item{grid-template-columns:1fr auto;gap:.5rem 1rem}body.orbital-home .cert-code{grid-column:1/-1}body.orbital-home .cert-info{border-left:0;padding-left:0}}
+
+/* Certifications: the same grid mesh as the contact section, without its gradient. */
+body.orbital-home #certifications{position:relative;isolation:isolate;overflow:hidden}
+body.orbital-home #certifications::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#67e8f90a 1px,transparent 1px),linear-gradient(90deg,#67e8f90a 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at center,#000,transparent 85%);
+}
