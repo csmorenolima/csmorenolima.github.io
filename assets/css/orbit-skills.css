@@ -1,0 +1,15 @@
+/* Quiet skills strip: no cards, frames or visible controls. */
+body.orbital-home .orbit-skills{background:#0d1625;border-block:1px solid #25354b;position:relative;min-width:0;scroll-margin-top:90px}
+body.orbital-home .orbit-skills-inner{width:100%;min-width:0;position:relative}
+body.orbital-home .orbit-skills-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body.orbital-home .orbit-skills-track{display:flex;align-items:center;gap:32px;overflow-x:auto;overscroll-behavior-inline:contain;list-style:none;margin:0;padding:0 28px;height:72px;scrollbar-width:none;min-width:0;touch-action:pan-x pan-y;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+body.orbital-home .orbit-skills-track::-webkit-scrollbar{display:none}
+body.orbital-home .orbit-skills-track:focus-visible{outline:1px solid var(--cyan);outline-offset:-2px;mask-image:none}
+body.orbital-home .orbit-skill{display:flex;flex:0 0 auto;align-items:center;gap:9px;white-space:nowrap;color:var(--muted);user-select:none}
+body.orbital-home .orbit-skill-icon{display:grid;place-items:center;width:23px;height:25px;color:#70b8ca;flex:none}
+body.orbital-home .orbit-skill-icon i{font-size:19px;filter:drop-shadow(0 0 2px #67e8f925);transition:color .2s}
+body.orbital-home .orbit-skill-name{font:500 12px/1.4 Inter,system-ui,sans-serif;color:#a2b2c9}
+body.orbital-home .orbit-skill:hover .orbit-skill-icon{color:var(--cyan)}
+body.orbital-home .orbit-skill:hover .orbit-skill-name{color:var(--ink)}
+@media(max-width:600px){body.orbital-home .orbit-skills-track{height:66px;gap:24px;padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){body.orbital-home .orbit-skill-icon i{transition:none}}
