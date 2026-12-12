@@ -778,6 +778,165 @@
             }
         }
     </style>
+    <!-- About Me: homepage-only editorial layout. -->
+    <style>
+        body.orbital-home #about {
+            padding: clamp(3rem, 5.5vw, 5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+        }
+        body.orbital-home #about .section-title {
+            color: var(--ink);
+            text-align: left;
+            margin: 0 0 clamp(1.6rem, 3vw, 2.5rem);
+        }
+        body.orbital-home #about .section-title,
+        body.orbital-home #certifications .section-title {
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        body.orbital-home #about .section-title::before,
+        body.orbital-home #certifications .section-title::before {
+            content: "";
+            flex: 0 0 3px;
+            height: 0.9em;
+            background: var(--cyan);
+            border-radius: 1px;
+        }
+        body.orbital-home #about .about-content {
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            grid-template-areas: "intro photos" "signature photos";
+            grid-template-rows: auto 1fr;
+            column-gap: clamp(1.5rem, 3.2vw, 3rem);
+            row-gap: 1.5rem;
+            align-items: start;
+        }
+        body.orbital-home #about .about-project-photos {
+            grid-area: photos;
+            display: grid;
+            gap: .8rem;
+            min-width: 0;
+            align-self: start;
+        }
+        body.orbital-home #about .about-project-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1.85 / 1;
+            object-fit: cover;
+            border: 1px solid #67e8f980;
+            border-radius: var(--portfolio-ui-corner, 3px);
+            box-shadow: 0 0 12px #67e8f910;
+        }
+        body.orbital-home #about .about-project-photo--design { aspect-ratio: auto; object-position: 50% 58%; }
+        body.orbital-home #about .about-project-photo--engineering { object-position: center; }
+        body.orbital-home #about .about-text {
+            grid-area: intro;
+            min-width: 0;
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--ink);
+            container-type: inline-size;
+        }
+        body.orbital-home #about .about-headline {
+            font-size: clamp(1.25rem, 2.2vw, 2.65rem);
+            font-size: clamp(1.25rem, 5.1cqi, 2.65rem);
+            line-height: 1.14;
+            font-weight: 650;
+            letter-spacing: -.045em;
+            margin: 0 0 1.5rem;
+            max-width: none;
+            white-space: nowrap;
+        }
+        body.orbital-home #about .about-role {
+            font-size: 1.15rem;
+            margin: 0 0 .3rem;
+        }
+        body.orbital-home #about .about-role strong { color: var(--cyan); font-weight: 700; }
+        body.orbital-home #about .about-aside {
+            font-size: .95rem;
+            color: var(--muted);
+            margin: 0 0 1.25rem;
+            max-width: 64ch;
+        }
+        body.orbital-home #about .about-creative { margin: 0 0 1.25rem; max-width: 64ch; }
+        body.orbital-home #about .read-more-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: .65rem;
+            color: var(--cyan);
+            font-size: .9rem;
+            font-weight: 600;
+            padding: .5rem 0;
+            text-align: left;
+            min-height: 44px;
+            transform: none;
+        }
+        body.orbital-home #about .read-more-toggle:hover { color: var(--ink); }
+        body.orbital-home #about .read-more-content.show {
+            max-height: none;
+            overflow: visible;
+            margin-top: 2rem;
+        }
+        body.orbital-home #about .read-more-inner {
+            background: transparent;
+            border-top: 1px solid var(--line);
+            border-radius: 0;
+            padding: 2rem 0 0;
+        }
+        body.orbital-home #about .read-more-inner h4 {
+            color: var(--ink);
+            font-size: 1.3rem;
+            margin: 0 0 1.5rem;
+            text-align: center;
+        }
+        body.orbital-home #about .read-more-inner h5 {
+            color: var(--cyan);
+            font-size: 1.05rem;
+            font-weight: 650;
+            margin: 0 0 .9rem;
+            text-align: left;
+        }
+        body.orbital-home #about .two-column-content { gap: clamp(1.5rem, 4vw, 3.5rem); margin: 0; }
+        body.orbital-home #about .read-more-inner p {
+            text-align: justify;
+            color: var(--muted);
+            font-size: .95rem;
+            line-height: 1.75;
+            max-width: none;
+            margin: 0 0 1rem;
+        }
+        body.orbital-home #about .read-more-inner p:last-child { margin-bottom: 0; }
+        body.orbital-home #about .about-signature {
+            grid-area: signature;
+            align-self: center;
+            margin: 0;
+            padding: 1.25rem 0 0;
+            border-top: 1px solid var(--line);
+            text-align: center;
+        }
+        body.orbital-home #about .about-signature blockquote {
+            color: var(--muted);
+            font-size: .95rem;
+            font-style: italic;
+            max-width: 68ch;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        body.orbital-home #about .orbit-blob { background: transparent; padding: 1rem 0 0; }
+        @media (max-width: 768px) {
+            body.orbital-home #about .about-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "photos" "signature"; grid-template-rows: auto; gap: 1.5rem; }
+            body.orbital-home #about .about-project-photos { gap: .75rem; }
+            body.orbital-home #about .about-headline {
+                font-size: clamp(1.65rem, 4.8vw, 2.3rem);
+                white-space: normal;
+                text-wrap: balance;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.orbital-home #about .read-more-toggle,
+            body.orbital-home #about #readMoreIcon { transition: none; }
+        }
+    </style>
 </head>
 
 <body class="home-page orbital-home">
@@ -809,7 +968,7 @@
                     </div>
                     <div class="workspace" id="orbital-workspace">
 <section class="scene" id="scene" tabindex="0" aria-label="Interactive world. Drag or use arrows to look around. W A S D to move. Plus and minus to approach or retreat. Space pauses the orbit. Shift and drag pans."><div class="scene-title"><span class="eyebrow">DevOps × Development × Design</span><h1>Carla Sofia Lima</h1><p>Step inside the orbit.</p></div><span class="orbit-status"><span class="orbit-update-text"><span class="orbit-update-label">LAST UPDATED<span class="orbit-update-separator"> · </span></span><!-- site-update:start --><span class="orbit-update-date">UNAVAILABLE</span><!-- site-update:end --></span></span><canvas id="mesh" aria-hidden="true"></canvas>
-<div class="portrait" id="portrait" aria-hidden="true"><div class="portrait-projection"><div class="portrait-surface"></div></div></div><div id="nodes"></div><div class="scene-footer"><div class="scene-info"><div class="controls" aria-label="Orbit controls"><button id="pause" type="button">Pause orbit</button><button id="minus" type="button" aria-label="Zoom out">−</button><button id="plus" type="button" aria-label="Zoom in">+</button><button id="pan" type="button" aria-pressed="false">Pan</button><button id="reset" type="button">Reset view</button></div><div class="hint">Drag to look around · WASD to move · Scroll to approach<br>Shift + drag to pan · Hover to preview · Click to explore</div></div><a href="#about" class="orbit-about-link">About me ↓</a></div></section>
+<div class="portrait" id="portrait" data-cutout="/assets/aboutMePhoto.jpg" aria-hidden="true"><div class="portrait-projection"><div class="portrait-surface"></div></div></div><div id="nodes"></div><div class="scene-footer"><div class="scene-info"><div class="controls" aria-label="Orbit controls"><button id="pause" type="button">Pause orbit</button><button id="minus" type="button" aria-label="Zoom out">−</button><button id="plus" type="button" aria-label="Zoom in">+</button><button id="pan" type="button" aria-pressed="false">Pan</button><button id="reset" type="button">Reset view</button></div><div class="hint">Drag to look around · WASD to move · Scroll to approach<br>Shift + drag to pan · Hover to preview · Click to explore</div></div><a href="#about" class="orbit-about-link">About me ↓</a></div></section>
 <div class="detail" id="detail" aria-live="polite" hidden><div class="kind" id="kind">Orbit navigator</div><h3 id="project-title">Select a project</h3><p id="description">Hover over an icon to learn about a concept, or select it to explore.</p><a id="open-project" href="#" hidden>Open project ↗</a></div>
                     </div>
                     <div class="orbit-bottom" id="orbit-bottom" hidden><span>PORTFOLIO / INTERACTIVE EXPLORER</span><span><a href="/work/?category=product">Product design</a> · <a href="/work/?category=engineering">Engineering</a></span></div>
@@ -973,88 +1132,75 @@
             </div>
         </section>
         <!-- About Section -->
-        <section class="section about" id="about">
+        <section class="section about" id="about" aria-labelledby="about-title">
             <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <p class="orbit-about-intro">"Dreams can become creativity's greatest tool, in the unconscious mind one is
-                        no longer subject to reality"</p>
+                <h2 class="section-title" id="about-title">About Me</h2>
                 <div class="about-content">
-                    <div class="about-text" style="text-align: justify;">
-                        <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1rem;"><strong>Last
-                                updated:</strong> 04 Oct 2026</h3>
-                        <p>I'm a <strong>DevOps Engineer</strong><i>(...In case you're wondering that means, I help
-                                bridge the gap between software development &lt;–&gt; IT operations by treamlining
-                                automated workflows, facilitating continuous deployment and enhancing team collaboration
-                                to deliver at pace).</i></p>
-                        <br />
-                        <p>When I'm not optimising infrastructure or streamlining deployment pipelines, you'll find me
-                            exploring creative projects and pushing the boundaries of what's possible with technology.
-                        </p>
-                    </div>
-                    <div class="about-image">
-                        <img alt="Carla Sofia Lima" loading="lazy" src="/assets/aboutMePhoto.jpg" />
-                    </div>
-                </div>
-                <!-- Read More Dropdown Section -->
-                <div class="read-more-section">
-                    <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;">
-                        <hr style="flex:1;border:none;height:2px;background:#8b5cf6;" />
-                        <button type="button" class="read-more-toggle" onclick="toggleReadMore()" aria-expanded="false" aria-controls="readMoreContent" style="white-space:nowrap;">
-                            <span id="readMoreLabel">Read More</span>
+                    <div class="about-text">
+                        <h3 class="about-headline">Where technology meets imagination.</h3>
+                        <p class="about-role">I'm a <strong>DevOps Engineer</strong></p>
+                        <p class="about-aside"><i>(...in case you're wondering what that means, I help bridge the gap between software development ↔ IT operations by streamlining automated workflows, facilitating continuous deployment and enhancing team collaboration to deliver at pace).</i></p>
+                        <p class="about-creative">When I'm not optimising infrastructure or streamlining deployment pipelines, you'll find me exploring creative projects and pushing the boundaries of what's possible with technology.</p>
+                        <button type="button" class="read-more-toggle" onclick="toggleReadMore()" aria-expanded="false" aria-controls="readMoreContent">
+                            <span id="readMoreLabel">More about my journey</span>
                             <i class="fas fa-chevron-down" id="readMoreIcon" aria-hidden="true"></i>
                         </button>
-                        <hr style="flex:1;border:none;height:2px;background:#8b5cf6;" />
                     </div>
-                    <div class="read-more-content" id="readMoreContent">
+                    <div class="about-project-photos" aria-label="Product design and electronics projects">
+                        <img class="about-project-photo about-project-photo--design" src="/assets/HomeHero.jpg" alt="Carla working on a bicycle prototype in a product design workshop" loading="lazy" decoding="async" />
+                        <img class="about-project-photo about-project-photo--engineering" src="/assets/Engineering_hero.jpg" alt="Carla experimenting with electronics, a breadboard and circuit components" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="about-signature">
+                        <blockquote class="orbit-about-intro">“Dreams can become creativity's greatest tool, in the unconscious mind one is no longer subject to reality”</blockquote>
+                        <div class="orbit-blob"><button type="button" aria-label="Activate B-Blob mode" id="activePlayBtn">Activate B-Blob</button></div>
+                    </div>
+                </div>
+                <div class="read-more-content" id="readMoreContent" hidden>
                         <div class="read-more-inner">
-                            <h4 style="color: var(--primary-color); text-align: center; margin: 2rem 0 2rem 0;">All
+                            <h4>All
                                 Things 🔸Design &amp; 🔹Tech</h4>
                             <div class="two-column-content">
                                 <div class="column">
-                                    <h5
-                                        style="color: var(--secondary-color); margin: 0 0 1rem 0; font-size:1.3rem; font-weight:700; text-align:center;">
+                                    <h5>
                                         Creativity Meets Technical Innovation</h5>
                                     <p>My career journey began with Product Design, where I focused on creating tangible
                                         and intangible products that were not only aesthetically pleasing but also
                                         functional. This foundation in design led me to Engineering, where I gained the
                                         technical expertise to build reliable and efficient systems capable of growing
                                         on demand.</p>
-                                    <br />
+                                    
                                     <p>Today, as a DevOps Engineer, I combine user-centric design thinking, engineering
                                         and agile to create automated and reliable systems that empower.</p>
-                                    <br />
+                                    
                                     <p>Each role in my career has been a building block, broadening my skill set and
                                         allowing me to approach challenges from a holistic perspective. By blending
                                         creativity with technical expertise to deliver solutions that don't just work –
                                         but work better.</p>
                                 </div>
                                 <div class="column">
-                                    <h5
-                                        style="color: var(--secondary-color); margin: 0 0 1rem 0; font-size:1.3rem; font-weight:700; text-align:center;">
+                                    <h5>
                                         Always Evolving...</h5>
                                     <p>The world of technology is ever evolving and I have made a commitment to grow
                                         right alongside it.</p>
-                                    <br />
+                                    
                                     <p>I enjoy keeping my creativity alive, expressing it through side projects that
                                         challenge my problem-solving skills and ability to think outside the box. From
                                         experimenting with upcycling in design to refining my approach for system
                                         optimisation, these experiences enable me to integrate my technical and creative
                                         passions in meaningful ways.</p>
-                                    <br />
+                                    
                                     <p>My growth mindset makes me eager to break knowledge barriers and learn new
                                         technologies to stay at the up to date with industry trends.</p>
-                                    <br />
+                                    
                                     <p>For me, growth isn't simply about adding the next skill to the toolbox – it's
                                         about being bold, open to adaptation, staying curious to improve the way one
                                         approaches challenges. There is no finishing line...and that's the beauty.</p>
                                 </div>
                             </div>
                         </div>
-                    </div>
                 </div>
             </div>
         </section>
-        <div class="orbit-blob"><button type="button" aria-label="Activate B-Blob mode" id="activePlayBtn">Activate B-Blob</button></div>
         <!-- Certifications Section -->
         <section aria-labelledby="certifications-title" class="section certifications" id="certifications">
             <div class="container">
@@ -1140,26 +1286,20 @@
                 const content = document.getElementById('readMoreContent');
                 const label = document.getElementById('readMoreLabel');
                 const icon = document.getElementById('readMoreIcon');
-                document.querySelector('.read-more-toggle').setAttribute('aria-expanded', String(!content.classList.contains('show')));
-
-                if (content.classList.contains('show')) {
-                    // Close the dropdown
-                    content.classList.remove('show');
-                    label.textContent = 'Learn More';
-                    icon.classList.remove('rotated');
-                } else {
-                    // Open the dropdown
-                    content.classList.add('show');
-                    label.textContent = 'Show Less';
-                    icon.classList.add('rotated');
-                }
+                const button = document.querySelector('#about .read-more-toggle');
+                const open = content.hidden;
+                content.hidden = !open;
+                content.classList.toggle('show', open);
+                button.setAttribute('aria-expanded', String(open));
+                label.textContent = open ? 'Show less' : 'More about my journey';
+                icon.classList.toggle('rotated', open);
             }
         </script>
     </div> <!-- End page-wrapper -->
     <script src="/assets/js/site-components.js"></script>
     <script defer src="/assets/js/portfolio-system.js"></script>
     <script defer src="/assets/js/orbital-home.js?v=20261211-31"></script>
-    <script defer src="/assets/js/orbit-skills.js?v=2"></script>
+    <script defer src="/assets/js/orbit-skills.js?v=5"></script>
 </body>
 
 </html>
