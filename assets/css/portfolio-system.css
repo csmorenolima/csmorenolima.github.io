@@ -157,15 +157,6 @@ body.morning-prayer-page { --ps-accent: #f07a38; }
   font-style: normal;
 }
 
-.ps-work .ps-lead {
-  max-width: none;
-  margin: 0;
-  color: var(--ps-muted);
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.7;
-  text-align: left;
-}
-
 /* Filter chips (home) */
 .ps-filters {
   display: flex;
@@ -725,6 +716,8 @@ body.home-page .skill-category:hover {
    Scoped to orbital-home: individual project pages keep their identity.
    ========================================================= */
 body.orbital-home {
+  /* Unified gap from major section headings to their content. */
+  --portfolio-section-heading-gap: clamp(1.6rem, 3vw, 2.5rem);
   --ps-radius: 3px;
   --portfolio-ui-corner: 3px;
   --portfolio-card-cut: 18px;

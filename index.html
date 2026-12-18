@@ -745,7 +745,7 @@
     </meta>
     <link href="/assets/css/theme.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
-    <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
+    <link href="/assets/css/portfolio-system.css?v=20261218-heading-spacing" rel="stylesheet" />
     <link href="/assets/css/orbital-home.css?v=20261211-10" rel="stylesheet" />
     <link href="/assets/css/orbit-skills.css?v=2" rel="stylesheet" />
     <!-- Homepage HUD placement: preserve existing orbital styles and behaviour. -->
@@ -786,7 +786,7 @@
         body.orbital-home #about .section-title {
             color: var(--ink);
             text-align: left;
-            margin: 0 0 clamp(1.6rem, 3vw, 2.5rem);
+            margin: 0 0 var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
         }
         body.orbital-home #about .section-title,
         body.orbital-home #certifications .section-title {
@@ -837,16 +837,7 @@
             color: var(--ink);
             container-type: inline-size;
         }
-        body.orbital-home #about .about-headline {
-            font-size: clamp(1.25rem, 2.2vw, 2.65rem);
-            font-size: clamp(1.25rem, 5.1cqi, 2.65rem);
-            line-height: 1.14;
-            font-weight: 650;
-            letter-spacing: -.045em;
-            margin: 0 0 1.5rem;
-            max-width: none;
-            white-space: nowrap;
-        }
+
         body.orbital-home #about .about-role {
             font-size: 1.15rem;
             margin: 0 0 .3rem;
@@ -926,11 +917,6 @@
         @media (max-width: 768px) {
             body.orbital-home #about .about-content { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "photos" "signature"; grid-template-rows: auto; gap: 1.5rem; }
             body.orbital-home #about .about-project-photos { gap: .75rem; }
-            body.orbital-home #about .about-headline {
-                font-size: clamp(1.65rem, 4.8vw, 2.3rem);
-                white-space: normal;
-                text-wrap: balance;
-            }
         }
         @media (prefers-reduced-motion: reduce) {
             body.orbital-home #about .read-more-toggle,
@@ -951,11 +937,14 @@
             padding: clamp(3rem, 5vw, 5rem) 0;
         }
         body.orbital-home #certifications .section-title {
-            margin-bottom: .75rem;
+            margin: 0 0 var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
         }
-        body.orbital-home #certifications .cert-intro {
-            margin-bottom: 1.8rem;
+
+        /* Match the section-title-to-content gap in About Me. */
+        body.orbital-home #contact #contact-title {
+            margin-bottom: var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
         }
+
         body.orbital-home #certifications .cert-rack {
             --rack-cut: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
             position: relative;
@@ -964,6 +953,7 @@
             background: linear-gradient(115deg, #335a70, #283c56 52%, #645489);
             clip-path: var(--rack-cut);
         }
+        
         body.orbital-home #certifications .cert-rack::before {
             content: "";
             position: absolute;
@@ -1564,7 +1554,6 @@
                 <h2 class="section-title" id="about-title">About Me</h2>
                 <div class="about-content">
                     <div class="about-text">
-                        <h3 class="about-headline">Where technology meets imagination.</h3>
                         <p class="about-role">I'm a <strong>DevOps Engineer</strong></p>
                         <p class="about-aside"><i>(...in case you're wondering what that means, I help bridge the gap between software development ↔ IT operations by streamlining automated workflows, facilitating continuous deployment and enhancing team collaboration to deliver at pace).</i></p>
                         <p class="about-creative">When I'm not optimising infrastructure or streamlining deployment pipelines, you'll find me exploring creative projects and pushing the boundaries of what's possible with technology.</p>
@@ -1632,7 +1621,6 @@
         <section aria-labelledby="certifications-title" class="section certifications" id="certifications">
             <div class="container">
                 <h2 class="section-title" id="certifications-title">Certifications</h2>
-                <p class="cert-intro">Selected certifications, with verification links.</p>
                 <div class="cert-rack">
                     <div class="cert-rack-lights" aria-hidden="true"><span></span><span></span><span></span></div>
                     <span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span>

@@ -15,12 +15,148 @@
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" referrerpolicy="no-referrer" rel="stylesheet" />
     <link href="/assets/css/theme.css" rel="stylesheet" />
     <link href="/assets/css/site-consistency.css" rel="stylesheet" />
-    <link href="/assets/css/portfolio-system.css?v=20261128-30" rel="stylesheet" />
+    <link href="/assets/css/portfolio-system.css?v=20261218-heading-spacing" rel="stylesheet" />
     <link href="/assets/css/orbital-home.css?v=20261211-10" rel="stylesheet" />
     <style>
       body.work-page { min-height:100vh; display:flex; flex-direction:column; }
       body.work-page #work { flex:1; }
       body.work-page .header .nav-links a[aria-current="page"] { color:var(--cyan); }
+
+      /* Same two-column footer layout as the homepage. */
+      @media (min-width: 641px) {
+        body.work-page.orbital-home .footer .footer-content {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+      }
+
+      /* Projects archive: scoped to this page only. */
+      body.work-page #work.ps-work {
+        padding-top: clamp(2.5rem, 4.5vw, 4.25rem) !important;
+        /* Fixed vertical anchors: filtering cannot move the ambient light. */
+        background:
+          radial-gradient(60rem 28rem at 88% -9.5rem, color-mix(in srgb, var(--ps-accent) 22%, transparent), transparent 70%),
+          radial-gradient(48rem 30rem at -6% 128rem, rgba(56, 130, 246, .16), transparent 70%),
+          linear-gradient(180deg, var(--ps-navy) 0, var(--ps-navy-2) 120rem) !important;
+      }
+      /* Fade the existing grid over a constant distance, not a percentage of
+         the filtered project's section height. */
+      body.work-page #work.ps-work::before {
+        -webkit-mask-image: linear-gradient(180deg, #000 0, transparent 102rem);
+        mask-image: linear-gradient(180deg, #000 0, transparent 102rem);
+      }
+      body.work-page #work .ps-head {
+        margin-bottom: var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
+      }
+      body.work-page #work .ps-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0 0 var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
+        padding: 0;
+        color: var(--ps-text, #f8fafc) !important;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: clamp(1.9rem, 3.15vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -.04em;
+        text-align: left;
+        text-transform: none;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+      }
+      body.work-page #work .ps-title::before {
+        content: "";
+        flex: 0 0 4px;
+        height: 1.22em;
+        border-radius: 0;
+        background: var(--ps-accent, #67e8f9);
+      }
+      body.work-page #work .ps-eyebrow {
+        display: block;
+        margin: 0 0 1.05rem;
+        color: var(--ps-accent, #67e8f9);
+        font: 500 clamp(.72rem, 1.25vw, .95rem)/1.65 Inter, system-ui, sans-serif;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+      }
+      body.work-page #work .ps-eyebrow::before,
+      body.work-page #work .ps-eyebrow::after { content: none; }
+      body.work-page #work .ps-lead {
+        max-width: none;
+        margin: 0;
+        color: #edf2f7;
+        font-size: clamp(1rem, 1.55vw, 1.25rem);
+        line-height: 1.65;
+      }
+      body.work-page #work .ps-filters {
+        gap: .55rem;
+        margin-top: 1.5rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid rgba(103,232,249,.14);
+      }
+      body.work-page #work .ps-chip {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        gap: .5rem;
+        padding: .65rem 1rem;
+        border: 1px solid rgba(103,232,249,.22);
+        border-radius: var(--portfolio-ui-corner, 3px);
+        background: linear-gradient(180deg, rgba(103,232,249,.055), rgba(5,15,26,.45));
+        color: var(--ps-muted, #aebed1);
+        font: 600 .78rem/1.25 var(--portfolio-ui-mono, ui-monospace, monospace);
+        letter-spacing: .035em;
+        transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
+        transform: none;
+      }
+      body.work-page #work .ps-chip::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        flex: 0 0 5px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: .42;
+      }
+      body.work-page #work .ps-chip:is(.is-active,[aria-pressed="true"]) {
+        color: var(--ps-accent, #67e8f9);
+        border-color: var(--ps-accent, #67e8f9);
+        background: linear-gradient(180deg, rgba(103,232,249,.14), rgba(103,232,249,.035));
+        box-shadow: inset 0 0 12px rgba(103,232,249,.07), 0 0 9px rgba(103,232,249,.12);
+      }
+      body.work-page #work .ps-chip:is(.is-active,[aria-pressed="true"])::before {
+        opacity: 1;
+        box-shadow: 0 0 6px currentColor;
+      }
+      body.work-page #work .ps-chip:hover {
+        color: var(--ps-accent, #67e8f9);
+        border-color: rgba(103,232,249,.75);
+      }
+      /* Disable the pointer-following spotlight only on the Projects page.
+         The original cut-corner border and project accent colours stay intact. */
+      body.work-page #work .project-card > a::before,
+      body.work-page #work .project-card > a[href]:is(:hover,:focus-visible)::before {
+        content: none !important;
+        display: none !important;
+        background: none !important;
+        opacity: 0 !important;
+      }
+      @media (max-width: 600px) {
+        body.work-page #work.ps-work { padding-top: 2.25rem !important; }
+        body.work-page #work .ps-title { font-size: 1.9rem; gap: .75rem; }
+        body.work-page #work .ps-eyebrow { letter-spacing: .16em; }
+        body.work-page #work .ps-lead { font-size: 1rem; }
+        body.work-page #work .ps-filters { gap: .45rem; padding-bottom: 1rem; }
+        body.work-page #work .ps-chip { padding: .6rem .75rem; font-size: .73rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.work-page #work .ps-chip,
+        body.work-page #work .project-card,
+        body.work-page #work .project-card > a,
+        body.work-page #work .project-card > a::before { transition: none; }
+      }
     </style>
 </head>
 <body class="home-page orbital-home work-page">
@@ -40,11 +176,11 @@
     <main id="work" class="ps-work" aria-labelledby="projects-title">
         <div class="container">
             <header class="ps-head">
-                <p class="ps-eyebrow" id="projects-title">Concepts, products and code</p>
-                <p class="ps-lead">Explore my work across DevOps, development and design. Discover the ideas, decisions and processes behind each project.</p>
+                <h1 class="ps-title" id="projects-title">Projects</h1>
+                <p class="ps-eyebrow">Concepts, products &amp; code</p>
                 <div class="ps-filters" role="group" aria-label="Filter projects">
-                    <button type="button" class="ps-chip is-active" data-ps-filter="all" aria-pressed="true">All work</button>
-                    <button type="button" class="ps-chip" data-ps-filter="product" aria-pressed="false">Product design</button>
+                    <button type="button" class="ps-chip is-active" data-ps-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="ps-chip" data-ps-filter="product" aria-pressed="false">Product Design</button>
                     <button type="button" class="ps-chip" data-ps-filter="engineering" aria-pressed="false">Engineering</button>
                 </div>
             </header>
@@ -196,8 +332,7 @@
             <div class="container">
                 <div class="footer-content">
                     <div class="footer-section footer-intro"><a class="footer-brand"
-                            href="/">Carla Sofia Lima</a>
-                        <p>Learning together, growing together.</p>
+                            href="/">Learning together, growing together.</a>
                     </div>
                     <div class="footer-section">
                         <h3>OfficialMV</h3><a href="https://www.redbubble.com/people/Carla0520/shop"
@@ -206,18 +341,13 @@
                             target="_blank">Instagram</a><a href="https://www.tiktok.com/@officialmorenovalentim"
                             rel="noopener noreferrer" target="_blank">TikTok</a>
                     </div>
-                    <div class="footer-section">
-                        <h3>Social</h3><a href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/"
-                            rel="noopener noreferrer" target="_blank">LinkedIn</a><a
-                            href="https://github.com/csmorenolima" rel="noopener noreferrer" target="_blank">GitHub</a>
-                    </div>
                 </div>
                 <div class="footer-bottom">
                     <p>© <span id="current-year"></span> Carla Sofia Lima. All rights reserved.</p>
                 </div>
             </div>
         </footer>
-    <script defer src="/assets/js/navigation.js?v=20261128-work1"></script>
+    <script defer src="/assets/js/navigation.js?v=20261218-cursor-trail"></script>
     <script defer src="/assets/js/portfolio-system.js"></script>
     <script>
       // Shareable filters, while portfolio-system.js owns the card visibility.
