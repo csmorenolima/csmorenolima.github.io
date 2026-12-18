@@ -17,56 +17,47 @@
   <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     referrerpolicy="no-referrer" rel="stylesheet" />
   <link href="/assets/css/theme.css" rel="stylesheet" />
-  <link href="/assets/css/category-page.css" rel="stylesheet" />
-  <link href="/assets/css/drop-mini.css" rel="stylesheet" />
   <link href="/assets/css/site-consistency.css" rel="stylesheet" />
   <link href="/assets/css/portfolio-system.css" rel="stylesheet" />
+  <link href="/assets/css/orbital-home.css?v=20261211-10" rel="stylesheet" />
+  <link href="/assets/css/drop-mini.css?v=20261218-scan-reveal" rel="stylesheet" />
 </head>
 
-<body class="dropmini-page" data-project="drop-mini">
+<body class="dropmini-page orbital-home" data-project="drop-mini">
   <header class="header">
-    <nav aria-label="Primary navigation" class="nav">
-      <a aria-label="Carla Sofia Lima portfolio home" class="logo" href="/">PORTFOLIO |</a>
-      <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"
-        class="mobile-menu-btn" type="button"><i aria-hidden="true" class="fas fa-bars"></i></button>
-      <ul class="nav-links" id="primary-navigation">
-        <li><a href="/">Home</a></li>
-        <li><a href="/#about">About</a></li>
-        <li class="nav-projects-dropdown">
-          <button aria-expanded="false" aria-haspopup="true" class="dropdown-toggle" type="button">My work <i
-              aria-hidden="true" class="fas fa-chevron-down"></i></button>
-          <ul aria-label="Project categories" class="dropdown-menu">
-            <li><a aria-current="page" data-nav-category="product" href="/Landing/product-design-landing.html">Product
-                design</a></li>
-            <li><a data-nav-category="engineering" href="/Landing/engineering-landing.html">Engineering</a></li>
-          </ul>
-        </li>
-        <li><a href="/#contact">Connect</a></li>
-      </ul>
-    </nav>
-  </header>
+            <nav aria-label="Primary navigation" class="nav">
+                <a aria-label="Carla Sofia Lima portfolio home" class="logo" href="/"><span class="orbit-logo-type" aria-hidden="true"><span class="orbit-logo-char" style="--i:0">P</span><span class="orbit-logo-char" style="--i:1">O</span><span class="orbit-logo-char" style="--i:2">R</span><span class="orbit-logo-char" style="--i:3">T</span><span class="orbit-logo-char" style="--i:4">F</span><span class="orbit-logo-char" style="--i:5">O</span><span class="orbit-logo-char" style="--i:6">L</span><span class="orbit-logo-char" style="--i:7">I</span><span class="orbit-logo-char" style="--i:8">O</span><span class="orbit-logo-char" style="--i:9">&nbsp;</span><span class="orbit-logo-char orbit-logo-mark" style="--i:10">/</span><span class="orbit-logo-char orbit-logo-mark" style="--i:11">/</span></span></a>
+                <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"
+                    class="mobile-menu-btn" type="button"><i aria-hidden="true" class="fas fa-bars"></i></button>
+                <ul class="nav-links" id="primary-navigation">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/work/" aria-current="location">Work</a></li>
+                    <li><a href="/#contact">Connect</a></li>
+                </ul>
+            </nav>
+        </header>
   <main id="main-content">
     <!-- HERO -->
-    <section aria-labelledby="page-title" class="dm-hero project-hero bass-hero bass-hero--visual">
-      <img alt="BASS logo" class="bass-hero-logo project-hero-corner-logo" src="/assets/bass-logo.png" />
-      <div class="project-hero-frame bass-hero-frame">
-        <div class="dm-hero-grid project-hero-grid bass-hero-grid">
-          <div class="dm-hero-copy project-hero-copy bass-hero-copy">
-            <span aria-hidden="true" class="project-eyebrow-line bass-hero-eyebrow"></span>
-            <h1 class="bass-hero-title" id="page-title">
-              Drop <span class="bass-hero-accent">Mini</span>
+    <section aria-labelledby="page-title" class="dm-hero">
+      <div class="dm-hero-frame">
+        <div class="dm-hero-grid">
+          <div class="dm-hero-copy">
+            <img alt="BASS logo" class="dm-hero-logo" src="/assets/bass-logo.png" />
+            <h1 class="dm-hero-title" id="page-title">
+              Drop <span class="dm-hero-accent">Mini</span>
             </h1>
-            <p class="dm-hero-line bass-hero-statement">Fluid In Form • Bold In Sound</p>
-            <p class="dm-hero-intro bass-hero-summary">
+            <p class="dm-hero-line">Fluid In Form • Bold In Sound</p>
+            <p class="dm-hero-intro">
               A compact wireless speaker shaped around the softness of a water droplet -
               designed to feel friendly, portable and instantly recognisable.
             </p>
-            <div class="dm-hero-actions bass-hero-actions">
-              <a class="dm-button dm-button-primary project-button" href="#specifications">
+            <div class="dm-hero-actions">
+              <a class="dm-button dm-button-primary" href="#specifications">
                 Explore The Project
                 <i aria-hidden="true" class="fa-solid fa-arrow-down"></i>
               </a>
-              <a class="dm-button dm-button-secondary project-button"
+              <a class="dm-button dm-button-secondary"
                 href="https://lsbu1974.autodesk360.com/shares/public/SH28cd1QT2badd0ea72b0c51a647bf7778b6?mode=embed"
                 rel="noreferrer noopener" target="_blank">
                 View 3D Model
@@ -74,24 +65,30 @@
               </a>
             </div>
           </div>
-          <div aria-label="Blue Drop Mini speaker" class="dm-hero-product project-hero-visual">
-            <div aria-hidden="true" class="dm-hero-glow"></div>
-            <div aria-hidden="true" class="dm-ripples">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+          <div aria-label="Blue Drop Mini speaker" class="dm-hero-product">
+            <div class="dm-hero-stage">
+              <div class="dm-hero-visual">
+                <div aria-hidden="true" class="dm-hero-glow"></div>
+                <div aria-hidden="true" class="dm-ripples">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="dm-hero-render">
+                  <img alt="Blue Drop Mini portable speaker" src="/assets/drop-mini-hero-model.png" fetchpriority="high" />
+                </div>
+              </div>
             </div>
-            <img alt="Blue Drop Mini portable speaker" src="/assets/drop-mini-hero-model.png" />
           </div>
         </div>
       </div>
     </section>
     <!-- SPECIFICATION RIBBON -->
-    <section aria-label="Drop Mini specifications" class="dm-spec-ribbon project-ribbon" id="specifications">
-      <div class="dm-spec-ribbon-inner project-ribbon-inner">
+    <section aria-label="Drop Mini specifications" class="dm-spec-ribbon" id="specifications">
+      <div class="dm-spec-ribbon-inner">
         <article>
-          <span class="dm-spec-icon project-ribbon-icon">
+          <span class="dm-spec-icon">
             <i aria-hidden="true" class="fa-solid fa-battery-full"></i>
           </span>
           <div>
@@ -101,7 +98,7 @@
           </div>
         </article>
         <article>
-          <span class="dm-spec-icon project-ribbon-icon">
+          <span class="dm-spec-icon">
             <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
           </span>
           <div>
@@ -111,7 +108,7 @@
           </div>
         </article>
         <article>
-          <span class="dm-spec-icon project-ribbon-icon">
+          <span class="dm-spec-icon">
             <i aria-hidden="true" class="fa-solid fa-volume-high"></i>
           </span>
           <div>
@@ -121,7 +118,7 @@
           </div>
         </article>
         <article>
-          <span class="dm-spec-icon project-ribbon-icon">
+          <span class="dm-spec-icon">
             <i aria-hidden="true" class="fa-brands fa-bluetooth-b"></i>
           </span>
           <div>
@@ -197,7 +194,7 @@
         <div class="dm-detail-grid">
           <article class="dm-detail-card">
             <figure class="dm-detail-media">
-              <img alt="Rear view of Drop Mini" class="dm-gallery-lightbox" loading="lazy"
+              <img alt="Rear view of Drop Mini" class="dm-gallery-lightbox" tabindex="0" role="button" loading="lazy"
                 src="/assets/red-bass_speakers_back.jpg" />
             </figure>
             <div class="dm-detail-copy">
@@ -208,7 +205,7 @@
 
           <article class="dm-detail-card">
             <figure class="dm-detail-media">
-              <img alt="Controls on Drop Mini speaker" class="dm-gallery-lightbox" loading="lazy"
+              <img alt="Controls on Drop Mini speaker" class="dm-gallery-lightbox" tabindex="0" role="button" loading="lazy"
                 src="/assets/drop-mini-controls.jpg" />
             </figure>
             <div class="dm-detail-copy">
@@ -223,69 +220,85 @@
     <!-- COLOURWAYS -->
     <section aria-labelledby="colourways-title" class="dm-colourways">
       <div class="dm-colourways-inner">
-        <div class="dm-colourways-heading">
-          <p class="dm-kicker project-eyebrow">Colourways</p>
-          <h2 id="colourways-title">Different mood.</h2>
-          <p class="dm-colourways-description">Six finishes shift the personality of Drop Mini without changing the geometry that makes it recognisable.
-          </p>
+        <div class="dm-colourways-header-row">
+          <div class="dm-colourways-heading">
+            <p class="dm-kicker project-eyebrow">Colourways</p>
+            <h2 id="colourways-title">Different mood.</h2>
+            <p class="dm-colourways-description">Six finishes shift the personality of Drop Mini without changing the geometry that makes it recognisable.
+            </p>
+          </div>
+          <details class="dm-colour-dropdown" id="dm-colour-dropdown">
+            <summary class="dm-colour-toggle">
+              <span class="dm-colour-toggle-label">Colourway</span>
+              <span aria-hidden="true" class="dm-colour-swatch" id="dm-selected-swatch" style="--swatch:#33363e"></span>
+              <span id="dm-selected-colour">Black</span>
+              <i aria-hidden="true" class="fa-solid fa-chevron-down dm-colour-chevron"></i>
+            </summary>
+            <div class="dm-colour-options" role="group" aria-label="Choose Drop Mini colourway">
+              <button type="button" class="dm-colour-option" aria-pressed="true"
+                data-name="Black" data-src="/assets/bass-speakers-black.jpg" data-alt="Black Drop Mini speaker" data-index="01 / 06" data-note="Classic finish" data-swatch="#33363e">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#33363e"></span>
+                <span>Black</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+              <button type="button" class="dm-colour-option" aria-pressed="false"
+                data-name="Blue" data-src="/assets/bass-speakers-blue.jpg" data-alt="Blue Drop Mini speaker" data-index="02 / 06" data-note="Signature finish" data-swatch="#4857e9">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#4857e9"></span>
+                <span>Blue</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+              <button type="button" class="dm-colour-option" aria-pressed="false"
+                data-name="Silver" data-src="/assets/bass-speakers-silver.jpg" data-alt="Silver Drop Mini speaker" data-index="03 / 06" data-note="Neutral finish" data-swatch="#b7bec7">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#b7bec7"></span>
+                <span>Silver</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+              <button type="button" class="dm-colour-option" aria-pressed="false"
+                data-name="Red" data-src="/assets/bass-speakers-red.png" data-alt="Red Drop Mini speaker" data-index="04 / 06" data-note="Bold finish" data-swatch="#e36565">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#e36565"></span>
+                <span>Red</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+              <button type="button" class="dm-colour-option" aria-pressed="false"
+                data-name="Yellow" data-src="/assets/bass-speakers-yellow.jpg" data-alt="Yellow Drop Mini speaker" data-index="05 / 06" data-note="Playful finish" data-swatch="#e5c249">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#e5c249"></span>
+                <span>Yellow</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+              <button type="button" class="dm-colour-option" aria-pressed="false"
+                data-name="Orange" data-src="/assets/bass-speakers-orange.jpg" data-alt="Orange Drop Mini speaker" data-index="06 / 06" data-note="Warm finish" data-swatch="#ef975f">
+                <span aria-hidden="true" class="dm-colour-swatch" style="--swatch:#ef975f"></span>
+                <span>Orange</span>
+                <i aria-hidden="true" class="fa-solid fa-check dm-colour-check"></i>
+              </button>
+            </div>
+          </details>
         </div>
         <div class="dm-colour-viewer" data-dm-colour-viewer="">
           <figure class="dm-colour-feature">
-            <img alt="Black Drop Mini speaker" class="dm-gallery-lightbox" id="dm-colour-main"
+            <img alt="Black Drop Mini speaker" class="dm-gallery-lightbox" tabindex="0" role="button" id="dm-colour-main"
               src="/assets/bass-speakers-black.jpg" />
-            <figcaption>
+            <figcaption aria-live="polite">
               <span id="dm-colour-index">01 / 06</span>
               <strong id="dm-colour-name">Black</strong>
               <small id="dm-colour-note">Classic finish</small>
             </figcaption>
           </figure>
-          <div aria-label="Choose Drop Mini colourway" class="dm-colour-thumbs">
-            <button class="dm-colour-thumb active" data-alt="Black Drop Mini speaker" data-index="01 / 06"
-              data-name="Black" data-note="Classic finish" data-src="/assets/bass-speakers-black.jpg" type="button">
-              <img alt="" src="/assets/bass-speakers-black.jpg" />
-              <span>Black</span>
-            </button>
-            <button class="dm-colour-thumb" data-alt="Blue Drop Mini speaker" data-index="02 / 06" data-name="Blue"
-              data-note="Signature finish" data-src="/assets/bass-speakers-blue.jpg" type="button">
-              <img alt="" src="/assets/bass-speakers-blue.jpg" />
-              <span>Blue</span>
-            </button>
-            <button class="dm-colour-thumb" data-alt="Silver Drop Mini speaker" data-index="03 / 06" data-name="Silver"
-              data-note="Neutral finish" data-src="/assets/bass-speakers-silver.jpg" type="button">
-              <img alt="" src="/assets/bass-speakers-silver.jpg" />
-              <span>Silver</span>
-            </button>
-            <button class="dm-colour-thumb" data-alt="Red Drop Mini speaker" data-index="04 / 06" data-name="Red"
-              data-note="Bold finish" data-src="/assets/bass-speakers-red.png" type="button">
-              <img alt="" src="/assets/bass-speakers-red.png" />
-              <span>Red</span>
-            </button>
-            <button class="dm-colour-thumb" data-alt="Yellow Drop Mini speaker" data-index="05 / 06" data-name="Yellow"
-              data-note="Playful finish" data-src="/assets/bass-speakers-yellow.jpg" type="button">
-              <img alt="" src="/assets/bass-speakers-yellow.jpg" />
-              <span>Yellow</span>
-            </button>
-            <button class="dm-colour-thumb" data-alt="Orange Drop Mini speaker" data-index="06 / 06" data-name="Orange"
-              data-note="Warm finish" data-src="/assets/bass-speakers-orange.jpg" type="button">
-              <img alt="" src="/assets/bass-speakers-orange.jpg" />
-              <span>Orange</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>
     <!-- PROJECT NAV -->
-    <section aria-label="Project navigation" class="project-navigation">
-      <div class="container nav-buttons">
-        <a class="nav-btn back" href="/Landing/product-design-landing.html">
+    <section aria-label="Project navigation" class="dm-project-nav">
+      <div class="dm-nav-buttons">
+        <a class="dm-nav-btn back" href="/work/?category=product">
           <i class="fas fa-arrow-left"></i>
-          <span class="nav-btn-copy">
+          <span class="dm-nav-copy">
             <small>Return to</small>
             <strong>Product Design</strong>
           </span>
         </a>
-        <a class="nav-btn next" href="/ProductDesign/honecomb/">
-          <span class="nav-btn-copy">
+        <a class="dm-nav-btn next" href="/ProductDesign/honecomb/">
+          <span class="dm-nav-copy">
             <small>Next project</small>
             <strong>HonEcomb</strong>
           </span>
@@ -294,54 +307,79 @@
       </div>
     </section>
   </main>
-  <div aria-hidden="true" class="dm-lightbox" id="dm-lightbox">
+  <div aria-hidden="true" class="dm-lightbox" id="dm-lightbox" role="dialog" aria-modal="true" aria-label="Product image preview">
     <button aria-label="Close" class="dm-lightbox-close" type="button">×</button>
     <img alt="" id="dm-lightbox-image" src="" />
   </div>
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section footer-intro"><a class="footer-brand" href="/">Carla Sofia Lima</a>
-          <p>Learning together, growing together.</p>
-        </div>
-        <div class="footer-section">
-          <h3>OfficialMV</h3><a href="https://www.redbubble.com/people/Carla0520/shop" rel="noopener noreferrer"
-            target="_blank">RedBubble</a><a href="https://www.instagram.com/officialmorenovalentim/"
-            rel="noopener noreferrer" target="_blank">Instagram</a><a
-            href="https://www.tiktok.com/@officialmorenovalentim" rel="noopener noreferrer" target="_blank">TikTok</a>
-        </div>
-        <div class="footer-section">
-          <h3>Social</h3><a href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/" rel="noopener noreferrer"
-            target="_blank">LinkedIn</a><a href="https://github.com/csmorenolima" rel="noopener noreferrer"
-            target="_blank">GitHub</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="current-year"></span> Carla Sofia Lima. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/js/navigation.js"></script>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section footer-intro"><a class="footer-brand"
+                            href="/">Learning together, growing together.</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>OfficialMV</h3><a href="https://www.redbubble.com/people/Carla0520/shop"
+                            rel="noopener noreferrer" target="_blank">RedBubble</a><a
+                            href="https://www.instagram.com/officialmorenovalentim/" rel="noopener noreferrer"
+                            target="_blank">Instagram</a><a href="https://www.tiktok.com/@officialmorenovalentim"
+                            rel="noopener noreferrer" target="_blank">TikTok</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© <span id="current-year"></span> Carla Sofia Lima. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+  <script defer src="/assets/js/navigation.js?v=20261218-cursor-trail"></script>
   <script>
     (() => {
       "use strict";
+
+      // Start the scan only after both the frame animation and image decode.
+      // The CSS-only sequence remains the fallback without the animation API.
+      const heroStage = document.querySelector(".dm-hero-stage");
+      const heroRender = heroStage?.querySelector(".dm-hero-render > img");
+      const frameAnimation = heroStage?.getAnimations?.().find((animation) =>
+        animation.animationName === "dm-stage-expand");
+      if (frameAnimation && heroRender && typeof heroRender.decode === "function") {
+        heroStage.classList.add("dm-controlled-reveal");
+        Promise.all([
+          frameAnimation.finished.catch(() => {}),
+          heroRender.decode().catch(() => {})
+        ]).then(() => heroStage.classList.add("is-render-ready"));
+      }
+
       const lightbox = document.getElementById("dm-lightbox");
       const lightboxImage = document.getElementById("dm-lightbox-image");
       const closeButton = document.querySelector(".dm-lightbox-close");
 
+      let previousFocus = null;
       const closeLightbox = () => {
         lightbox.classList.remove("is-open");
         lightbox.setAttribute("aria-hidden", "true");
         lightboxImage.src = "";
         lightboxImage.alt = "";
+        document.body.classList.remove("dm-lightbox-open");
+        previousFocus?.focus();
+        previousFocus = null;
       };
 
       document.querySelectorAll(".dm-gallery-lightbox").forEach((image) => {
-        image.addEventListener("click", () => {
+        const openLightbox = () => {
+          previousFocus = image;
           lightboxImage.src = image.src;
           lightboxImage.alt = image.alt;
           lightbox.classList.add("is-open");
           lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("dm-lightbox-open");
+          closeButton.focus();
+        };
+        image.addEventListener("click", openLightbox);
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox();
+          }
         });
       });
 
@@ -352,8 +390,11 @@
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
-          closeLightbox();
+        if (!lightbox.classList.contains("is-open")) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "Tab") {
+          event.preventDefault();
+          closeButton.focus();
         }
       });
 
@@ -361,19 +402,36 @@
       const colourName = document.getElementById("dm-colour-name");
       const colourNote = document.getElementById("dm-colour-note");
       const colourIndex = document.getElementById("dm-colour-index");
-      const colourThumbs = document.querySelectorAll(".dm-colour-thumb");
+      const colourDropdown = document.getElementById("dm-colour-dropdown");
+      const colourToggle = colourDropdown.querySelector("summary");
+      const selectedColour = document.getElementById("dm-selected-colour");
+      const selectedSwatch = document.getElementById("dm-selected-swatch");
+      const colourOptions = colourDropdown.querySelectorAll(".dm-colour-option");
 
-      colourThumbs.forEach((button) => {
+      colourOptions.forEach((button) => {
         button.addEventListener("click", () => {
-          colourThumbs.forEach((item) => item.classList.remove("active"));
-          button.classList.add("active");
-
+          colourOptions.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
           colourMain.src = button.dataset.src;
           colourMain.alt = button.dataset.alt;
           colourName.textContent = button.dataset.name;
           colourNote.textContent = button.dataset.note;
           colourIndex.textContent = button.dataset.index;
+          selectedColour.textContent = button.dataset.name;
+          selectedSwatch.style.setProperty("--swatch", button.dataset.swatch);
+          colourDropdown.open = false;
+          colourToggle.focus();
         });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (colourDropdown.open && !colourDropdown.contains(event.target)) colourDropdown.open = false;
+      });
+      colourDropdown.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && colourDropdown.open) {
+          event.preventDefault();
+          colourDropdown.open = false;
+          colourToggle.focus();
+        }
       });
     })();
   </script>
