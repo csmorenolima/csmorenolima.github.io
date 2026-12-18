@@ -937,6 +937,433 @@
             body.orbital-home #about #readMoreIcon { transition: none; }
         }
     </style>
+    <!-- Homepage footer: avoid repeating the contact section's social links. -->
+    <style>
+        @media (min-width: 641px) {
+            body.orbital-home .footer .footer-content {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+        }
+    </style>
+    <!-- Certifications: homepage-only holographic equipment rack. -->
+    <style>
+        body.orbital-home #certifications {
+            padding: clamp(3rem, 5vw, 5rem) 0;
+        }
+        body.orbital-home #certifications .section-title {
+            margin-bottom: .75rem;
+        }
+        body.orbital-home #certifications .cert-intro {
+            margin-bottom: 1.8rem;
+        }
+        body.orbital-home #certifications .cert-rack {
+            --rack-cut: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+            position: relative;
+            isolation: isolate;
+            padding: clamp(1.8rem, 4vw, 3.3rem) clamp(1rem, 6vw, 5rem) clamp(1.25rem, 3vw, 2.5rem);
+            background: linear-gradient(115deg, #335a70, #283c56 52%, #645489);
+            clip-path: var(--rack-cut);
+        }
+        body.orbital-home #certifications .cert-rack::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 1px;
+            clip-path: var(--rack-cut);
+            background:
+                radial-gradient(circle, #050c17 1.4px, transparent 2px) 0 0 / 16px 16px,
+                radial-gradient(ellipse at 20% 0, #67e8f916, transparent 52%),
+                radial-gradient(ellipse at 100% 80%, #b5a0ff16, transparent 55%),
+                linear-gradient(115deg, #101e30, #0b1424 65%, #171b33);
+        }
+        body.orbital-home #certifications .cert-rack-lights {
+            position: absolute;
+            inset: 9px 12% auto;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+        }
+        body.orbital-home #certifications .cert-rack-lights span {
+            width: clamp(26px, 7vw, 68px);
+            height: 3px;
+            background: #9cecf9;
+            border-radius: 2px;
+            box-shadow: 0 0 7px #67e8f999, 0 6px 18px #67e8f933;
+        }
+        body.orbital-home #certifications .cert-rack-bolt {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            border: 1px solid #55758e;
+            border-radius: 50%;
+            background: radial-gradient(circle, #07111d 0 33%, #809bb5 40%, #22364c 65%);
+            pointer-events: none;
+        }
+        body.orbital-home #certifications .cert-rack-bolt:nth-of-type(1) { top: 16px; left: 16px; }
+        body.orbital-home #certifications .cert-rack-bolt:nth-of-type(2) { top: 16px; right: 16px; }
+        body.orbital-home #certifications .cert-rack-bolt:nth-of-type(3) { bottom: 16px; left: 16px; }
+        body.orbital-home #certifications .cert-rack-bolt:nth-of-type(4) { bottom: 16px; right: 16px; }
+        body.orbital-home #certifications .cert-list {
+            display: grid;
+            gap: .85rem;
+            border: 0;
+            margin: 0;
+            padding: 0;
+        }
+        body.orbital-home #certifications .cert-item {
+            --slot-cut: polygon(14px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 9px 100%, 0 calc(100% - 9px), 0 14px);
+            position: relative;
+            isolation: isolate;
+            clip-path: var(--slot-cut);
+            display: grid;
+            grid-template-columns: 65px 105px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(.7rem, 1.8vw, 1.5rem);
+            min-height: 82px;
+            padding: .85rem clamp(.9rem, 2.5vw, 1.6rem);
+            border: 0;
+            background: #39465e;
+        }
+        body.orbital-home #certifications .cert-item::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 1px;
+            clip-path: var(--slot-cut);
+            background: linear-gradient(110deg, #122234, #101a2b 65%, #151c32);
+        }
+        body.orbital-home #certifications .cert-item--active {
+            min-height: 96px;
+            background: linear-gradient(115deg, #9ef4ff, #3b899b 18%, #67e8f9 75%, #9ef4ff);
+        }
+        body.orbital-home #certifications .cert-item--active::before {
+            background: linear-gradient(110deg, #0f2b3a, #101a2b 45%, #111f34);
+            box-shadow: inset 0 0 16px #67e8f926;
+        }
+        body.orbital-home #certifications .cert-item--active::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(#9ef4ff,#9ef4ff) 14px top / 44px 3px no-repeat,
+                        linear-gradient(#9ef4ff,#9ef4ff) calc(100% - 14px) bottom / 44px 3px no-repeat;
+        }
+        body.orbital-home #certifications .cert-emblem {
+            display: grid;
+            place-items: center;
+            color: var(--cyan);
+            min-height: 48px;
+            border-right: 1px solid #67e8f938;
+            padding-right: .8rem;
+        }
+        body.orbital-home #certifications .cert-emblem svg {
+            width: 35px;
+            height: 35px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.45;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 4px #67e8f96b);
+        }
+        body.orbital-home #certifications .cert-code {
+            grid-column: auto;
+            color: var(--muted);
+            border-right: 1px solid #67e8f938;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        body.orbital-home #certifications .cert-info { min-width: 0; }
+        /* Keep the AZ-900 divider; suppress the duplicate divider on the title. */
+        body.orbital-home #certifications .cert-item--active .cert-info {
+            border-left: 0 !important;
+            border-inline-start: 0 !important;
+        }
+        body.orbital-home #certifications .cert-item--active .cert-info::before {
+            content: none !important;
+        }
+        body.orbital-home #certifications .cert-info h3 { line-height: 1.4; }
+        body.orbital-home #certifications .cert-verify {
+            color: var(--cyan);
+            display: inline-flex;
+            align-items: center;
+            gap: .25rem;
+            min-height: 44px;
+            padding-inline: .35rem;
+        }
+        body.orbital-home #certifications .cert-verify:hover { color: var(--ink); }
+        body.orbital-home #certifications .cert-verify:focus-visible { outline-offset: 2px; }
+        body.orbital-home #certifications .cert-item--empty {
+            grid-template-columns: 65px minmax(0, 1fr) auto;
+        }
+        body.orbital-home #certifications .cert-item--empty .cert-emblem {
+            color: #748aa5;
+            border-color: #40516a;
+        }
+        body.orbital-home #certifications .cert-item--empty .cert-emblem svg {
+            width: 28px;
+            height: 28px;
+            filter: none;
+        }
+        body.orbital-home #certifications .cert-slot-label {
+            color: #91a5bf;
+            font-size: .95rem;
+            font-weight: 600;
+        }
+        body.orbital-home #certifications .cert-slot-status {
+            color: #91a5bf;
+            font: .75rem/1.5 var(--hud-mono);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        @media (max-width: 680px) {
+            body.orbital-home #certifications .cert-rack { padding: 1.8rem 1rem 1.4rem; }
+            body.orbital-home #certifications .cert-rack-bolt { display: none; }
+            body.orbital-home #certifications .cert-item {
+                grid-template-columns: 38px minmax(0, 1fr) auto;
+                gap: .35rem .7rem;
+                padding: .8rem;
+            }
+            body.orbital-home #certifications .cert-item--active .cert-emblem { grid-row: 1 / 3; border: 0; padding: 0; }
+            body.orbital-home #certifications .cert-emblem svg { width: 29px; height: 29px; }
+            body.orbital-home #certifications .cert-code { grid-column: 2; grid-row: 1; border: 0; font-size: .72rem; }
+            body.orbital-home #certifications .cert-info { grid-column: 2 / 4; grid-row: 2; }
+            body.orbital-home #certifications .cert-info h3 { font-size: .94rem; }
+            body.orbital-home #certifications .cert-verify { grid-column: 3; grid-row: 1; font-size: .8rem; min-height: 44px; }
+            body.orbital-home #certifications .cert-item--empty { grid-template-columns: 38px minmax(0, 1fr); min-height: 70px; }
+            body.orbital-home #certifications .cert-item--empty .cert-emblem { grid-row: 1 / 3; }
+            body.orbital-home #certifications .cert-slot-label { font-size: .88rem; }
+            body.orbital-home #certifications .cert-slot-status { grid-column: 2; font-size: .68rem; }
+        }
+
+        /* Certification rack: cyan downlights, metal relief and reflected light. */
+        body.orbital-home #certifications .cert-rack {
+            --rack-metal: #091523;
+            --rack-light: #67e8f9;
+            --rack-light-x1: 21.15%;
+            --rack-light-x2: 50%;
+            --rack-light-x3: 78.85%;
+            padding-block: clamp(3rem, 5.3vw, 4.8rem) clamp(1.8rem, 3.3vw, 3.4rem);
+            background: linear-gradient(115deg, #31586c 0%, #24586c 53%, #68548d 100%);
+        }
+        body.orbital-home #certifications .cert-rack::before {
+            /* Black recessed holes, a lit lower lip and a continuous metal surface. */
+            background:
+                radial-gradient(circle at 50% 46%, #030911 0 1.8px, #050d16 2.1px, transparent 2.7px) 0 0 / 16px 16px,
+                radial-gradient(circle at 50% 52%, #0000 1.5px, #8ce4fa38 2.2px, #0000 3.1px) 0 0 / 16px 16px,
+                radial-gradient(ellipse 15% 27% at 25% 6%, rgb(54 220 233 / calc(168 / 255 * var(--rack-lamp-1, 1))) 0%, rgb(22 163 191 / calc(80 / 255 * var(--rack-lamp-1, 1))) 43%, transparent 100%),
+                radial-gradient(ellipse 15% 27% at 50% 6%, rgb(54 220 233 / calc(168 / 255 * var(--rack-lamp-2, 1))) 0%, rgb(22 163 191 / calc(80 / 255 * var(--rack-lamp-2, 1))) 43%, transparent 100%),
+                radial-gradient(ellipse 15% 27% at 75% 6%, rgb(54 220 233 / calc(168 / 255 * var(--rack-lamp-3, 1))) 0%, rgb(22 163 191 / calc(80 / 255 * var(--rack-lamp-3, 1))) 43%, transparent 100%),
+                radial-gradient(ellipse at 0% 65%, #123a4a88, transparent 55%),
+                radial-gradient(ellipse at 100% 100%, #49348160, transparent 42%),
+                linear-gradient(115deg, #0c1e2e, #081320 65%, #15182b);
+            box-shadow: inset 0 0 24px #03071190, inset 0 1px 0 #96e9ff30;
+        }
+        body.orbital-home #certifications .cert-rack-lights {
+            inset: 0;
+            display: block;
+            z-index: 0;
+            overflow: visible;
+        }
+        body.orbital-home #certifications .cert-rack-lights span {
+            position: absolute;
+            top: 10px;
+            left: 25%;
+            transform: translateX(-50%);
+            width: clamp(28px, 6.1vw, 74px);
+            height: 5px;
+            border-radius: 2px;
+            background: #e3ffff;
+            box-shadow: 0 -2px 0 2px #183c49, 0 0 5px 1px #d4ffff,
+                        0 0 12px 3px #2deaffbd, 0 6px 22px 4px #20d9f098;
+        }
+        body.orbital-home #certifications .cert-rack-lights span:nth-child(2) { left: 50%; }
+        body.orbital-home #certifications .cert-rack-lights span:nth-child(3) { left: 75%; }
+        body.orbital-home #certifications .cert-rack-lights span::before {
+            /* A soft, widening pool of light cast down from each physical fixture. */
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: clamp(90px, 14vw, 205px);
+            height: clamp(72px, 9vw, 130px);
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse 48% 96% at 50% 0%, #b5ffffa8 0%, #46f5f9a0 24%, #1bdde67a 48%, #17adc832 72%, transparent 100%);
+            mask-image: linear-gradient(#000, #000d 55%, transparent 100%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+        body.orbital-home #certifications .cert-rack-bolt {
+            z-index: 1;
+            width: 12px;
+            height: 12px;
+            border-color: #5a7f98;
+            background: radial-gradient(circle at 48% 45%, #020913 0 31%, #65899f 36%, #172d43 47%, #7aa9bc 56%, #20394c 67%, #040d17 80%);
+            box-shadow: 1px 3px 5px #000a, 0 0 4px #5fdff33d;
+        }
+        body.orbital-home #certifications .cert-list {
+            position: relative;
+            z-index: 2;
+            gap: clamp(.9rem, 1.65vw, 1.4rem);
+            filter: drop-shadow(0 6px 2px #02060dcc) drop-shadow(0 5px 8px #0008);
+        }
+        body.orbital-home #certifications .cert-item {
+            min-height: 85px;
+            background: linear-gradient(120deg, #375c70, #234458 48%, #50476e);
+        }
+        body.orbital-home #certifications .cert-item::before {
+            background:
+                radial-gradient(ellipse 15% 125% at var(--rack-light-x1) 0%, rgb(30 174 189 / calc(73 / 255 * var(--rack-lamp-1, 1))), transparent 100%),
+                radial-gradient(ellipse 15% 125% at var(--rack-light-x2) 0%, rgb(30 174 189 / calc(73 / 255 * var(--rack-lamp-2, 1))), transparent 100%),
+                radial-gradient(ellipse 15% 125% at var(--rack-light-x3) 0%, rgb(30 174 189 / calc(60 / 255 * var(--rack-lamp-3, 1))), transparent 100%),
+                repeating-linear-gradient(0deg, #d6f8ff03 0 1px, transparent 1px 3px),
+                linear-gradient(110deg, #0c1d2b, #0b1928 65%, #10182b);
+            box-shadow: inset 0 1px 0 #b0e7ff0d, inset 0 -4px 8px #0005;
+        }
+        body.orbital-home #certifications .cert-item--active {
+            min-height: 104px;
+            background: linear-gradient(115deg, #9cffff, #46dce9 18%, #67e8f9 75%, #a4ffff);
+        }
+        body.orbital-home #certifications .cert-item--active::before {
+            /* Brushed metal beneath the three reflected highlights. */
+            background:
+                radial-gradient(ellipse 15% 95% at var(--rack-light-x1) 0%, rgb(25 219 229 / calc(107 / 255 * var(--rack-lamp-1, 1))), rgb(11 174 192 / calc(43 / 255 * var(--rack-lamp-1, 1))) 40%, transparent 100%),
+                radial-gradient(ellipse 15% 95% at var(--rack-light-x2) 0%, rgb(25 219 229 / calc(107 / 255 * var(--rack-lamp-2, 1))), rgb(11 174 192 / calc(43 / 255 * var(--rack-lamp-2, 1))) 40%, transparent 100%),
+                radial-gradient(ellipse 15% 95% at var(--rack-light-x3) 0%, rgb(25 219 229 / calc(107 / 255 * var(--rack-lamp-3, 1))), rgb(11 174 192 / calc(43 / 255 * var(--rack-lamp-3, 1))) 40%, transparent 100%),
+                radial-gradient(ellipse 14% 44% at var(--rack-light-x1) 100%, rgb(50 236 243 / calc(94 / 255 * var(--rack-lamp-1, 1))), transparent 100%),
+                radial-gradient(ellipse 14% 44% at var(--rack-light-x2) 100%, rgb(50 236 243 / calc(94 / 255 * var(--rack-lamp-2, 1))), transparent 100%),
+                radial-gradient(ellipse 14% 44% at var(--rack-light-x3) 100%, rgb(50 236 243 / calc(94 / 255 * var(--rack-lamp-3, 1))), transparent 100%),
+                repeating-linear-gradient(0deg, #d6f8ff04 0 1px, transparent 1px 3px),
+                linear-gradient(110deg, #092734, #091c2b 48%, #0b1b2c);
+            box-shadow: inset 0 0 16px #2bdfed27, inset 0 2px 7px #67e8f94a, inset 0 -2px 7px #67e8f944;
+        }
+        body.orbital-home #certifications .cert-item--active::after {
+            /* Specular highlights along the raised top and bottom edges. */
+            background:
+                radial-gradient(ellipse 9% 15px at var(--rack-light-x1) 0%, rgb(228 255 255 / calc(232 / 255 * var(--rack-lamp-1, 1))), rgb(98 248 255 / calc(156 / 255 * var(--rack-lamp-1, 1))) 20%, rgb(25 240 255 / calc(53 / 255 * var(--rack-lamp-1, 1))) 55%, transparent 100%),
+                radial-gradient(ellipse 9% 15px at var(--rack-light-x2) 0%, rgb(228 255 255 / calc(232 / 255 * var(--rack-lamp-2, 1))), rgb(98 248 255 / calc(156 / 255 * var(--rack-lamp-2, 1))) 20%, rgb(25 240 255 / calc(53 / 255 * var(--rack-lamp-2, 1))) 55%, transparent 100%),
+                radial-gradient(ellipse 9% 15px at var(--rack-light-x3) 0%, rgb(228 255 255 / calc(232 / 255 * var(--rack-lamp-3, 1))), rgb(98 248 255 / calc(156 / 255 * var(--rack-lamp-3, 1))) 20%, rgb(25 240 255 / calc(53 / 255 * var(--rack-lamp-3, 1))) 55%, transparent 100%),
+                radial-gradient(ellipse 9% 12px at var(--rack-light-x1) 100%, rgb(197 255 255 / calc(224 / 255 * var(--rack-lamp-1, 1))), rgb(56 245 255 / calc(128 / 255 * var(--rack-lamp-1, 1))) 25%, transparent 100%),
+                radial-gradient(ellipse 9% 12px at var(--rack-light-x2) 100%, rgb(197 255 255 / calc(224 / 255 * var(--rack-lamp-2, 1))), rgb(56 245 255 / calc(128 / 255 * var(--rack-lamp-2, 1))) 25%, transparent 100%),
+                radial-gradient(ellipse 9% 12px at var(--rack-light-x3) 100%, rgb(197 255 255 / calc(224 / 255 * var(--rack-lamp-3, 1))), rgb(56 245 255 / calc(128 / 255 * var(--rack-lamp-3, 1))) 25%, transparent 100%),
+                linear-gradient(#a8ffff,#a8ffff) 14px top / 44px 2px no-repeat,
+                linear-gradient(#a8ffff,#a8ffff) calc(100% - 14px) bottom / 44px 2px no-repeat;
+        }
+        body.orbital-home #certifications .cert-item--empty:last-child::before {
+            /* Spill is weaker on the furthest shelf. */
+            background:
+                radial-gradient(ellipse 16% 125% at var(--rack-light-x1) 0%, rgb(30 174 189 / calc(37 / 255 * var(--rack-lamp-1, 1))), transparent 100%),
+                radial-gradient(ellipse 16% 125% at var(--rack-light-x2) 0%, rgb(30 174 189 / calc(37 / 255 * var(--rack-lamp-2, 1))), transparent 100%),
+                radial-gradient(ellipse 16% 125% at var(--rack-light-x3) 0%, rgb(30 174 189 / calc(28 / 255 * var(--rack-lamp-3, 1))), transparent 100%),
+                repeating-linear-gradient(0deg, #d6f8ff03 0 1px, transparent 1px 3px),
+                linear-gradient(110deg, #0c1d2b, #0b1928 65%, #10182b);
+        }
+        @media (max-width: 680px) {
+            body.orbital-home #certifications .cert-rack {
+                --rack-light-x1: 22%; --rack-light-x3: 78%;
+                padding-block: 2.7rem 1.5rem;
+            }
+            body.orbital-home #certifications .cert-rack-lights span { top: 8px; height: 4px; }
+            body.orbital-home #certifications .cert-rack-lights span::before { height: 65px; }
+            body.orbital-home #certifications .cert-item--empty { min-height: 70px; }
+        }
+
+        /* Certification downlights: independent, occasional power fluctuations.
+           Registered values drive the lamp, beam, wall spill and slot reflections together. */
+        @property --rack-lamp-1 { syntax: "<number>"; inherits: true; initial-value: 1; }
+        @property --rack-lamp-2 { syntax: "<number>"; inherits: true; initial-value: 1; }
+        @property --rack-lamp-3 { syntax: "<number>"; inherits: true; initial-value: 1; }
+        body.orbital-home #certifications .cert-rack {
+            --rack-lamp-1: 1;
+            --rack-lamp-2: 1;
+            --rack-lamp-3: 1;
+            animation: rack-lamp-left 17s linear infinite,
+                       rack-lamp-middle 23s linear infinite,
+                       rack-lamp-right 29s linear infinite;
+        }
+        body.orbital-home #certifications .cert-rack-lights span:nth-child(1) { opacity: var(--rack-lamp-1); }
+        body.orbital-home #certifications .cert-rack-lights span:nth-child(2) { opacity: var(--rack-lamp-2); }
+        body.orbital-home #certifications .cert-rack-lights span:nth-child(3) { opacity: var(--rack-lamp-3); }
+        @keyframes rack-lamp-left {
+            0%, 38%, 42%, 100% { --rack-lamp-1: 1; }
+            39.2% { --rack-lamp-1: .23; }
+            40% { --rack-lamp-1: .72; }
+            40.8% { --rack-lamp-1: .72; }
+        }
+        @keyframes rack-lamp-middle {
+            0%, 51%, 54%, 100% { --rack-lamp-2: 1; }
+            52.1% { --rack-lamp-2: .35; }
+            52.8% { --rack-lamp-2: .35; }
+        }
+        @keyframes rack-lamp-right {
+            0%, 63%, 66%, 100% { --rack-lamp-3: 1; }
+            64% { --rack-lamp-3: .18; }
+            64.6% { --rack-lamp-3: .62; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.orbital-home #certifications .cert-rack { animation: none; }
+        }
+
+        /* Match the orbiting project icons' one-shot holographic scan.
+           Separate overlay leaves the metal, reflections and verification link intact. */
+        body.orbital-home #certifications .cert-item--active .cert-holo-scan {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            clip-path: var(--slot-cut);
+            background: linear-gradient(180deg, transparent 0%, #67e8f914 36%, #67e8f973 49%, transparent 53%) center -100% / 100% 45% no-repeat;
+            opacity: 0;
+        }
+        body.orbital-home #certifications .cert-item--active:focus-within .cert-holo-scan {
+            animation: cert-holo-scan .85s cubic-bezier(.2,.7,.2,1) both;
+        }
+        @media (hover: hover) {
+            body.orbital-home #certifications .cert-item--active:hover .cert-holo-scan {
+                animation: cert-holo-scan .85s cubic-bezier(.2,.7,.2,1) both;
+            }
+        }
+        @keyframes cert-holo-scan {
+            0% { opacity: 0; background-position: center -100%; }
+            18%, 78% { opacity: .75; }
+            100% { opacity: 0; background-position: center 200%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.orbital-home #certifications .cert-item--active:is(:hover,:focus-within) .cert-holo-scan {
+                animation: none;
+                opacity: 0;
+            }
+        }
+        /* Active certificate: passive metal edge; holographic outline on hover only. */
+        body.orbital-home #certifications .cert-item--active {
+            background: linear-gradient(120deg, #375c70, #234458 48%, #50476e);
+        }
+        body.orbital-home #certifications .cert-item--active::before {
+            box-shadow: inset 0 1px 0 #b0e7ff0d, inset 0 -4px 8px #0005;
+            transition: box-shadow .18s ease;
+        }
+        body.orbital-home #certifications .cert-item--active::after {
+            opacity: 0;
+            transition: opacity .18s ease;
+        }
+        @media (hover: hover) {
+            body.orbital-home #certifications .cert-item--active:hover {
+                background: linear-gradient(115deg, #9cffff, #46dce9 18%, #67e8f9 75%, #a4ffff);
+            }
+            body.orbital-home #certifications .cert-item--active:hover::before {
+                box-shadow: inset 0 0 16px #2bdfed27, inset 0 2px 7px #67e8f94a, inset 0 -2px 7px #67e8f944;
+            }
+            body.orbital-home #certifications .cert-item--active:hover::after {
+                opacity: 1;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.orbital-home #certifications .cert-item--active::before,
+            body.orbital-home #certifications .cert-item--active::after { transition: none; }
+        }
+    </style>
 </head>
 
 <body class="home-page orbital-home">
@@ -1206,16 +1633,34 @@
             <div class="container">
                 <h2 class="section-title" id="certifications-title">Certifications</h2>
                 <p class="cert-intro">Selected certifications, with verification links.</p>
-                <ul class="cert-list">
-                    <li class="cert-item">
-                        <span class="cert-code">AZ-900</span>
-                        <div class="cert-info">
-                            <h3>Microsoft Certified: Azure Fundamentals</h3>
-                            <p>Microsoft</p>
-                        </div>
-                        <a class="cert-verify" href="https://learn.microsoft.com/api/credentials/share/en-gb/CarlaSofiaLima-4456/9796FAAB6DA6A948?sharingId=BA511FBF3FB9C87" rel="noopener noreferrer" target="_blank" aria-label="Verify Microsoft Certified: Azure Fundamentals (opens in a new tab)">Verify <span aria-hidden="true">↗</span></a>
-                    </li>
-                </ul>
+                <div class="cert-rack">
+                    <div class="cert-rack-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span><span class="cert-rack-bolt" aria-hidden="true"></span>
+                    <ul class="cert-list">
+                        <li class="cert-item cert-item--active">
+                            <span class="cert-holo-scan" aria-hidden="true"></span>
+                            <span class="cert-emblem" aria-hidden="true">
+                                <svg viewBox="0 0 32 32"><path d="M12 4h8l10 23H14l8-6-7-16L3 27H1z"/><path d="M12 4l3 1m-1 22 8-6"/></svg>
+                            </span>
+                            <span class="cert-code">AZ-900</span>
+                            <div class="cert-info">
+                                <h3>Microsoft Certified: Azure Fundamentals</h3>
+                                <p>Microsoft</p>
+                            </div>
+                            <a class="cert-verify" href="https://learn.microsoft.com/api/credentials/share/en-gb/CarlaSofiaLima-4456/9796FAAB6DA6A948?sharingId=BA511FBF3FB9C87" rel="noopener noreferrer" target="_blank" aria-label="Verify Microsoft Certified: Azure Fundamentals (opens in a new tab)">Verify <span aria-hidden="true">↗</span></a>
+                        </li>
+                        <li class="cert-item cert-item--empty">
+                            <span class="cert-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="15" rx="2"/><path d="M10 13V9a6 6 0 0 1 12 0v4M16 19v4"/></svg></span>
+                            <span class="cert-slot-label">Locked</span>
+                            <span class="cert-slot-status">Empty slot</span>
+                        </li>
+                        <li class="cert-item cert-item--empty">
+                            <span class="cert-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="15" rx="2"/><path d="M10 13V9a6 6 0 0 1 12 0v4M16 19v4"/></svg></span>
+                            <span class="cert-slot-label">Locked</span>
+                            <span class="cert-slot-status">Empty slot</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
         <!-- Contact Section -->
@@ -1245,8 +1690,7 @@
             <div class="container">
                 <div class="footer-content">
                     <div class="footer-section footer-intro"><a class="footer-brand"
-                            href="/">Carla Sofia Lima</a>
-                        <p>Learning together, growing together.</p>
+                            href="/">Learning together, growing together.</a>
                     </div>
                     <div class="footer-section">
                         <h3>OfficialMV</h3><a href="https://www.redbubble.com/people/Carla0520/shop"
@@ -1254,11 +1698,6 @@
                             href="https://www.instagram.com/officialmorenovalentim/" rel="noopener noreferrer"
                             target="_blank">Instagram</a><a href="https://www.tiktok.com/@officialmorenovalentim"
                             rel="noopener noreferrer" target="_blank">TikTok</a>
-                    </div>
-                    <div class="footer-section">
-                        <h3>Social</h3><a href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/"
-                            rel="noopener noreferrer" target="_blank">LinkedIn</a><a
-                            href="https://github.com/csmorenolima" rel="noopener noreferrer" target="_blank">GitHub</a>
                     </div>
                 </div>
                 <div class="footer-bottom">
