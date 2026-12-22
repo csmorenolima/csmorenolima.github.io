@@ -1,479 +1,636 @@
-body.honecomb-page {
-    --project-split-copy-color: var(--muted);
-    --project-ribbon-bg: var(--sage);
-    --project-ribbon-line: var(--line);
-    --project-ribbon-accent: var(--forest);
-    --project-ribbon-ink: var(--ink);
-    --project-ribbon-muted: var(--muted);
-    --project-ribbon-icon-shadow: 0 8px 24px rgba(29, 35, 30, .06);
+/* HonEcomb case study — shared Home / Work design language.
+   Project-specific rules remain isolated to this page. */
+body.honecomb-page.orbital-home {
+  --ink: #eef5ff;
+  --muted: #a2b2c9;
+  --line: #25354b;
+  --cyan: #67e8f9;
+  --violet: #b5a0ff;
+  --bg: #090e19;
+  --primary-color: var(--cyan);
+  --secondary-color: var(--violet);
+  --accent-color: var(--cyan);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --background: var(--bg);
+  --surface: #0d1625;
+  --border: var(--line);
+  --ps-accent: var(--cyan);
+  --hud-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --hud-line: #67e8f94d;
+  --hc-blue: #dfbc8b;
+  /* Neutral chapter surfaces — the bamboo artwork supplies the warmth. */
+  --hc-section-dark: #0b1420;
+  --hc-section-raised: #101c2a;
+  --hc-section-divider: #2a3b4d;
+  --carousel-accent: var(--cyan);
+  --hc-panel: #0e1928;
+  --hc-case-frame-width: 1200px;
+  --hc-case-gutter: clamp(1rem, 2.5vw, 1.25rem);
+  --hc-case-section-space: clamp(3rem, 5.5vw, 5rem);
+  --hc-case-title-size: clamp(1.75rem, 3vw, 2.5rem);
+  --hc-case-title-width: 760px;
+  --hc-case-copy-width: 68ch;
+  --hc-heading-gap: var(--portfolio-section-heading-gap, clamp(1.6rem, 3vw, 2.5rem));
+  --hc-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  font-family: Inter, system-ui, sans-serif;
+}
+body.honecomb-page.orbital-home .header .nav-links a[aria-current="location"] {
+  color: var(--cyan);
+}
+body.honecomb-page #main-content {
+  background:
+    repeating-linear-gradient(30deg, #a0c7ff0a 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(150deg, #a0c7ff0a 0 1px, transparent 1px 48px),
+    radial-gradient(55rem 36rem at 85% 0, #214d7d33, transparent 72%),
+    linear-gradient(180deg, #0b1522 0, var(--bg) 60rem);
+  overflow: clip;
+}
+body.honecomb-page :is(.hc-hero-frame, .hc-spec-ribbon-inner, .hc-nav-buttons) {
+  width: min(var(--hc-case-frame-width), calc(100% - 2 * var(--hc-case-gutter)));
+  margin-inline: auto;
+}
+body.honecomb-page :is(#specifications,#overview) { scroll-margin-top: 90px; }
 
-    --ink: #1d231e;
-    --forest: #2f6d45;
-    --deep: #1f4a30;
-    --sage: #edf2e9;
-    --bamboo: #c89b60;
-    --bamboo-light: #ead4ad;
-    --project-eyebrow-color: var(--bamboo-light);
-    --paper: #f4f2eb;
-    --muted: #70766f;
-    --line: rgba(29, 35, 30, .14);
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Inter, sans-serif;
-    overflow-x: hidden
+/* Hero: product artwork remains the focal point. */
+body.honecomb-page .hc-case-hero { padding: clamp(3rem, 6vw, 5.25rem) 0; }
+body.honecomb-page .hc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+body.honecomb-page .hc-hero-copy { min-width: 0; }
+/* Retain the brand's red B and make the dark lettering legible on navy.
+   Two coincident transparent logo layers keep the existing artwork intact. */
+body.honecomb-page .hc-hero-logo-dark {
+  display: inline-grid;
+  width: 100px;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.3rem);
+}
+body.honecomb-page .hc-hero-logo-dark > img {
+  grid-area: 1 / 1;
+  width: 100%; height: auto; max-height: 58px;
+  display: block; object-fit: contain; object-position: left center;
+  margin: 0;
+}
+body.honecomb-page .hc-hero-logo-dark > .hc-hero-logo {
+  filter: brightness(0) invert(1);
+}
+body.honecomb-page .hc-hero-logo-dark > .hc-hero-logo-red {
+  clip-path: inset(0 53% 0 0);
+}
+body.honecomb-page .hc-hero-title {
+  font: 800 clamp(2.8rem, 5.8vw, 5.2rem)/1.02 Inter, system-ui, sans-serif;
+  letter-spacing: -.07em;
+  color: var(--ink);
+  margin: 0;
+}
+body.honecomb-page .hc-hero-accent { color: var(--hc-blue); }
+body.honecomb-page .hc-hero-line {
+  color: var(--cyan);
+  font: 600 clamp(.7rem, 1.4vw, .85rem)/1.65 var(--hud-mono);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  margin: 1.1rem 0 0;
+}
+body.honecomb-page .hc-hero-intro {
+  color: var(--muted);
+  font-size: clamp(.98rem, 1.3vw, 1.1rem);
+  line-height: 1.85;
+  max-width: 46ch;
+  margin: 1.25rem 0 0;
+}
+body.honecomb-page .hc-hero-actions {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  margin-top: 1.85rem;
+}
+body.honecomb-page.orbital-home .hc-button {
+  min-height: 44px;
+  padding: .75rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--hc-radius);
+  font: 600 .85rem/1.3 Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: #101e30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  text-decoration: none;
+  transition: color .2s, border-color .2s, background .2s;
+}
+body.honecomb-page.orbital-home .hc-button-primary {
+  border-color: var(--cyan); background: var(--cyan); color: #07111d;
+}
+body.honecomb-page.orbital-home .hc-button:hover {
+  transform: none; border-color: var(--cyan);
+}
+body.honecomb-page.orbital-home .hc-button-primary:hover { background: #a5f3fc; }
+body.honecomb-page.orbital-home .hc-button-secondary:hover { color: var(--cyan); background: #122637; }
+
+/* Reserve the final footprint so the hero copy and following section
+   never shift while the visible stage expands. */
+body.honecomb-page .hc-hero-product {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.5;
+  min-height: 340px;
+}
+body.honecomb-page .hc-hero-stage {
+  --hc-stage-enter: 1.2s;
+  position: absolute; inset: 0;
+  isolation: isolate;
+  border: 1px solid #35506a;
+  border-radius: var(--hc-radius);
+  overflow: hidden;
+}
+/* Independent visual layer: the frame moves first, then the full-size
+   product and stage lighting are revealed without a size animation. */
+body.honecomb-page .hc-hero-visual {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background:
+    repeating-linear-gradient(30deg, #7ab9f20b 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(150deg, #7ab9f20b 0 1px, transparent 1px 30px),
+    radial-gradient(ellipse at 50% 47%, #28506473, transparent 67%),
+    #0c1727;
+}
+body.honecomb-page .hc-hero-stage::before,
+body.honecomb-page .hc-hero-stage::after {
+  content: ""; position: absolute; z-index: 3;
+  box-sizing: border-box; width: 18px; height: 18px; pointer-events: none;
+}
+body.honecomb-page .hc-hero-stage::before {
+  top: 0; left: 0; border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan);
+}
+body.honecomb-page .hc-hero-stage::after {
+  bottom: 0; right: 0; border-bottom: 1px solid var(--cyan); border-right: 1px solid var(--cyan);
+}
+/* First open the empty frame from the centre. The artwork remains
+   hidden until the brackets are in their final positions. */
+@media (prefers-reduced-motion: no-preference) {
+  body.honecomb-page .hc-hero-stage {
+    animation: hc-stage-expand var(--hc-stage-enter) cubic-bezier(.22,.8,.25,1) both;
+  }
+  @keyframes hc-stage-expand {
+    0%, 15% { inset: calc(50% - 10px); border-color: transparent; }
+    100% { inset: 0; border-color: #35506a; }
+  }
+  /* CSS fallback also works when JavaScript or the animation API is unavailable. */
+  body.honecomb-page .hc-hero-visual {
+    animation: hc-stage-light-on .32s ease-out var(--hc-stage-enter) both;
+  }
+  body.honecomb-page .hc-hero-render > img {
+    animation: hc-render-scan-in .95s cubic-bezier(.36,.35,.28,1) var(--hc-stage-enter) both;
+  }
+  body.honecomb-page .hc-hero-render::after {
+    animation: hc-render-scan-beam .95s cubic-bezier(.36,.35,.28,1) var(--hc-stage-enter) both,
+               hc-render-beam-fade .95s linear var(--hc-stage-enter) both;
+  }
+  /* Wait for the frame to settle and the source image to decode. */
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal .hc-hero-visual,
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal .hc-hero-render > img,
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal .hc-hero-render::after {
+    animation: none; opacity: 0;
+  }
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal.is-render-ready .hc-hero-visual {
+    animation: hc-stage-light-on .32s ease-out both;
+  }
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal.is-render-ready .hc-hero-render > img {
+    animation: hc-render-scan-in .95s cubic-bezier(.36,.35,.28,1) both;
+  }
+  body.honecomb-page .hc-hero-stage.hc-controlled-reveal.is-render-ready .hc-hero-render::after {
+    animation: hc-render-scan-beam .95s cubic-bezier(.36,.35,.28,1) both,
+               hc-render-beam-fade .95s linear both;
+  }
+  @keyframes hc-stage-light-on {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  /* A single smooth, full-scale scan: no jumping image slices or flashes. */
+  @keyframes hc-render-scan-in {
+    0% {
+      opacity: 1; clip-path: inset(0 0 100% 0);
+      filter: saturate(.87) brightness(1.04);
+    }
+    90% {
+      opacity: 1; clip-path: inset(0);
+      filter: saturate(1) brightness(1);
+    }
+    100% {
+      opacity: 1; clip-path: none;
+      filter: none;
+    }
+  }
+  @keyframes hc-render-scan-beam {
+    0% { top: 0; }
+    90%, 100% { top: 100%; }
+  }
+  @keyframes hc-render-beam-fade {
+    0% { opacity: 0; }
+    14%, 86% { opacity: .8; }
+    100% { opacity: 0; }
+  }
+}
+body.honecomb-page .hc-hero-render {
+  position: relative; z-index: 2;
+  width: 100%; height: 100%;
+}
+body.honecomb-page .hc-hero-render > img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center;
+  box-sizing: border-box; padding: clamp(8px, 1vw, 16px);
+  filter: none;
+}
+body.honecomb-page .hc-hero-render::after {
+  content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0;
+  height: 2px; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #67e8f990 17%, #d2fbff 50%, #67e8f990 83%, transparent);
+  box-shadow: 0 0 9px #67e8f97a, 0 -5px 15px #67e8f930;
+}
+/* Specifications — an understated technical data ribbon. */
+body.honecomb-page .hc-spec-ribbon {
+  background: #0b1522;
+  border-block: 1px solid var(--line);
+}
+body.honecomb-page .hc-spec-ribbon-inner {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+body.honecomb-page .hc-spec-ribbon article {
+  display: flex; gap: .95rem; align-items: center;
+  padding: 1.35rem clamp(.75rem, 2.2vw, 1.65rem);
+  min-width: 0;
+}
+body.honecomb-page .hc-spec-ribbon article:first-child { padding-left: 0; }
+body.honecomb-page .hc-spec-ribbon article + article { border-left: 1px solid var(--line); }
+body.honecomb-page .hc-spec-icon {
+  color: var(--cyan); background: #67e8f90b;
+  border: 1px solid #67e8f927;
+  flex: 0 0 40px; width: 40px; height: 40px;
+  border-radius: var(--hc-radius); display: grid; place-items: center;
+  font-size: 1.05rem;
+}
+body.honecomb-page .hc-spec-ribbon article p {
+  color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+  font: 600 .69rem/1.5 var(--hud-mono); margin: 0 0 .22rem;
+}
+body.honecomb-page .hc-spec-ribbon strong {
+  color: var(--ink); display: block; font-size: 1.35rem; line-height: 1.35;
+}
+body.honecomb-page .hc-spec-ribbon small {
+  display: block; color: var(--muted); margin-top: .2rem; font-size: .78rem;
 }
 
-body.honecomb-page h1,
-body.honecomb-page h2,
-body.honecomb-page h3 {
-    font-family: Manrope, Inter, sans-serif
+/* Full-width chapter separation, using the portfolio's neutral navy palette.
+   Alternate the subtle diamond lattice with smooth charcoal-blue surfaces. */
+body.honecomb-page #main-content > :is(.hc-overview,.hc-philosophy,.hc-sustain,.hc-features,.hc-gallery,.hc-specs) {
+  padding: var(--hc-case-section-space) 0;
+  border-top: 1px solid var(--hc-section-divider);
+  background:
+    repeating-linear-gradient(30deg, #a0c7ff0a 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(150deg, #a0c7ff0a 0 1px, transparent 1px 48px),
+    var(--hc-section-dark);
+}
+/* Alternate solid full-width sections rather than adding nested containers. */
+body.honecomb-page #main-content > :is(.hc-philosophy,.hc-features,.hc-specs) {
+  background: var(--hc-section-raised);
+}
+body.honecomb-page #main-content > section > .container {
+  width: min(var(--hc-case-frame-width), calc(100% - 2 * var(--hc-case-gutter)));
+  max-width: none; padding: 0; margin-inline: auto;
+}
+body.honecomb-page .hc-split {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+body.honecomb-page.orbital-home .hc-kicker {
+  color: var(--cyan) !important;
+  font: 600 .76rem/1.5 var(--hud-mono) !important;
+  letter-spacing: .15em !important; text-transform: uppercase;
+  margin: 0 0 .9rem !important;
+}
+body.honecomb-page.orbital-home #main-content h2 {
+  position: relative; padding-left: 1rem;
+  color: var(--ink) !important;
+  font: 700 var(--hc-case-title-size)/1.2 Inter, system-ui, sans-serif !important;
+  letter-spacing: -.035em !important;
+  margin: 0;
+}
+body.honecomb-page #main-content h2::before {
+  content: ""; position: absolute; top: .1em; left: 0;
+  width: 3px; height: .95em; background: var(--cyan);
+}
+body.honecomb-page.orbital-home :is(.hc-body, .hc-philosophy .hc-split > div:first-child > p:not(.hc-kicker), .hc-gallery-head > p) {
+  color: var(--muted); font: 400 1rem/1.85 Inter, system-ui, sans-serif !important;
+}
+body.honecomb-page .hc-body p + p { margin-top: 1rem; }
+body.honecomb-page .hc-split > div:first-child h2 + p {
+  margin: var(--hc-heading-gap) 0 0;
+}
+body.honecomb-page .hc-overview .hc-split {
+  display: block;
+}
+body.honecomb-page .hc-overview .hc-body {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(1.25rem,4vw,3rem); margin-top: var(--hc-heading-gap);
+}
+body.honecomb-page .hc-overview .hc-body p { margin: 0; }
+body.honecomb-page .hc-philosophy .hc-split { align-items: start; }
+body.honecomb-page .hc-philosophy .hc-split > div:first-child > p + p { margin: 1rem 0 0; }
+
+/* Bamboo photo and glass caption. The warm product image is not tinted. */
+body.honecomb-page .hc-material {
+  margin: 0; position: relative; border-radius: var(--hc-radius); overflow: hidden;
+  border: 1px solid var(--line); background: #0c1725;
+}
+body.honecomb-page .hc-bamboo {
+  width: 100%; height: clamp(280px, 31vw, 390px); display: block;
+  object-fit: cover; object-position: center;
+}
+body.honecomb-page .hc-material > figcaption {
+  position: absolute; inset: auto 0 0; padding: 1rem 1.25rem;
+  background: linear-gradient(90deg,#0a1422ed,#0a1422c9);
+  border-top: 1px solid #67e8f92b; backdrop-filter: blur(3px);
+}
+body.honecomb-page.orbital-home .hc-material small {
+  color: var(--hc-blue); font: 600 .72rem/1.5 var(--hud-mono) !important;
+  letter-spacing: .12em !important;
+}
+body.honecomb-page .hc-material strong { display: block; margin: .18rem 0 .25rem; color: var(--ink); }
+body.honecomb-page.orbital-home .hc-material p { color: #d7e2ee; font: 400 .9rem/1.65 Inter, system-ui,sans-serif !important; }
+
+/* Existing manual benefit carousel, restyled to match the HUD controls. */
+body.honecomb-page .hc-carousel {
+  display: grid; grid-template-rows: 1fr auto;
+  min-height: 300px; border: 1px solid var(--line); border-radius: var(--hc-radius);
+  background: #0e1928; overflow: hidden;
+}
+body.honecomb-page .hc-slides {
+  display: grid; min-width: 0; align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.3rem);
+}
+body.honecomb-page .hc-slides article { grid-area: 1 / 1; display: none; }
+body.honecomb-page .hc-slides article.active { display: block; }
+body.honecomb-page .hc-slides article > i,
+body.honecomb-page .hc-feature-grid article > i {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid #67e8f927; border-radius: var(--hc-radius);
+  background: #67e8f90b; color: var(--cyan); font-size: 1.05rem;
+}
+body.honecomb-page.orbital-home :is(.hc-slides h3, .hc-feature-grid h3, .hc-spec-grid h3, .hc-material strong) {
+  font: 700 1.08rem/1.4 Inter,system-ui,sans-serif !important;
+  letter-spacing: -.015em !important;
+}
+body.honecomb-page :is(.hc-slides h3, .hc-feature-grid h3) { margin: 1rem 0 .5rem; color: var(--ink); }
+body.honecomb-page.orbital-home :is(.hc-slides p,.hc-feature-grid p,.hc-spec-grid p) {
+  color: var(--muted); font: 400 .94rem/1.75 Inter,system-ui,sans-serif !important; margin: 0;
+}
+body.honecomb-page .hc-controls { min-height: 60px; border-top: 1px solid var(--line); }
+body.honecomb-page.orbital-home .hc-controls > :is(.prev,.next) {
+  width: 36px !important; height: 36px !important; min-width: 36px; min-height: 36px;
+  color: var(--cyan) !important; background: #101b2b !important;
+  border: 1px solid var(--hud-line) !important; border-radius: var(--hc-radius) !important;
+}
+body.honecomb-page.orbital-home .hc-controls > :is(.prev,.next):hover {
+  background: #142a3a !important; color: var(--cyan) !important; transform: none;
+}
+body.honecomb-page.orbital-home .hc-controls .dots { gap: .55rem; }
+body.honecomb-page.orbital-home .hc-controls .dots button {
+  cursor: pointer; background: #67e8f940 !important;
+  border-radius: 2px !important;
+}
+body.honecomb-page.orbital-home .hc-controls .dots button.active { background: var(--cyan) !important; }
+
+/* Features and technical data, without decorative numbering or hover glow. */
+body.honecomb-page :is(.hc-feature-grid,.hc-spec-grid) {
+  margin-top: var(--hc-heading-gap);
+  display: grid; border-block: 1px solid var(--line);
+}
+body.honecomb-page .hc-feature-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+body.honecomb-page .hc-spec-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+body.honecomb-page :is(.hc-feature-grid > article,.hc-spec-grid > div) {
+  padding: 1.45rem clamp(.75rem,2vw,1.3rem); min-width: 0;
+}
+body.honecomb-page :is(.hc-feature-grid > article,.hc-spec-grid > div):first-child { padding-left: 0; }
+body.honecomb-page :is(.hc-feature-grid > article,.hc-spec-grid > div) + :is(article,div) { border-left: 1px solid var(--line); }
+body.honecomb-page .hc-spec-grid h3 { color: var(--cyan); margin: 0 0 .7rem; }
+
+/* Two focused industrial design details, with real HTML labels and original
+   source documentation available through the lightbox. No cursor-tracking glow. */
+body.honecomb-page :is(.hc-detail-grid,.hc-gallery-grid) {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(.85rem,2vw,1.35rem);
+  margin-top: var(--hc-heading-gap);
+}
+body.honecomb-page :is(.hc-detail-card,.hc-gallery-view) {
+  min-width: 0; margin: 0;
+  border: 1px solid var(--line); border-radius: var(--hc-radius);
+  background: #0c1522; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+body.honecomb-page .hc-media-button {
+  display: block; position: relative; flex: 0 0 auto;
+  width: 100%; border: 0; border-radius: 0; padding: 0;
+  aspect-ratio: 16 / 10; overflow: hidden; cursor: zoom-in;
+  background:
+    repeating-linear-gradient(30deg, #a0c7ff08 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(150deg, #a0c7ff08 0 1px, transparent 1px 36px),
+    radial-gradient(ellipse at center,#172a3d,#0c1522 80%);
+}
+body.honecomb-page .hc-media-button > img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: center; box-sizing: border-box;
+  border: 0; border-radius: 0; background: none;
+  padding: clamp(10px,1.8vw,24px);
+}
+body.honecomb-page .hc-detail-card .hc-media-button { aspect-ratio: 16 / 9; }
+body.honecomb-page .hc-media-expand {
+  position: absolute; top: .8rem; right: .8rem;
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  background: #0b1420ce; border: 1px solid #67e8f94d;
+  color: var(--cyan); border-radius: var(--hc-radius);
+  font-size: .8rem; pointer-events: none;
+}
+body.honecomb-page :is(.hc-media-button,.hc-cad-button):focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: -3px;
+}
+body.honecomb-page .hc-media-button:hover .hc-media-expand {
+  border-color: var(--cyan);
+}
+body.honecomb-page .hc-detail-content {
+  display: flex; flex-direction: column; flex: 1;
+  padding: clamp(1rem,2.3vw,1.65rem);
+  border-top: 1px solid var(--line);
+}
+body.honecomb-page.orbital-home .hc-detail-content h3 {
+  font: 700 clamp(1.05rem,1.7vw,1.25rem)/1.35 Inter,system-ui,sans-serif !important;
+  color: var(--ink); margin: 0 0 .45rem !important; letter-spacing: -.02em;
+}
+body.honecomb-page .hc-detail-content > p {
+  font: 400 .94rem/1.7 Inter,system-ui,sans-serif; color: var(--muted); margin: 0;
+}
+body.honecomb-page .hc-control-key {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem .6rem;
+  list-style: none; margin: 1.15rem 0; padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+body.honecomb-page .hc-control-key li {
+  display: flex; align-items: center; gap: .5rem; min-width: 0;
+  font-size: .79rem; line-height: 1.45; color: var(--ink);
+}
+body.honecomb-page .hc-control-key li i {
+  color: var(--cyan); width: 1.15rem; text-align: center; flex: 0 0 1.15rem;
+}
+body.honecomb-page .hc-reference-link {
+  background: none; border: 0; padding: .3rem 0; text-align: left;
+  color: var(--cyan); font: 500 .79rem/1.5 Inter,system-ui,sans-serif;
+  cursor: pointer; min-height: 36px; align-self: flex-start;
+}
+body.honecomb-page .hc-detail-content .hc-reference-link { margin-top: auto; }
+body.honecomb-page .hc-reference-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+body.honecomb-page .hc-reference-link i { margin-left: .3em; font-size: .75em; }
+body.honecomb-page .hc-gallery-view > figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .9rem 1rem; border-top: 1px solid var(--line);
+  background: #0d1826; color: var(--ink); font-size: .94rem; font-weight: 600;
+}
+body.honecomb-page .hc-gallery-view > figcaption small {
+  font: 500 .68rem/1.4 var(--hud-mono); color: var(--muted);
+}
+body.honecomb-page .hc-cad-references {
+  margin-top: 1.2rem; border-block: 1px solid var(--line);
+}
+body.honecomb-page .hc-cad-references > summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between;
+  align-items: center; gap: 1rem; padding: 1rem 0; font-size: .9rem; color: var(--muted);
+}
+body.honecomb-page .hc-cad-references > summary::-webkit-details-marker { display: none; }
+body.honecomb-page .hc-cad-references > summary i { color: var(--cyan); }
+body.honecomb-page .hc-cad-references[open] > summary i { transform: rotate(180deg); }
+body.honecomb-page .hc-cad-references > summary:hover { color: var(--ink); }
+body.honecomb-page .hc-cad-grid {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .8rem; padding: .15rem 0 1.3rem;
+}
+body.honecomb-page .hc-cad-grid figure { margin: 0; min-width: 0; }
+body.honecomb-page .hc-cad-button {
+  width: 100%; aspect-ratio: 4 / 3; display: block; border: 1px solid var(--line);
+  border-radius: var(--hc-radius); overflow: hidden; padding: 0;
+  background: #080f1b; cursor: zoom-in;
+}
+body.honecomb-page .hc-cad-button img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+body.honecomb-page .hc-cad-grid figcaption { color: var(--muted); font-size: .8rem; padding-top: .5rem; }
+body.honecomb-page .hc-spec-note { color: var(--muted); font-size: .77rem; margin: .8rem 0 0; }
+@media(max-width: 900px) {
+  body.honecomb-page .hc-control-key { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.honecomb-page .hc-cad-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 680px) {
+  body.honecomb-page .hc-overview .hc-body,
+  body.honecomb-page :is(.hc-detail-grid,.hc-gallery-grid) { grid-template-columns: minmax(0,1fr); }
+  body.honecomb-page .hc-overview .hc-body { gap: 1rem; }
+  body.honecomb-page .hc-control-key { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  body.honecomb-page .hc-gallery-view > figcaption { flex-wrap: wrap; }
+}
+@media(max-width: 380px) {
+  body.honecomb-page .hc-control-key { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+/* Project links and shared footer. */
+body.honecomb-page .hc-project-nav { border-top: 1px solid var(--line); padding: 1.8rem 0; }
+body.honecomb-page .hc-nav-buttons {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+body.honecomb-page .hc-nav-btn {
+  display: flex; gap: .9rem; min-width: 0; align-items: center;
+  color: var(--cyan); text-decoration: none; border: 0;
+  border-radius: 0; background: transparent; padding: .4rem 0;
+  min-height: 44px;
+}
+body.honecomb-page .hc-nav-btn:hover .hc-nav-copy strong { color: var(--cyan); }
+body.honecomb-page .hc-nav-copy { display: flex; flex-direction: column; gap: .2rem; }
+body.honecomb-page .hc-nav-copy small {
+  font: 500 .67rem/1.5 var(--hud-mono); text-transform: uppercase; color: var(--muted);
+}
+body.honecomb-page .hc-nav-copy strong { color: var(--ink); font-size: .9rem; }
+body.honecomb-page .hc-nav-btn.next { text-align: right; }
+@media (min-width: 641px) {
+  body.honecomb-page.orbital-home .footer .footer-content { grid-template-columns: minmax(0, 1fr) auto; }
 }
 
-.honecomb-page .container {
-    width: min(1180px, calc(100% - 2rem));
-    margin: auto
+body.honecomb-page.hc-lightbox-open { overflow: hidden; }
+body.honecomb-page .hc-lightbox {
+  display: none; position: fixed; inset: 0; z-index: 3000;
+  place-items: center; padding: 3.5rem 1.25rem 1.25rem;
 }
-
-.hc-kicker {
-    margin: 0 0 .8rem;
-    color: var(--forest);
-    font-weight: 800;
-    text-transform: uppercase
+body.honecomb-page .hc-lightbox.open { display: grid; }
+body.honecomb-page .hc-lightbox img {
+  max-width: min(1050px,100%); max-height: 85vh; object-fit: contain;
+  border: 1px solid var(--line); border-radius: var(--hc-radius) !important;
 }
-
-.hc-kicker.light {
-    color: var(--bamboo-light)
+body.honecomb-page .hc-lightbox button {
+  position: absolute; top: 1rem; right: 1rem; cursor: pointer;
+  border-radius: var(--hc-radius) !important;
 }
-
-.hc-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: var(--project-hero-padding-top, 9rem) 0 var(--project-hero-padding-bottom, 5.5rem);
-    color: white;
-    background: #18201a
-}
-
-.hc-hero-image,
-.hc-hero-shade {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%
-}
-
-.hc-hero-image {
-    z-index: -3;
-    object-fit: cover;
-    filter: saturate(.75)
-}
-
-.hc-hero-shade {
-    z-index: -2;
-    background: linear-gradient(90deg, rgba(15, 22, 17, .95), rgba(15, 22, 17, .76) 45%, rgba(15, 22, 17, .25) 74%), linear-gradient(180deg, transparent, rgba(15, 22, 17, .72))
-}
-
-.hc-hero:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: .16;
-    background: linear-gradient(30deg, transparent 24%, rgba(234, 212, 173, .2) 25% 26%, transparent 27% 74%, rgba(234, 212, 173, .2) 75% 76%, transparent 77%), linear-gradient(150deg, transparent 24%, rgba(234, 212, 173, .17) 25% 26%, transparent 27% 74%, rgba(234, 212, 173, .17) 75% 76%, transparent 77%);
-    background-size: 54px 94px
-}
-
-body.honecomb-page .container.hc-hero-grid {
-    width: min(var(--project-hero-content-width, 1200px), 100%);
-    max-width: var(--project-hero-content-width, 1200px);
-    margin-inline: auto;
-    padding-inline: var(--project-hero-content-gutter, 2rem);
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    align-items: end
-}
-
-.hc-btn {
-    padding: .85rem 1.15rem;
-    border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 999px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    background: rgba(255, 255, 255, .06)
-}
-
-.hc-btn.primary {
-    background: var(--bamboo-light);
-    color: #132017;
-    border-color: var(--bamboo-light)
-}
-
-
-
-.hc-features,
-.hc-specs {
-    padding: clamp(6rem, 9vw, 9rem) 0
-}
-
-
-.hc-philosophy h2,
-.hc-sustain h2,
-.hc-features h2,
-.hc-gallery h2,
-.hc-specs h2 {
-    margin: 0;
-}
-
-.hc-body {
-    color: var(--muted);
-}
-
-.hc-philosophy {
-    padding: clamp(6rem, 9vw, 9rem) 0;
-    background: var(--deep);
-    color: white
-}
-
-.hc-philosophy p {
-    color: rgba(255, 255, 255, .68);
-}
-
-.hc-material {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 28px;
-    background:
-        linear-gradient(180deg, rgba(39, 55, 42, .22), rgba(39, 55, 42, 0) 34%),
-        #27372a;
-    box-shadow: 0 24px 60px rgba(14, 20, 15, .20)
-}
-
-.hc-bamboo {
-    height: 320px;
-    width: 100%;
-    object-fit: cover;
-    object-position: center 34%;
-    display: block;
-    filter: saturate(1.08) contrast(1.03) brightness(.98);
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
-}
-
-.hc-material>div:last-child {
-    padding: 1.4rem
-}
-
-.hc-material small {
-    color: var(--bamboo-light);
-    font-weight: 800;
-}
-
-.hc-material strong {
-    display: block;
-}
-
-.hc-sustain {
-    padding: clamp(6rem, 9vw, 9rem) 0;
-    background: var(--sage)
-}
-
-.hc-carousel {
-    height: 390px;
-    display: grid;
-    grid-template-rows: 1fr 68px;
-    overflow: hidden;
-    border: 1px solid rgba(47, 109, 69, .18);
-    border-radius: 26px;
-    background: rgba(255, 255, 255, .75)
-}
-
-.hc-slides {
-    position: relative
-}
-
-.hc-slides article {
-    position: absolute;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2.4rem
-}
-
-.hc-slides article.active {
-    display: flex
-}
-
-.hc-slides i {
-    width: 54px;
-    height: 54px;
-    display: grid;
-    place-items: center;
-    border-radius: 18px;
-    color: var(--forest);
-    background: rgba(47, 109, 69, .1)
-}
-
-.hc-slides h3 {
-    margin: 1rem 0 .4rem
-}
-
-.hc-slides p {
-    color: var(--muted);
-}
-
-.hc-controls {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    padding: .7rem 1rem;
-    border-top: 1px solid rgba(47, 109, 69, .14)
-}
-
-.hc-controls button {
-    color: var(--forest)
-}
-
-.dots {
-    display: flex;
-    justify-content: center;
-    gap: .45rem
-}
-
-.hc-features {
-    background: #fffef9
-}
-
-.hc-feature-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-top: 3rem;
-    border-block: 1px solid var(--line)
-}
-
-.hc-feature-grid article {
-    padding: 2rem 1.35rem;
-    border-left: 1px solid var(--line)
-}
-
-.hc-feature-grid article:first-child {
-    border-left: 0
-}
-
-.hc-feature-grid span {
-    color: var(--forest);
-    font-weight: 800
-}
-
-.hc-feature-grid i {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    margin: 1.5rem 0 1rem;
-    border-radius: 16px;
-    color: var(--forest);
-    background: var(--sage)
-}
-
-.hc-feature-grid p {
-    color: var(--muted);
-}
-
-.hc-gallery {
-    padding: clamp(6rem, 9vw, 9rem) 0;
-    background: #eee9df
-}
-
-.hc-gallery-head {
-    display: grid;
-    grid-template-columns: 1fr .62fr;
-    gap: 3rem;
-    align-items: end;
-    margin-bottom: 3rem
-}
-
-.hc-gallery-head>p {
-    color: var(--muted);
-}
-
-.hc-gallery-grid {
-    display: grid;
-    grid-template-columns: 1.4fr .8fr .8fr;
-    grid-template-rows: repeat(2, 290px);
-    gap: 1rem
-}
-
-.hc-gallery-grid img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
-    cursor: zoom-in
-}
-
-.hc-gallery-grid .big {
-    grid-row: span 2
-}
-
-.hc-specs {
-    background: white
-}
-
-.hc-spec-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 3rem;
-    border-block: 1px solid var(--line)
-}
-
-.hc-spec-grid>div {
-    padding: 1.8rem 1.35rem;
-    border-left: 1px solid var(--line)
-}
-
-.hc-spec-grid>div:first-child {
-    border-left: 0
-}
-
-.hc-spec-grid h3 {
-    color: var(--forest)
-}
-
-.hc-spec-grid p {
-    color: var(--muted);
-}
-
-.project-navigation {
-    padding: 3rem 0 4rem;
-    background: #f7f4ed;
-    border-top: 1px solid var(--line)
-}
-
-.nav-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr)
-}
-
-.nav-btn {
-    width: fit-content;
-    display: inline-flex;
-    align-items: center;
-    gap: .75rem;
-    padding: .85rem 1.15rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink);
-    text-decoration: none
-}
-
-.nav-btn.next {
-    justify-self: end
-}
-
-.nav-btn span {
-    display: flex;
-    flex-direction: column
-}
-
-.nav-btn small {
-    color: var(--muted);
-    font-size: .61rem;
-    text-transform: uppercase
-}
-
-.hc-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
-
-.hc-lightbox.open {
-    display: flex
-}
-
-.hc-lightbox img {
-    max-width: 90vw;
-    max-height: 82vh;
-}
-
-.hc-lightbox button {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-}
+body.honecomb-page .hc-lightbox button:hover { border-color: var(--cyan) !important; }
 
 @media(max-width:900px) {
-
-    .hc-hero-grid {
-        grid-template-columns: 1fr
-    }
-
-    .hc-feature-grid {
-        grid-template-columns: repeat(2, 1fr)
-    }
-
-    .hc-gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 420px 250px
-    }
-
-    .hc-gallery-grid .big {
-        grid-column: span 2;
-        grid-row: auto
-    }
-
-    .hc-bamboo {
-        height: 300px
-    }
+  body.honecomb-page .hc-hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.75rem; }
+  body.honecomb-page .hc-hero-product { min-height: 280px; }
+  body.honecomb-page .hc-spec-ribbon-inner,body.honecomb-page .hc-feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body.honecomb-page :is(.hc-spec-ribbon article,.hc-feature-grid article):nth-child(3) { border-left: 0; padding-left: 0; }
+  body.honecomb-page :is(.hc-spec-ribbon article,.hc-feature-grid article):nth-child(n+3) { border-top: 1px solid var(--line); }
+  body.honecomb-page .hc-split { gap: 1.5rem; }
+}
+@media(max-width:680px) {
+  body.honecomb-page .hc-case-hero { padding-block: 2.5rem; }
+  body.honecomb-page :is(.hc-hero-grid,.hc-split,.hc-gallery-head,.hc-gallery-grid,.hc-spec-grid) { grid-template-columns: minmax(0,1fr); }
+  body.honecomb-page .hc-hero-logo-dark { width: 82px; margin-bottom: 1.35rem; }
+  body.honecomb-page .hc-hero-title { font-size: clamp(2.6rem,12vw,4.5rem); }
+  body.honecomb-page .hc-hero-product { min-height: 0; }
+  body.honecomb-page .hc-spec-ribbon article { gap: .65rem; padding: 1rem .55rem 1rem .8rem; }
+  body.honecomb-page .hc-spec-icon { width: 32px; height: 32px; flex-basis: 32px; font-size: .9rem; }
+  body.honecomb-page .hc-spec-ribbon strong { font-size: 1.15rem; }
+  body.honecomb-page .hc-spec-ribbon article p { font-size: .62rem; }
+  body.honecomb-page .hc-spec-ribbon small { font-size: .7rem; }
+  body.honecomb-page .hc-overview .hc-split { gap: var(--hc-heading-gap); }
+  body.honecomb-page .hc-spec-grid > div + div { border-left: 0 !important; border-top: 1px solid var(--line); }
+  body.honecomb-page .hc-spec-grid > div { padding: 1.15rem 0; }
+  body.honecomb-page .hc-nav-btn { padding: .4rem 0; gap: .55rem; }
+}
+@media(max-width:360px) {
+  body.honecomb-page .hc-hero-actions { flex-direction: column; }
+  body.honecomb-page .hc-feature-grid { grid-template-columns: minmax(0,1fr); }
+  body.honecomb-page .hc-feature-grid > article { padding: 1rem 0; border-left: 0 !important; }
+  body.honecomb-page .hc-feature-grid > article + article { border-top: 1px solid var(--line); }
+  body.honecomb-page .hc-nav-buttons { align-items: stretch; flex-direction: column; }
+  body.honecomb-page .hc-nav-btn.next { justify-content: flex-end; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.honecomb-page :is(.hc-button,.hc-nav-btn,.hc-controls button) { transition: none; }
 }
 
-@media(max-width:700px) {
-
-.hc-feature-grid,
-    .hc-gallery-head,
-    .hc-gallery-grid,
-    .hc-spec-grid,
-    .nav-buttons {
-        grid-template-columns: 1fr
-    }
-
-    .hc-gallery-grid {
-        grid-template-rows: none
-    }
-
-    .hc-gallery-grid .big {
-        grid-column: auto
-    }
-
-    .hc-gallery-grid img {
-        height: 260px
-    }
-
-    .hc-bamboo {
-        height: 240px;
-        object-position: center 38%
-    }
-
-    .hc-feature-grid article,
-    .hc-spec-grid>div {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding: 1.7rem 0
-    }
-
-    .nav-btn,
-    .nav-btn.next {
-        width: 100%;
-        justify-self: stretch;
-        justify-content: space-between
-    }
+/* Justify narrative copy only. Section titles, labels, technical value lists,
+   navigation and captions keep their existing intentional alignment. */
+body.honecomb-page.orbital-home #main-content :is(
+  .hc-hero-intro,
+  p.hc-body,
+  .hc-body p,
+  .hc-philosophy .hc-split > div:first-child > p:not(.hc-kicker),
+  .hc-slides p,
+  .hc-detail-content > p,
+  .hc-feature-grid p,
+  .hc-gallery-head > p
+) {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: none;
+  overflow-wrap: break-word;
 }

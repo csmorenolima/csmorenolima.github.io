@@ -14,62 +14,143 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/category-page.css">
-    <link rel="stylesheet" href="/assets/css/honecomb.css">
     <link rel="stylesheet" href="/assets/css/site-consistency.css">
     <link rel="stylesheet" href="/assets/css/portfolio-system.css">
+    <link rel="stylesheet" href="/assets/css/orbital-home.css?v=20261211-10">
+    <link rel="stylesheet" href="/assets/css/honecomb.css?v=20261218-case-study">
+    <style>
+        /* Keep project navigation static, even when the shared scroll reveal targets it. */
+        .ps-js body.honecomb-page :is(.hc-project-nav.ps-reveal, .hc-project-nav .ps-reveal) {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+        /* Use a monochrome logo on the dark hero. */
+        body.honecomb-page .hc-hero-logo-dark > .hc-hero-logo {
+            filter: brightness(0) invert(1);
+        }
+        /* HonEcomb geometry: a seamless, low-contrast honeycomb lattice. */
+        body.honecomb-page.orbital-home {
+            --hc-hex-mesh: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22156%22%20height%3D%2290%22%20viewBox%3D%220%200%20156%2090%22%3E%3Cpath%20d%3D%22M0%2045%2026%200H78L104%2045%2078%2090H26Z%20M104%2045H156%22%20fill%3D%22none%22%20stroke%3D%22%23a0c7ff%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        }
+        body.honecomb-page #main-content {
+            background-image: var(--hc-hex-mesh),
+                radial-gradient(55rem 36rem at 85% 0, #214d7d33, transparent 72%),
+                linear-gradient(180deg, #0b1522 0, var(--bg) 60rem);
+            background-size: 156px 90px, auto, auto;
+        }
+        body.honecomb-page #main-content > :is(.hc-overview, .hc-sustain, .hc-gallery) {
+            background-image: var(--hc-hex-mesh);
+            background-size: 156px 90px;
+        }
+        body.honecomb-page .hc-hero-visual {
+            background-image: var(--hc-hex-mesh),
+                radial-gradient(ellipse at 50% 47%, #28506473, transparent 67%);
+            background-size: 125px 72px, auto;
+        }
+        body.honecomb-page .hc-media-button {
+            background-image: var(--hc-hex-mesh),
+                radial-gradient(ellipse at center, #172a3d, #0c1522 80%);
+            background-size: 125px 72px, auto;
+        }
+        /* Local amber HUD palette. The body-level cyan stays unchanged for
+           the shared header, footer, progress bar and cursor trail. */
+        body.honecomb-page.orbital-home :is(#main-content, .hc-lightbox) {
+            --hc-gold: #ddb77a;
+            --cyan: var(--hc-gold);
+            --primary-color: var(--hc-gold);
+            --accent-color: var(--hc-gold);
+            --ps-accent: var(--hc-gold);
+            --carousel-accent: var(--hc-gold);
+            --hc-blue: var(--hc-gold);
+            --hud-line: #ddb77a4d;
+            --portfolio-ui-line: var(--hud-line);
+        }
+        /* Recolour the accents that the original stylesheet hard-codes. */
+        body.honecomb-page.orbital-home .hc-button-primary:hover {
+            background: #efd09e;
+        }
+        body.honecomb-page.orbital-home .hc-button-secondary:hover {
+            background: #ddb77a12;
+        }
+        body.honecomb-page .hc-hero-render::after {
+            background: linear-gradient(90deg, transparent, #ddb77a90 17%, #fff0d4 50%, #ddb77a90 83%, transparent);
+            box-shadow: 0 0 9px #ddb77a7a, 0 -5px 15px #ddb77a30;
+        }
+        body.honecomb-page :is(.hc-spec-icon, .hc-slides article > i, .hc-feature-grid article > i) {
+            background: #ddb77a0b;
+            border-color: #ddb77a27;
+        }
+        body.honecomb-page .hc-material > figcaption {
+            border-top-color: #ddb77a2b;
+        }
+        body.honecomb-page.orbital-home .hc-controls > :is(.prev, .next):hover {
+            background: #ddb77a19 !important;
+        }
+        body.honecomb-page.orbital-home .hc-controls .dots button:not(.active) {
+            background: #ddb77a40 !important;
+        }
+        body.honecomb-page .hc-media-expand {
+            border-color: #ddb77a4d;
+        }
+        body.honecomb-page .hc-media-button:hover .hc-media-expand {
+            border-color: var(--hc-gold);
+        }
+    </style>
 </head>
 
-<body class="honecomb-page" data-project="honecomb">
+<body class="honecomb-page orbital-home" data-project="honecomb">
     <header class="header">
-        <nav class="nav" aria-label="Primary navigation"><a href="/"
-                class="logo">PORTFOLIO |</a><button class="mobile-menu-btn" type="button"
-                aria-label="Open navigation menu"><i class="fas fa-bars"></i></button>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/#about">About</a></li>
-                <li class="nav-projects-dropdown"><button class="dropdown-toggle" type="button">My work <i
-                            class="fas fa-chevron-down"></i></button>
-                    <ul class="dropdown-menu">
-                        <li><a href="../../Landing/product-design-landing.html">Product design</a></li>
-                        <li><a href="../../Landing/engineering-landing.html">Engineering</a></li>
-                    </ul>
-                </li>
-                <li><a href="/#contact">Connect</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section class="hc-hero project-hero bass-hero" aria-labelledby="page-title">
-            <img class="hc-hero-image" src="/assets/speakers3_jpg-1.jpg" alt="">
-            <div class="hc-hero-shade"></div>
-            <img class="hc-logo hc-logo-corner bass-hero-logo project-hero-corner-logo" src="/assets/bass-logo.png" alt="BASS logo">
-
-            <div class="project-hero-frame bass-hero-frame">
-                <div class="hc-hero-grid project-hero-grid bass-hero-grid">
-                    <div class="hc-copy project-hero-copy bass-hero-copy">
-                        <span class="project-eyebrow-line bass-hero-eyebrow" aria-hidden="true"></span>
-                        <h1 class="bass-hero-title" id="page-title">HonEcomb</h1>
-                        <p class="hc-tagline bass-hero-statement">Simple • Sustainable • Modern</p>
-                        <p class="hc-lead bass-hero-summary">A bamboo Bluetooth speaker that combines natural material, touch interaction and
+            <nav aria-label="Primary navigation" class="nav">
+                <a aria-label="Carla Sofia Lima portfolio home" class="logo" href="/"><span class="orbit-logo-type" aria-hidden="true"><span class="orbit-logo-char" style="--i:0">P</span><span class="orbit-logo-char" style="--i:1">O</span><span class="orbit-logo-char" style="--i:2">R</span><span class="orbit-logo-char" style="--i:3">T</span><span class="orbit-logo-char" style="--i:4">F</span><span class="orbit-logo-char" style="--i:5">O</span><span class="orbit-logo-char" style="--i:6">L</span><span class="orbit-logo-char" style="--i:7">I</span><span class="orbit-logo-char" style="--i:8">O</span><span class="orbit-logo-char" style="--i:9">&nbsp;</span><span class="orbit-logo-char orbit-logo-mark" style="--i:10">/</span><span class="orbit-logo-char orbit-logo-mark" style="--i:11">/</span></span></a>
+                <button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"
+                    class="mobile-menu-btn" type="button"><i aria-hidden="true" class="fas fa-bars"></i></button>
+                <ul class="nav-links" id="primary-navigation">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/work/" aria-current="location">Work</a></li>
+                    <li><a href="/#contact">Connect</a></li>
+                </ul>
+            </nav>
+        </header>
+    <main id="main-content">
+        <section class="hc-case-hero" aria-labelledby="page-title">
+            <div class="hc-hero-frame">
+                <div class="hc-hero-grid">
+                    <div class="hc-hero-copy">
+                        <span class="hc-hero-logo-dark">
+                            <img class="hc-hero-logo" src="/assets/bass-logo.png" alt="BASS logo">
+                        </span>
+                        <h1 class="hc-hero-title" id="page-title">HonEcomb</h1>
+                        <p class="hc-hero-line">Simple • Sustainable • Modern</p>
+                        <p class="hc-hero-intro">A bamboo Bluetooth speaker that combines natural material, touch interaction and
                             portable audio in one calm, tactile object.</p>
-                        <div class="hc-actions bass-hero-actions">
-                            <a class="hc-btn primary project-button" href="#specifications">Explore The Project <i
-                                    class="fa-solid fa-arrow-down"></i></a>
-                            <a class="hc-btn project-button"
+                        <div class="hc-hero-actions">
+                            <a class="hc-button hc-button-primary" href="#overview">Explore The Project <i
+                                    class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                            <a class="hc-button hc-button-secondary"
                                 href="https://lsbu1974.autodesk360.com/shares/public/SH28cd1QT2badd0ea72bfb46b064cff1369a?mode=embed"
                                 target="_blank" rel="noreferrer noopener">View 3D Model <i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="hc-hero-product">
+                        <div class="hc-hero-stage">
+                            <div class="hc-hero-visual">
+                                <div class="hc-hero-render">
+                                    <img src="/assets/honecomb-hero-model.jpg" alt="HonEcomb bamboo speaker in three-quarter view, showing the grille, enclosure and touch controls" width="1536" height="1024" fetchpriority="high" decoding="async">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="hc-spec-ribbon project-ribbon" id="specifications" aria-label="HonEcomb key specifications">
-            <div class="container hc-spec-ribbon-inner project-ribbon-inner">
+        <section class="hc-spec-ribbon" id="specifications" aria-label="HonEcomb key specifications">
+            <div class="hc-spec-ribbon-inner">
                 <article>
-                    <span class="hc-spec-icon project-ribbon-icon"><i class="fa-solid fa-battery-full" aria-hidden="true"></i></span>
+                    <span class="hc-spec-icon"><i class="fa-solid fa-battery-full" aria-hidden="true"></i></span>
                     <div>
                         <p>Battery</p>
                         <strong>15 h</strong>
@@ -78,7 +159,7 @@
                 </article>
 
                 <article>
-                    <span class="hc-spec-icon project-ribbon-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></span>
+                    <span class="hc-spec-icon"><i class="fa-solid fa-signal" aria-hidden="true"></i></span>
                     <div>
                         <p>Range</p>
                         <strong>66 ft</strong>
@@ -87,7 +168,7 @@
                 </article>
 
                 <article>
-                    <span class="hc-spec-icon project-ribbon-icon"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i></span>
+                    <span class="hc-spec-icon"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i></span>
                     <div>
                         <p>Interface</p>
                         <strong>Touch</strong>
@@ -96,7 +177,7 @@
                 </article>
 
                 <article>
-                    <span class="hc-spec-icon project-ribbon-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+                    <span class="hc-spec-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
                     <div>
                         <p>Material</p>
                         <strong>Bamboo</strong>
@@ -105,116 +186,170 @@
                 </article>
             </div>
         </section>
-        <section class="hc-overview project-split-section" id="overview">
-            <div class="container hc-split project-split">
+        <section class="hc-overview" id="overview" aria-labelledby="hc-overview-title">
+            <div class="container hc-split">
                 <div>
-                    <p class="hc-kicker">Overview</p>
-                    <h2 class="project-split-title">Technology that sits quietly inside the material.</h2>
+                    <h2 id="hc-overview-title">Project Overview</h2>
                 </div>
-                <div class="hc-body project-split-body">
-                    <p>HonEcomb explores the balance between contemporary audio technology and environmental
-                        responsibility. Bamboo gives the product its visual identity, tactile warmth and sustainable
-                        material story.</p>
-                    <p>Touch sensor controls reduce visual clutter, allowing the technology to support the object
-                        without interrupting its natural character.</p>
+                <div class="hc-body">
+                    <p>HonEcomb is a portable Bluetooth speaker concept that explores the balance between audio
+                        technology and natural materials. A hexagonal enclosure gives the product a recognisable
+                        identity, while the touch-control surface keeps the interface restrained.</p>
+                    <p>The design brings form, material and interaction together in a single tactile object.</p>
                 </div>
             </div>
         </section>
-        <section class="hc-philosophy">
-            <div class="container hc-split project-split">
+        <section class="hc-philosophy" aria-labelledby="hc-philosophy-title">
+            <div class="container hc-split">
                 <div>
-                    <p class="hc-kicker light">Design philosophy</p>
-                    <h2>Natural beauty, minimal intervention.</h2>
-                    <p>The honeycomb pattern inspired both the name and the visual language. Rather than covering the
-                        bamboo with decorative technology, the design keeps the interface restrained.</p>
+                    <h2 id="hc-philosophy-title">Design Philosophy</h2>
+                    <p>The honeycomb pattern inspired both the name and the six-sided enclosure.
+                        A recessed speaker grille preserves the clarity of the geometry, while
+                        touch controls sit flush with the bamboo body, minimising visual interruption.</p>
                 </div>
-                <div class="hc-material">
-                    <img class="hc-bamboo" src="/assets/HonecombBamboo.png" alt="HonEcomb bamboo detail">
-                    <div><small>MATERIAL FOCUS</small><strong>Bamboo</strong>
-                        <p>Warm, renewable and naturally expressive.</p>
-                    </div>
-                </div>
+                <figure class="hc-material">
+                    <img class="hc-bamboo" src="/assets/honecomb-bamboo-material.jpg" alt="Close-up material study of laminated golden bamboo grain and finished edges" loading="lazy">
+                    <figcaption><strong>Bamboo</strong>
+                        <p>Material study — grain, texture and finish.</p>
+                    </figcaption>
+                </figure>
             </div>
         </section>
-        <section class="hc-sustain">
-            <div class="container hc-split project-split">
+        <section class="hc-sustain" aria-labelledby="hc-sustain-title">
+            <div class="container hc-split">
                 <div>
-                    <p class="hc-kicker">Why bamboo?</p>
-                    <h2>A renewable material with product presence.</h2>
-                    <p class="hc-body">Sustainability is not treated as an extra feature. Bamboo informs the appearance,
-                        material experience and positioning of the product from the beginning.</p>
+                    <h2 id="hc-sustain-title">Why Bamboo?</h2>
+                    <p class="hc-body">Bamboo was chosen for its renewable nature, distinctive grain and tactile warmth.
+                        Its natural beauty reduces the need for decorative finishes, allowing the material itself to define the product's identity.</p>
                 </div>
-                <div class="hc-carousel" data-carousel>
-                    <div class="hc-slides">
-                        <article class="active"><i class="fa-solid fa-seedling"></i>
+                <div class="hc-carousel" data-carousel role="region" aria-label="Bamboo material benefits">
+                    <div class="hc-slides" aria-live="polite">
+                        <article class="active"><i class="fa-solid fa-seedling" aria-hidden="true"></i>
                             <h3>Renewable resource</h3>
                             <p>Bamboo is fast-growing and can be replenished more quickly than many timber species.</p>
                         </article>
-                        <article><i class="fa-solid fa-recycle"></i>
+                        <article><i class="fa-solid fa-recycle" aria-hidden="true"></i>
                             <h3>Material efficiency</h3>
                             <p>A naturally expressive material reduces the need for additional decorative finishes.</p>
                         </article>
-                        <article><i class="fa-solid fa-leaf"></i>
-                            <h3>Lower-impact identity</h3>
-                            <p>The material choice communicates environmental intent directly through the product.</p>
+                        <article><i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                            <h3>Natural aesthetics</h3>
+                            <p>Visible grain gives each surface character without adding visual complexity.</p>
                         </article>
                     </div>
-                    <div class="hc-controls"><button class="prev" aria-label="Previous"><i
-                                class="fa-solid fa-arrow-left"></i></button>
-                        <div class="dots"></div><button class="next" aria-label="Next"><i
-                                class="fa-solid fa-arrow-right"></i></button>
+                    <div class="hc-controls"><button class="prev" type="button" aria-label="Previous benefit"><i
+                                class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                        <div class="dots"></div><button class="next" type="button" aria-label="Next benefit"><i
+                                class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="hc-features">
+        <section class="hc-features" aria-labelledby="hc-experience-title">
             <div class="container">
-                <p class="hc-kicker">Product experience</p>
-                <h2>Useful technology, visually restrained.</h2>
-                <div class="hc-feature-grid">
-                    <article><span>01</span><i class="fa-solid fa-leaf"></i>
-                        <h3>Sustainable bamboo</h3>
-                        <p>Natural material gives the speaker warmth, tactility and a clear environmental story.</p>
+                <h2 id="hc-experience-title">Product Experience</h2>
+                <div class="hc-detail-grid">
+                    <article class="hc-detail-card">
+                        <button class="hc-media-button lightbox" type="button" data-image="/assets/honecomb-controls-render.jpg"
+                            data-alt="HonEcomb top touch-control visualisation" aria-label="Enlarge touch-control visualisation">
+                            <img src="/assets/honecomb-controls-render.jpg" alt="HonEcomb top surface showing power, Bluetooth, playback and volume controls" loading="lazy">
+                            <span class="hc-media-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                        </button>
+                        <div class="hc-detail-content">
+                            <h3>Touch controls</h3>
+                            <p>A flush interface integrates everyday playback controls into the enclosure.</p>
+                            <ul class="hc-control-key" aria-label="Touch control functions">
+                                <li><i class="fa-solid fa-power-off" aria-hidden="true"></i><span>Power</span></li>
+                                <li><i class="fa-brands fa-bluetooth-b" aria-hidden="true"></i><span>Bluetooth</span></li>
+                                <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Volume</span></li>
+                                <li><i class="fa-solid fa-backward" aria-hidden="true"></i><span>Previous</span></li>
+                                <li><i class="fa-solid fa-play" aria-hidden="true"></i><span>Play / pause</span></li>
+                                <li><i class="fa-solid fa-forward" aria-hidden="true"></i><span>Next</span></li>
+                            </ul>
+                        </div>
                     </article>
-                    <article><span>02</span><i class="fa-solid fa-hand-pointer"></i>
-                        <h3>Touch sensor</h3>
-                        <p>Intuitive controls keep the interface clean and reduce physical buttons.</p>
-                    </article>
-                    <article><span>03</span><i class="fa-solid fa-battery-full"></i>
-                        <h3>15-hour battery</h3>
-                        <p>Long listening time supports practical portable use.</p>
-                    </article>
-                    <article><span>04</span><i class="fa-brands fa-bluetooth-b"></i>
-                        <h3>Bluetooth connectivity</h3>
-                        <p>Wireless connection with a 66 ft operational range.</p>
+                    <article class="hc-detail-card">
+                        <button class="hc-media-button lightbox" type="button" data-image="/assets/honecomb-ports-render.jpg"
+                            data-alt="HonEcomb rear connection visualisation" aria-label="Enlarge rear connection visualisation">
+                            <img src="/assets/honecomb-ports-render.jpg" alt="Rear connector plate showing auxiliary input, charging connection and memory card slot" loading="lazy">
+                            <span class="hc-media-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                        </button>
+                        <div class="hc-detail-content">
+                            <h3>Rear connectivity</h3>
+                            <p>Physical connections are grouped at the rear, leaving the front grille unobstructed.</p>
+                            <ul class="hc-control-key hc-port-key" aria-label="Rear connector functions">
+                                <li><i class="fa-solid fa-headphones" aria-hidden="true"></i><span>AUX input</span></li>
+                                <li><i class="fa-solid fa-plug" aria-hidden="true"></i><span>Charging</span></li>
+                                <li><i class="fa-solid fa-sd-card" aria-hidden="true"></i><span>MicroSD</span></li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="hc-gallery">
+        <section class="hc-gallery" aria-labelledby="hc-gallery-title">
             <div class="container">
-                <div class="hc-gallery-head">
-                    <div>
-                        <p class="hc-kicker">Product gallery</p>
-                        <h2>A speaker designed to feel at home.</h2>
+                <h2 id="hc-gallery-title">Product Gallery</h2>
+                <div class="hc-gallery-grid">
+                    <figure class="hc-gallery-view">
+                        <button class="hc-media-button lightbox" type="button" data-image="/assets/honecomb-front-render.jpg"
+                            data-alt="HonEcomb front and side product visualisation" aria-label="Enlarge front and side view">
+                            <img src="/assets/honecomb-front-render.jpg" alt="HonEcomb bamboo speaker viewed from the front and right side" loading="lazy">
+                            <span class="hc-media-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                        </button>
+                        <figcaption><span>Front &amp; side</span><small>Product visualisation</small></figcaption>
+                    </figure>
+                    <figure class="hc-gallery-view">
+                        <button class="hc-media-button lightbox" type="button" data-image="/assets/honecomb-rear-render.jpg"
+                            data-alt="HonEcomb rear product visualisation" aria-label="Enlarge rear view">
+                            <img src="/assets/honecomb-rear-render.jpg" alt="HonEcomb rear view, showing the fasteners and connector plate" loading="lazy">
+                            <span class="hc-media-expand" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                        </button>
+                        <figcaption><span>Rear enclosure</span><small>Product visualisation</small></figcaption>
+                    </figure>
+                </div>
+                <details class="hc-cad-references">
+                    <summary>Original CAD Renders <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                    <div class="hc-cad-grid">
+                        <figure>
+                            <button class="lightbox hc-cad-button" type="button" data-image="/assets/speakers3_jpg-1.jpg"
+                                data-alt="Original HonEcomb front CAD render" aria-label="Open original front CAD render">
+                                <img src="/assets/speakers3_jpg-1.jpg" alt="Original front CAD render" loading="lazy">
+                            </button>
+                            <figcaption>Front CAD view</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="lightbox hc-cad-button" type="button" data-image="/assets/speakers4jpg-2.jpg"
+                                data-alt="Original HonEcomb rear CAD render" aria-label="Open original rear CAD render">
+                                <img src="/assets/speakers4jpg-2.jpg" alt="Original rear CAD render" loading="lazy">
+                            </button>
+                            <figcaption>Rear CAD view</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="lightbox hc-cad-button" type="button" data-image="/assets/touch-controls.jpg"
+                                data-alt="Original touch-control diagram" aria-label="Open original touch-control diagram">
+                                <img src="/assets/touch-controls.jpg" alt="Original touch-control diagram" loading="lazy">
+                            </button>
+                            <figcaption>Touch controls</figcaption>
+                        </figure>
+                        <figure>
+                            <button class="lightbox hc-cad-button" type="button" data-image="/assets/speakers5-edited_jpg.jpg"
+                                data-alt="Original rear connectivity diagram" aria-label="Open original connectivity diagram">
+                                <img src="/assets/speakers5-edited_jpg.jpg" alt="Original rear connection diagram" loading="lazy">
+                            </button>
+                            <figcaption>Connectivity</figcaption>
+                        </figure>
                     </div>
-                    <p>Material, proportion and the relationship between the bamboo body and touch-control surface.</p>
-                </div>
-                <div class="hc-gallery-grid"><img class="big lightbox" src="/assets/speakers3_jpg-1.jpg"
-                        alt="HonEcomb bamboo speaker"><img class="lightbox" src="/assets/speakers4jpg-2.jpg"
-                        alt="HonEcomb speaker alternate view"><img class="lightbox"
-                        src="/assets/speakers5-edited_jpg.jpg" alt="HonEcomb speaker detail"><img class="lightbox"
-                        src="/assets/touch-controls.jpg" alt="HonEcomb touch controls"></div>
+                </details>
             </div>
         </section>
-        <section class="hc-specs">
+        <section class="hc-specs" aria-labelledby="hc-specs-title">
             <div class="container">
-                <p class="hc-kicker">Technical specifications</p>
-                <h2>Designed as a practical portable speaker.</h2>
+                <h2 id="hc-specs-title">Technical Specifications</h2>
                 <div class="hc-spec-grid">
                     <div>
-                        <h3>Audio & connection</h3>
-                        <p>Bluetooth 6.0<br>66 ft operational range<br>AUX input<br>Micro SD slot</p>
+                        <h3>Audio &amp; connection</h3>
+                        <p>Bluetooth 6.0<br>66 ft operational range<br>AUX input<br>MicroSD slot</p>
                     </div>
                     <div>
                         <h3>Power</h3>
@@ -222,26 +357,25 @@
                     </div>
                     <div>
                         <h3>Design</h3>
-                        <p>Sustainable bamboo<br>Touch sensor controls<br>Honeycomb aesthetic<br>Portable form factor
-                        </p>
+                        <p>Bamboo enclosure<br>Touch sensor controls<br>Hexagonal form<br>Portable form factor</p>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="project-navigation">
-            <div class="container nav-buttons">
-                <a href="/ProductDesign/drop-mini/" class="nav-btn back">
+        <section class="hc-project-nav" aria-label="Project navigation">
+            <div class="hc-nav-buttons">
+                <a href="/ProductDesign/drop-mini/" class="hc-nav-btn back">
                     <i class="fas fa-arrow-left"></i>
-                    <span>
+                    <span class="hc-nav-copy">
                         <small>Previous project</small>
-                        Drop Mini
+                        <strong>Drop Mini</strong>
                     </span>
                 </a>
 
-                <a href="/ProductDesign/bassSensation360/" class="nav-btn next">
-                    <span>
+                <a href="/ProductDesign/bassSensation360/" class="hc-nav-btn next">
+                    <span class="hc-nav-copy">
                         <small>Next project</small>
-                        Sensation 360
+                        <strong>Sensation 360</strong>
                     </span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -249,40 +383,116 @@
         </section>
     </main>
 
-    <div id="hc-lightbox" class="hc-lightbox">
-        <button aria-label="Close">&times;</button>
-        <img src="" alt="">
+    <div id="hc-lightbox" class="hc-lightbox" role="dialog" aria-modal="true" aria-label="Product image preview" aria-hidden="true">
+        <button type="button" aria-label="Close">&times;</button>
+        <img alt="">
     </div>
     
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <p>Learning Together, Growing Together.</p>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section footer-intro"><a class="footer-brand"
+                            href="/">Learning together, growing together.</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>OfficialMV</h3><a href="https://www.redbubble.com/people/Carla0520/shop"
+                            rel="noopener noreferrer" target="_blank">RedBubble</a><a
+                            href="https://www.instagram.com/officialmorenovalentim/" rel="noopener noreferrer"
+                            target="_blank">Instagram</a><a href="https://www.tiktok.com/@officialmorenovalentim"
+                            rel="noopener noreferrer" target="_blank">TikTok</a>
+                    </div>
                 </div>
-
-                <div class="footer-section">
-                    <h3>OfficialMV</h3>
-                    <a href="https://www.redbubble.com/people/Carla0520/shop" rel="noopener" target="_blank">RedBubble</a>
-                    <a href="https://www.instagram.com/officialmorenovalentim/" rel="noopener" target="_blank">Instagram</a>
-                    <a href="https://www.tiktok.com/@officialmorenovalentim" rel="noopener" target="_blank">TikTok</a>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Social</h3>
-                    <a href="https://www.linkedin.com/in/carla-sofia-lima-a814091a5/" rel="noopener" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/csmorenolima" rel="noopener" target="_blank">GitHub</a>
+                <div class="footer-bottom">
+                    <p>© <span id="current-year"></span> Carla Sofia Lima. All rights reserved.</p>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <p>© 2026 Carla Sofia Lima. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-    <script src="/assets/js/navigation.js"></script>
+        </footer>
+    <script defer src="/assets/js/navigation.js?v=20261218-cursor-trail"></script>
     <script defer src="/assets/js/portfolio-system.js"></script>
-    <script>(() => { document.querySelectorAll('[data-carousel]').forEach(c => { const s = [...c.querySelectorAll('article')], p = c.querySelector('.prev'), n = c.querySelector('.next'), d = c.querySelector('.dots'); let i = 0; const dots = s.map((_, x) => { let b = document.createElement('button'); b.onclick = () => show(x); d.appendChild(b); return b }); function show(x) { i = (x + s.length) % s.length; s.forEach((e, j) => e.classList.toggle('active', j === i)); dots.forEach((e, j) => e.classList.toggle('active', j === i)) } p.onclick = () => show(i - 1); n.onclick = () => show(i + 1); show(0) }); const lb = document.getElementById('hc-lightbox'), im = lb.querySelector('img'); document.querySelectorAll('.lightbox').forEach(x => x.onclick = () => { im.src = x.src; im.alt = x.alt; lb.classList.add('open') }); lb.onclick = e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('open') } })();</script>
+    <script>
+      (() => {
+        "use strict";
+        // Same two-stage frame and scan entrance as Drop Mini.
+        const heroStage = document.querySelector(".hc-hero-stage");
+        const heroRender = heroStage?.querySelector(".hc-hero-render > img");
+        const frameAnimation = heroStage?.getAnimations?.().find(animation =>
+          animation.animationName === "hc-stage-expand");
+        if (frameAnimation && heroRender && typeof heroRender.decode === "function") {
+          heroStage.classList.add("hc-controlled-reveal");
+          Promise.all([
+            frameAnimation.finished.catch(() => {}),
+            heroRender.decode().catch(() => {})
+          ]).then(() => heroStage.classList.add("is-render-ready"));
+        }
+
+        document.querySelectorAll("[data-carousel]").forEach(carousel => {
+          const slides = Array.from(carousel.querySelectorAll("article"));
+          const previous = carousel.querySelector(".prev");
+          const next = carousel.querySelector(".next");
+          const dots = carousel.querySelector(".dots");
+          let index = 0;
+          const buttons = slides.map((slide, i) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.setAttribute("aria-label", "Show " + slide.querySelector("h3").textContent);
+            button.addEventListener("click", () => show(i));
+            dots.appendChild(button);
+            return button;
+          });
+          function show(i) {
+            index = (i + slides.length) % slides.length;
+            slides.forEach((slide, j) => {
+              slide.classList.toggle("active", j === index);
+              slide.hidden = j !== index;
+            });
+            buttons.forEach((button, j) => {
+              button.classList.toggle("active", j === index);
+              button.setAttribute("aria-current", String(j === index));
+            });
+          }
+          previous.addEventListener("click", () => show(index - 1));
+          next.addEventListener("click", () => show(index + 1));
+          show(0);
+        });
+
+        const lightbox = document.getElementById("hc-lightbox");
+        const preview = lightbox.querySelector("img");
+        const close = lightbox.querySelector("button");
+        let previousFocus = null;
+        function openImage(image) {
+          previousFocus = image;
+          preview.src = image.dataset.image || image.currentSrc || image.src;
+          preview.alt = image.dataset.alt || image.alt || "";
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("hc-lightbox-open");
+          close.focus();
+        }
+        function closeImage() {
+          lightbox.classList.remove("open");
+          lightbox.setAttribute("aria-hidden", "true");
+          preview.removeAttribute("src");
+          preview.alt = "";
+          document.body.classList.remove("hc-lightbox-open");
+          previousFocus?.focus();
+        }
+        document.querySelectorAll("#main-content .lightbox").forEach(trigger => {
+          trigger.addEventListener("click", () => openImage(trigger));
+        });
+        close.addEventListener("click", closeImage);
+        lightbox.addEventListener("click", event => {
+          if (event.target === lightbox) closeImage();
+        });
+        document.addEventListener("keydown", event => {
+          if (!lightbox.classList.contains("open")) return;
+          if (event.key === "Escape") closeImage();
+          if (event.key === "Tab") {
+            event.preventDefault();
+            close.focus();
+          }
+        });
+      })();
+    </script>
 </body>
 
 </html>
